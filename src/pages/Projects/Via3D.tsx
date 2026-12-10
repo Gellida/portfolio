@@ -58,6 +58,16 @@ export default function Via3D() {
         image="/via3d-preview.png"
         imageAlt={seo.title}
         type="article"
+        jsonLd={{
+          '@context': 'https://schema.org',
+          '@type': 'SoftwareApplication',
+          name: 'Via3D',
+          applicationCategory: 'TravelApplication',
+          operatingSystem: 'Web',
+          url: 'https://via3d.puentedigital.space',
+          author: { '@type': 'Person', name: 'José Gellida', url: 'https://www.josegellida.com' },
+          description: seo.description,
+        }}
       />
 
       <header className="border-b border-neutral-200 bg-neutral-50 py-16 dark:border-neutral-800 dark:bg-neutral-950">

@@ -12,6 +12,7 @@ interface SeoProps {
   noIndex?: boolean;
   keywords?: string;
   canonical?: string;
+  jsonLd?: Record<string, unknown>;
 }
 
 const SITE_NAME = 'José Gellida';
@@ -61,6 +62,7 @@ export default function Seo({
   noIndex = false,
   keywords,
   canonical,
+  jsonLd,
 }: SeoProps) {
   useEffect(() => {
     const fullTitle = `${title} | ${SITE_NAME}`;
@@ -206,6 +208,19 @@ export default function Seo({
       content: imageAlt,
     });
 
+    if (jsonLd) {
+      let scriptEl = document.head.querySelector('script[data-seo="seo-jsonld"]') as HTMLScriptElement | null;
+      if (!scriptEl) {
+        scriptEl = document.createElement('script');
+        scriptEl.type = 'application/ld+json';
+        scriptEl.setAttribute('data-seo', 'seo-jsonld');
+        document.head.appendChild(scriptEl);
+      }
+      scriptEl.textContent = JSON.stringify(jsonLd);
+    } else {
+      document.head.querySelector('script[data-seo="seo-jsonld"]')?.remove();
+    }
+
     return () => {
       document.title = previousTitle;
 
@@ -214,8 +229,9 @@ export default function Seo({
           element.remove();
         });
       });
+      document.head.querySelector('script[data-seo="seo-jsonld"]')?.remove();
     };
-  }, [description, image, imageAlt, language, noIndex, path, title, type, keywords, canonical]);
+  }, [description, image, imageAlt, language, noIndex, path, title, type, keywords, canonical, jsonLd]);
 
   return null;
 }

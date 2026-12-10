@@ -44,6 +44,14 @@ export default function CountriesAnalysis() {
         description="Análisis exploratorio de datos de 227 países del mundo. Explora patrones de desarrollo económico, educación y tecnología con visualizaciones interactivas y código Python."
         keywords="Data Science, EDA, Python, Análisis de Datos, Economía Global, Visualización de Datos"
         canonical="https://josegellida.com/data-stories/countries-analysis"
+        jsonLd={{
+          '@context': 'https://schema.org',
+          '@type': 'TechArticle',
+          headline: 'Desigualdad Global: Lo que 227 países revelan sobre economía y desarrollo',
+          author: { '@type': 'Person', name: 'José Gellida', url: 'https://www.josegellida.com' },
+          inLanguage: 'es',
+          keywords: 'EDA, Python, SciPy, Shapiro-Wilk, Chi-cuadrado, Pearson',
+        }}
       />
 
       <div className="min-h-screen bg-gradient-to-b from-neutral-950 to-neutral-900">
