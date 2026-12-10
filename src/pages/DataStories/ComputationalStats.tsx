@@ -163,7 +163,7 @@ export default function ComputationalStats() {
         </div>
       </header>
 
-      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:grid lg:grid-cols-[220px_1fr] lg:gap-12 lg:py-16">
+      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:grid lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-12 lg:py-16">
         <nav
           aria-label={text.contents}
           className="mb-10 lg:sticky lg:top-24 lg:mb-0 lg:self-start"
@@ -176,7 +176,7 @@ export default function ComputationalStats() {
               <li key={lesson.id} className="flex-shrink-0">
                 <a
                   href={`#${lesson.id}`}
-                  className="flex items-center gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-sm text-neutral-600 transition-colors hover:bg-white hover:text-teal-600 dark:text-neutral-300 dark:hover:bg-neutral-800 dark:hover:text-teal-400"
+                  className="flex items-start gap-2 whitespace-nowrap lg:whitespace-normal rounded-lg px-3 py-2 text-sm text-neutral-600 transition-colors hover:bg-white hover:text-teal-600 dark:text-neutral-300 dark:hover:bg-neutral-800 dark:hover:text-teal-400"
                 >
                   <span className="font-mono text-xs text-neutral-400 dark:text-neutral-500">
                     {lesson.order}
@@ -189,7 +189,7 @@ export default function ComputationalStats() {
               <li key={caseItem.id} className="flex-shrink-0">
                 <a
                   href={`#${caseItem.id}`}
-                  className="flex items-center gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-sm text-teal-700 transition-colors hover:bg-white hover:text-teal-700 dark:text-teal-400 dark:hover:bg-neutral-800"
+                  className="flex items-start gap-2 whitespace-nowrap lg:whitespace-normal rounded-lg px-3 py-2 text-sm text-teal-700 transition-colors hover:bg-white hover:text-teal-700 dark:text-teal-400 dark:hover:bg-neutral-800"
                 >
                   <span className="font-mono text-xs text-teal-500">{caseItem.order}</span>
                   {caseItem.title[language]}
