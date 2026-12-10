@@ -220,7 +220,7 @@ export const InteractiveScatterPlot: React.FC<InteractiveScatterProps> = ({
       <div>
         <h3 className="text-lg font-bold text-white mb-1">{title}</h3>
         <div className="flex items-center gap-3">
-          <div className="text-sm text-slate-300">
+          <div className="text-sm text-neutral-300">
             Correlación de Pearson: <span className="font-mono text-green-400">r = {correlation.toFixed(3)}</span>
           </div>
         </div>
@@ -231,7 +231,7 @@ export const InteractiveScatterPlot: React.FC<InteractiveScatterProps> = ({
         height={400}
         onMouseMove={handleMouseMove}
         onMouseLeave={() => setHoveredPoint(null)}
-        className="w-full rounded-lg cursor-crosshair bg-slate-900 border border-slate-700"
+        className="w-full rounded-lg cursor-crosshair bg-neutral-900 border border-neutral-700"
       />
     </div>
   );
@@ -329,7 +329,7 @@ export const CorrelationHeatmap: React.FC<CorrelationHeatmapProps> = ({
   return (
     <div className="space-y-4">
       <h3 className="text-lg font-bold text-white">{title}</h3>
-      <canvas ref={canvasRef} className="w-full rounded-lg bg-slate-900 border border-slate-700" />
+      <canvas ref={canvasRef} className="w-full rounded-lg bg-neutral-900 border border-neutral-700" />
     </div>
   );
 };
@@ -431,7 +431,7 @@ export const AnimatedBarChart: React.FC<BarChartProps> = ({
   return (
     <div className="space-y-4">
       <h3 className="text-lg font-bold text-white">{title}</h3>
-      <canvas ref={canvasRef} className="w-full rounded-lg bg-slate-900 border border-slate-700" />
+      <canvas ref={canvasRef} className="w-full rounded-lg bg-neutral-900 border border-neutral-700" />
     </div>
   );
 };
@@ -652,11 +652,11 @@ export const WorldMap: React.FC<WorldMapProps> = ({
         ref={canvasRef}
         width={800}
         height={480}
-        className="w-full rounded-lg bg-gradient-to-br from-slate-900 to-slate-800 border border-slate-700 cursor-crosshair"
+        className="w-full rounded-lg bg-gradient-to-br from-neutral-900 to-neutral-800 border border-neutral-700 cursor-crosshair"
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
       />
-      <div className="flex items-center gap-4 text-sm text-slate-400">
+      <div className="flex items-center gap-4 text-sm text-neutral-400">
         <div className="flex items-center gap-2">
           <div className="w-3 h-3 rounded-full" style={{ backgroundColor: 'rgba(255, 69, 69, 0.8)' }} />
           <span>Bajo</span>

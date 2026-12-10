@@ -19,8 +19,8 @@ function ProjectCard({ project }: ProjectCardProps) {
   const imageSrc = project.image ? import.meta.env.BASE_URL + project.image : null;
 
   return (
-    <div className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-teal-600/40 hover:shadow-md dark:border-slate-800 dark:bg-slate-900">
-      <div className="relative h-48 overflow-hidden border-b border-slate-200 dark:border-slate-800">
+    <div className="group flex flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm transition-all duration-300 hover:-tranneutral-y-1 hover:border-teal-600/40 hover:shadow-md dark:border-neutral-800 dark:bg-neutral-900">
+      <div className="relative h-48 overflow-hidden border-b border-neutral-200 dark:border-neutral-800">
         {imageSrc ? (
           <img
             src={imageSrc}
@@ -42,7 +42,7 @@ function ProjectCard({ project }: ProjectCardProps) {
           </div>
         )}
         {period && (
-          <span className="absolute right-3 top-3 rounded-full bg-slate-900/75 px-2.5 py-1 text-xs font-medium text-white backdrop-blur-sm">
+          <span className="absolute right-3 top-3 rounded-full bg-neutral-900/75 px-2.5 py-1 text-xs font-medium text-white backdrop-blur-sm">
             {period}
           </span>
         )}
@@ -54,10 +54,10 @@ function ProjectCard({ project }: ProjectCardProps) {
             {role}
           </p>
         )}
-        <h3 className="mb-2 text-xl font-bold text-slate-900 transition-colors group-hover:text-teal-700 dark:text-slate-50 dark:group-hover:text-teal-400">
+        <h3 className="mb-2 text-xl font-bold text-neutral-900 transition-colors group-hover:text-teal-700 dark:text-neutral-50 dark:group-hover:text-teal-400">
           {title}
         </h3>
-        <p className="mb-4 text-slate-500 dark:text-slate-400">{description}</p>
+        <p className="mb-4 text-neutral-500 dark:text-neutral-400">{description}</p>
 
         {highlight && (
           <p className="mb-4 rounded-lg border border-emerald-500/20 bg-emerald-500/10 px-3 py-2 text-sm font-medium text-emerald-700 dark:text-emerald-400">
@@ -69,7 +69,7 @@ function ProjectCard({ project }: ProjectCardProps) {
           {project.technologies.map((tech) => (
             <span
               key={tech}
-              className="rounded-md bg-slate-100 px-2 py-1 text-xs text-slate-700 dark:bg-slate-700 dark:text-slate-200"
+              className="rounded-md bg-neutral-100 px-2 py-1 text-xs text-neutral-700 dark:bg-neutral-700 dark:text-neutral-200"
             >
               {tech}
             </span>

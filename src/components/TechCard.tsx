@@ -44,7 +44,7 @@ interface LogoItem {
 
 const logos: Record<string, LogoItem> = {
   react: { icon: SiReact, className: 'text-sky-500' },
-  nextjs: { icon: SiNextdotjs, className: 'text-slate-900 dark:text-slate-100' },
+  nextjs: { icon: SiNextdotjs, className: 'text-neutral-900 dark:text-neutral-100' },
   typescript: { icon: SiTypescript, className: 'text-blue-600' },
   vite: { icon: SiVite, className: 'text-amber-500' },
   dotnet: { icon: SiDotnet, className: 'text-sky-600' },
@@ -57,12 +57,12 @@ const logos: Record<string, LogoItem> = {
   fastapi: { icon: SiFastapi, className: 'text-emerald-500' },
   postgresql: { icon: SiPostgresql, className: 'text-blue-700 dark:text-blue-400' },
   sqlite: { icon: SiSqlite, className: 'text-sky-600 dark:text-sky-400' },
-  threejs: { icon: SiThreedotjs, className: 'text-slate-900 dark:text-slate-100' },
+  threejs: { icon: SiThreedotjs, className: 'text-neutral-900 dark:text-neutral-100' },
   maplibre: { icon: SiMaplibre, className: 'text-teal-600 dark:text-teal-400' },
   rest: { icon: Network as IconType, className: 'text-teal-600 dark:text-teal-400' },
   microservices: { icon: Boxes as IconType, className: 'text-sky-600 dark:text-sky-400' },
   openData: { icon: Globe2 as IconType, className: 'text-emerald-600 dark:text-emerald-400' },
-  sql: { icon: Database as IconType, className: 'text-slate-700 dark:text-slate-200' },
+  sql: { icon: Database as IconType, className: 'text-neutral-700 dark:text-neutral-200' },
   aws: { icon: FaAws, className: 'text-orange-500' },
   docker: { icon: SiDocker, className: 'text-sky-500' },
   caddy: { icon: SiCaddy, className: 'text-blue-500' },
@@ -70,22 +70,15 @@ const logos: Record<string, LogoItem> = {
   postman: { icon: SiPostman, className: 'text-orange-500' },
   firebase: { icon: SiFirebase, className: 'text-amber-500' },
   openai: { icon: SiOpenai, className: 'text-emerald-700 dark:text-emerald-400' },
-  github: { icon: SiGithub, className: 'text-slate-900 dark:text-slate-100' },
+  github: { icon: SiGithub, className: 'text-neutral-900 dark:text-neutral-100' },
   actions: { icon: SiGithubactions, className: 'text-blue-500' },
   pandas: { icon: SiPandas, className: 'text-teal-600 dark:text-teal-400' }
 };
 
-function TechCard({ category, technologies, color }: TechCardProps) {
-  const colorClasses: Record<string, string> = {
-    cyan: 'text-cyan-600 dark:text-cyan-400',
-    gray: 'text-gray-700 dark:text-gray-200',
-    blue: 'text-blue-600 dark:text-blue-400',
-    orange: 'text-orange-600 dark:text-orange-400'
-  };
-
+function TechCard({ category, technologies }: TechCardProps) {
   return (
-    <div className="bg-white dark:bg-slate-900/60 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 hover:border-teal-600/40 transition-colors">
-      <h3 className={`text-2xl font-bold mb-6 capitalize ${colorClasses[color]}`}>
+    <div className="bg-white dark:bg-neutral-900/60 rounded-2xl p-6 border border-neutral-200 dark:border-neutral-800 hover:border-teal-600/40 transition-colors">
+      <h3 className="text-2xl font-bold mb-6 capitalize text-neutral-900 dark:text-neutral-100">
         {category}
       </h3>
       <div className="grid grid-cols-3 gap-4">
@@ -95,10 +88,10 @@ function TechCard({ category, technologies, color }: TechCardProps) {
           if (!logo) {
             return (
               <div key={tech.name} className="flex flex-col items-center text-center">
-                <div className="w-12 h-12 rounded-xl mb-2 grid place-items-center bg-slate-100 dark:bg-slate-700/60 text-slate-700 dark:text-slate-200 font-semibold">
+                <div className="w-12 h-12 rounded-xl mb-2 grid place-items-center bg-neutral-100 dark:bg-neutral-700/60 text-neutral-700 dark:text-neutral-200 font-semibold">
                   {tech.name.slice(0, 2).toUpperCase()}
                 </div>
-                <p className="text-sm text-slate-700 dark:text-slate-200 font-medium">{tech.name}</p>
+                <p className="text-sm text-neutral-700 dark:text-neutral-200 font-medium">{tech.name}</p>
               </div>
             );
           }
@@ -107,10 +100,10 @@ function TechCard({ category, technologies, color }: TechCardProps) {
 
           return (
             <div key={tech.name} className="flex flex-col items-center text-center">
-              <div className="w-12 h-12 rounded-xl mb-2 grid place-items-center bg-slate-100 dark:bg-slate-700/60 border border-slate-200 dark:border-slate-600/60">
+              <div className="w-12 h-12 rounded-xl mb-2 grid place-items-center bg-neutral-100 dark:bg-neutral-700/60 border border-neutral-200 dark:border-neutral-600/60">
                 <BrandIcon className={`text-3xl ${logo.className}`} aria-hidden="true" />
               </div>
-              <p className="text-sm text-slate-700 dark:text-slate-200 font-medium">{tech.name}</p>
+              <p className="text-sm text-neutral-700 dark:text-neutral-200 font-medium">{tech.name}</p>
             </div>
           );
         })}

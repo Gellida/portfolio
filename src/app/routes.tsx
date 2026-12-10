@@ -57,7 +57,7 @@ export const router = createBrowserRouter([
               role="status"
               aria-live="polite"
             >
-              <span className="h-8 w-8 animate-spin rounded-full border-2 border-slate-300 border-t-teal-600 dark:border-slate-600 dark:border-t-teal-400" />
+              <span className="h-8 w-8 animate-spin rounded-full border-2 border-neutral-300 border-t-teal-600 dark:border-neutral-600 dark:border-t-teal-400" />
             </div>
           }
         >

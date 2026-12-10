@@ -47,11 +47,11 @@ function FloatingInput({
         disabled={disabled}
         autoComplete="off"
         className={`
-          peer w-full px-4 pt-6 pb-2 rounded-xl border text-slate-900 dark:text-white bg-white dark:bg-slate-800/70
+          peer w-full px-4 pt-6 pb-2 rounded-xl border text-neutral-900 dark:text-white bg-white dark:bg-neutral-800/70
           transition-all duration-200 outline-none
           ${active
             ? 'border-teal-600 dark:border-teal-400 shadow-[0_0_0_3px_rgba(13,148,136,0.12)]'
-            : 'border-slate-200 dark:border-slate-700'}
+            : 'border-neutral-200 dark:border-neutral-700'}
           disabled:opacity-50 disabled:cursor-not-allowed
         `}
       />
@@ -61,7 +61,7 @@ function FloatingInput({
           absolute left-4 font-medium pointer-events-none transition-all duration-200 select-none
           ${active
             ? 'top-2 text-xs text-teal-600 dark:text-teal-400'
-            : 'top-4 text-sm text-slate-400 dark:text-slate-500'}
+            : 'top-4 text-sm text-neutral-400 dark:text-neutral-500'}
         `}
       >
         {label}
@@ -108,11 +108,11 @@ function FloatingTextarea({
         maxLength={maxLength}
         rows={5}
         className={`
-          w-full px-4 pt-6 pb-2 rounded-xl border text-slate-900 dark:text-white bg-white dark:bg-slate-800/70
+          w-full px-4 pt-6 pb-2 rounded-xl border text-neutral-900 dark:text-white bg-white dark:bg-neutral-800/70
           resize-none transition-all duration-200 outline-none
           ${active
             ? 'border-teal-600 dark:border-teal-400 shadow-[0_0_0_3px_rgba(13,148,136,0.12)]'
-            : 'border-slate-200 dark:border-slate-700'}
+            : 'border-neutral-200 dark:border-neutral-700'}
           disabled:opacity-50 disabled:cursor-not-allowed
         `}
       />
@@ -122,14 +122,14 @@ function FloatingTextarea({
           absolute left-4 font-medium pointer-events-none transition-all duration-200 select-none
           ${active
             ? 'top-2 text-xs text-teal-600 dark:text-teal-400'
-            : 'top-4 text-sm text-slate-400 dark:text-slate-500'}
+            : 'top-4 text-sm text-neutral-400 dark:text-neutral-500'}
         `}
       >
         {label}
       </label>
       <div className="absolute bottom-3 right-4 flex items-center gap-2">
         <svg viewBox="0 0 20 20" className="w-4 h-4" aria-hidden="true">
-          <circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" strokeWidth="2" className="text-slate-200 dark:text-slate-700" />
+          <circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" strokeWidth="2" className="text-neutral-200 dark:text-neutral-700" />
           <circle
             cx="10" cy="10" r="8" fill="none"
             stroke="currentColor"
@@ -138,10 +138,10 @@ function FloatingTextarea({
             strokeDashoffset={`${2 * Math.PI * 8 * (1 - pct)}`}
             strokeLinecap="round"
             transform="rotate(-90 10 10)"
-            className={`transition-all duration-300 ${pct > 0.9 ? 'text-red-400' : 'text-indigo-500 dark:text-indigo-400'}`}
+            className={`transition-all duration-300 ${pct > 0.9 ? 'text-red-400' : 'text-teal-500 dark:text-teal-400'}`}
           />
         </svg>
-        <span className={`text-xs tabular-nums ${pct > 0.9 ? 'text-red-400' : 'text-slate-400 dark:text-slate-500'}`}>
+        <span className={`text-xs tabular-nums ${pct > 0.9 ? 'text-red-400' : 'text-neutral-400 dark:text-neutral-500'}`}>
           {value.length}/{maxLength}
         </span>
       </div>
@@ -169,19 +169,19 @@ function ContactCard({
       href={href || undefined}
       target={external ? '_blank' : undefined}
       rel={external ? 'noopener noreferrer' : undefined}
-      className="group flex items-center gap-4 p-4 rounded-2xl border border-slate-200 dark:border-slate-700/60 bg-white dark:bg-slate-800/50 hover:border-indigo-400 dark:hover:border-indigo-500 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 cursor-pointer"
+      className="group flex items-center gap-4 p-4 rounded-2xl border border-neutral-200 dark:border-neutral-700/60 bg-white dark:bg-neutral-800/50 hover:border-teal-400 dark:hover:border-teal-500 hover:shadow-md hover:-tranneutral-y-0.5 transition-all duration-200 cursor-pointer"
     >
-      <div className="flex-shrink-0 w-11 h-11 rounded-xl bg-indigo-50 dark:bg-indigo-900/30 flex items-center justify-center text-indigo-600 dark:text-indigo-400 group-hover:bg-indigo-100 dark:group-hover:bg-indigo-800/40 transition-colors duration-200">
+      <div className="flex-shrink-0 w-11 h-11 rounded-xl bg-teal-50 dark:bg-teal-900/30 flex items-center justify-center text-teal-600 dark:text-teal-400 group-hover:bg-teal-100 dark:group-hover:bg-teal-800/40 transition-colors duration-200">
         {icon}
       </div>
       <div className="min-w-0">
-        <p className="text-xs font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-0.5">{label}</p>
-        <p className="text-sm font-medium text-slate-800 dark:text-slate-100 truncate group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors duration-200">
+        <p className="text-xs font-semibold text-neutral-400 dark:text-neutral-500 uppercase tracking-widest mb-0.5">{label}</p>
+        <p className="text-sm font-medium text-neutral-800 dark:text-neutral-100 truncate group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors duration-200">
           {value}
         </p>
       </div>
       {external && (
-        <svg className="ml-auto flex-shrink-0 w-4 h-4 text-slate-300 dark:text-slate-600 group-hover:text-indigo-400 transition-colors duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+        <svg className="ml-auto flex-shrink-0 w-4 h-4 text-neutral-300 dark:text-neutral-600 group-hover:text-teal-400 transition-colors duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
           <path strokeLinecap="round" strokeLinejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
         </svg>
       )}
@@ -286,7 +286,7 @@ export default function Contact() {
   );
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-900">
+    <div className="min-h-screen bg-neutral-50 dark:bg-neutral-900">
       <Seo
         title={seo.title}
         description={seo.description}
@@ -297,20 +297,20 @@ export default function Contact() {
       />
 
       {/* Hero header */}
-      <div className="relative overflow-hidden border-b border-slate-200/80 dark:border-slate-800">
+      <div className="relative overflow-hidden border-b border-neutral-200/80 dark:border-neutral-800">
         <div className="relative max-w-6xl mx-auto px-6 py-20 lg:py-28">
           <span className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.18em] uppercase text-teal-700 dark:text-teal-400 mb-5">
             <span className="w-6 h-px bg-teal-600 dark:bg-teal-400" />
             {t('contact.header.title')}
           </span>
-          <h1 className="font-display text-5xl md:text-6xl lg:text-7xl font-bold text-slate-900 dark:text-white leading-[1.05] mb-5">
+          <h1 className="font-display text-5xl md:text-6xl lg:text-7xl font-bold text-neutral-900 dark:text-white leading-[1.05] mb-5">
             {language === 'es' ? (
               <>Hablemos de<br /><span className="text-teal-700 dark:text-teal-400">tu proyecto</span></>
             ) : (
               <>Let's talk about<br /><span className="text-teal-700 dark:text-teal-400">your project</span></>
             )}
           </h1>
-          <p className="text-lg text-slate-500 dark:text-slate-400 max-w-xl leading-relaxed">
+          <p className="text-lg text-neutral-500 dark:text-neutral-400 max-w-xl leading-relaxed">
             {t('contact.header.subtitle')}
           </p>
         </div>
@@ -323,10 +323,10 @@ export default function Contact() {
           {/* Left: contact info */}
           <div className="space-y-8">
             <div>
-              <h2 className="font-display text-xl font-bold text-slate-900 dark:text-white mb-1">
+              <h2 className="font-display text-xl font-bold text-neutral-900 dark:text-white mb-1">
                 {t('contact.info.title')}
               </h2>
-              <p className="text-sm text-slate-500 dark:text-slate-400">
+              <p className="text-sm text-neutral-500 dark:text-neutral-400">
                 {language === 'es'
                   ? 'Elige el canal que prefieras.'
                   : 'Pick the channel that works for you.'}
@@ -375,7 +375,7 @@ export default function Contact() {
           </div>
 
           {/* Right: form */}
-          <div className="bg-white dark:bg-slate-800/60 rounded-3xl border border-slate-200 dark:border-slate-700/50 shadow-xl shadow-slate-200/50 dark:shadow-slate-900/40 p-8 lg:p-10">
+          <div className="bg-white dark:bg-neutral-800/60 rounded-3xl border border-neutral-200 dark:border-neutral-700/50 shadow-xl shadow-neutral-200/50 dark:shadow-neutral-900/40 p-8 lg:p-10">
             {status === 'success' ? (
               /* Success state */
               <div className="flex flex-col items-center justify-center py-10 text-center animate-fade-in-up">
@@ -384,22 +384,22 @@ export default function Contact() {
                     <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                   </svg>
                 </div>
-                <h3 className="font-display text-2xl font-bold text-slate-900 dark:text-white mb-3">
+                <h3 className="font-display text-2xl font-bold text-neutral-900 dark:text-white mb-3">
                   {language === 'es' ? '¡Mensaje enviado!' : 'Message sent!'}
                 </h3>
-                <p className="text-slate-500 dark:text-slate-400 mb-8 max-w-xs leading-relaxed">
+                <p className="text-neutral-500 dark:text-neutral-400 mb-8 max-w-xs leading-relaxed">
                   {t('contact.form.success')}
                 </p>
                 <button
                   onClick={() => setStatus('idle')}
-                  className="px-6 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-medium text-slate-600 dark:text-slate-300 hover:border-indigo-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-all duration-200"
+                  className="px-6 py-2.5 rounded-xl border border-neutral-200 dark:border-neutral-700 text-sm font-medium text-neutral-600 dark:text-neutral-300 hover:border-teal-400 hover:text-teal-600 dark:hover:text-teal-400 transition-all duration-200"
                 >
                   {language === 'es' ? 'Enviar otro mensaje' : 'Send another message'}
                 </button>
               </div>
             ) : (
               <>
-                <h2 className="font-display text-2xl font-bold text-slate-900 dark:text-white mb-7">
+                <h2 className="font-display text-2xl font-bold text-neutral-900 dark:text-white mb-7">
                   {t('contact.form.title')}
                 </h2>
 
@@ -459,7 +459,7 @@ export default function Contact() {
                   <button
                     type="submit"
                     disabled={status === 'loading'}
-                    className="group relative w-full overflow-hidden bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-300 dark:disabled:bg-slate-700 text-white px-6 py-3.5 rounded-xl font-semibold text-sm tracking-wide transition-all duration-200 disabled:cursor-not-allowed flex items-center justify-center gap-2 shadow-lg shadow-indigo-500/20 hover:shadow-indigo-500/30"
+                    className="group relative w-full overflow-hidden bg-teal-600 hover:bg-teal-700 disabled:bg-neutral-300 dark:disabled:bg-neutral-700 text-white px-6 py-3.5 rounded-xl font-semibold text-sm tracking-wide transition-all duration-200 disabled:cursor-not-allowed flex items-center justify-center gap-2 shadow-lg shadow-teal-500/20 hover:shadow-teal-500/30"
                   >
                     {status === 'loading' ? (
                       <>
@@ -472,7 +472,7 @@ export default function Contact() {
                     ) : (
                       <>
                         {t('contact.form.button.send')}
-                        <svg className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                        <svg className="w-4 h-4 transition-transform duration-200 group-hover:tranneutral-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                           <path strokeLinecap="round" strokeLinejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
                         </svg>
                       </>

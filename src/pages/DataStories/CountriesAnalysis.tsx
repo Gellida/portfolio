@@ -46,9 +46,9 @@ export default function CountriesAnalysis() {
         canonical="https://josegellida.com/data-stories/countries-analysis"
       />
 
-      <div className="min-h-screen bg-gradient-to-b from-slate-950 to-slate-900">
+      <div className="min-h-screen bg-gradient-to-b from-neutral-950 to-neutral-900">
         {/* Hero Section */}
-        <section className="relative py-16 md:py-24 border-b border-slate-800">
+        <section className="relative py-16 md:py-24 border-b border-neutral-800">
           <div className="max-w-6xl mx-auto px-4 md:px-6">
             <div className="flex items-start gap-3 mb-6">
               <Globe className="w-8 h-8 text-teal-400 flex-shrink-0 mt-1" />
@@ -59,18 +59,18 @@ export default function CountriesAnalysis() {
                 </h1>
               </div>
             </div>
-            <p className="text-lg text-slate-300 max-w-3xl">
+            <p className="text-lg text-neutral-300 max-w-3xl">
               Un viaje de descubrimiento a través de datos económicos, demográficos y sociales que muestran 
               las verdades incómodas de nuestro mundo desigual.
             </p>
             <div className="mt-8 flex flex-wrap gap-3 text-sm">
-              <span className="px-4 py-1.5 rounded-full bg-slate-800 border border-slate-700 text-slate-300">
+              <span className="px-4 py-1.5 rounded-full bg-neutral-800 border border-neutral-700 text-neutral-300">
                 227 países y territorios
               </span>
-              <span className="px-4 py-1.5 rounded-full bg-slate-800 border border-slate-700 text-slate-300">
+              <span className="px-4 py-1.5 rounded-full bg-neutral-800 border border-neutral-700 text-neutral-300">
                 19 variables
               </span>
-              <span className="px-4 py-1.5 rounded-full bg-slate-800 border border-slate-700 text-slate-300">
+              <span className="px-4 py-1.5 rounded-full bg-neutral-800 border border-neutral-700 text-neutral-300">
                 US Census Bureau / CIA World Factbook
               </span>
             </div>
@@ -78,7 +78,7 @@ export default function CountriesAnalysis() {
         </section>
 
         {/* Tabs */}
-        <section className="sticky top-16 z-40 bg-slate-950/95 backdrop-blur border-b border-slate-800">
+        <section className="sticky top-16 z-40 bg-neutral-950/95 backdrop-blur border-b border-neutral-800">
           <div className="max-w-6xl mx-auto px-4 md:px-6">
             <div className="flex gap-1 overflow-x-auto">
               <button
@@ -86,7 +86,7 @@ export default function CountriesAnalysis() {
                 className={`px-6 py-4 font-semibold border-b-2 transition-colors whitespace-nowrap ${
                   activeTab === 'story'
                     ? 'text-teal-400 border-teal-400'
-                    : 'text-slate-400 border-transparent hover:text-slate-300'
+                    : 'text-neutral-400 border-transparent hover:text-neutral-300'
                 }`}
               >
                 Data Story
@@ -96,7 +96,7 @@ export default function CountriesAnalysis() {
                 className={`px-6 py-4 font-semibold border-b-2 transition-colors whitespace-nowrap ${
                   activeTab === 'graphics'
                     ? 'text-teal-400 border-teal-400'
-                    : 'text-slate-400 border-transparent hover:text-slate-300'
+                    : 'text-neutral-400 border-transparent hover:text-neutral-300'
                 }`}
               >
                 Gráficas Interactivas
@@ -106,7 +106,7 @@ export default function CountriesAnalysis() {
                 className={`px-6 py-4 font-semibold border-b-2 transition-colors whitespace-nowrap ${
                   activeTab === 'notebook'
                     ? 'text-teal-400 border-teal-400'
-                    : 'text-slate-400 border-transparent hover:text-slate-300'
+                    : 'text-neutral-400 border-transparent hover:text-neutral-300'
                 }`}
               >
                 <BookOpen className="w-4 h-4 inline-block mr-2" />
@@ -125,7 +125,7 @@ export default function CountriesAnalysis() {
                 <div className="space-y-6">
                   <div className="border-l-4 border-blue-400 pl-6">
                     <h2 className="text-3xl font-bold text-white mb-2">1. El Contexto: Conociendo los Datos</h2>
-                    <p className="text-slate-300">
+                    <p className="text-neutral-300">
                       Nuestro análisis comienza con un dataset de Kaggle que agrupa información de 227 países. 
                       Es un corte histórico (2008) pero contiene patrones que siguen siendo relevantes hoy.
                     </p>
@@ -162,49 +162,49 @@ export default function CountriesAnalysis() {
                 <div className="space-y-6">
                   <div className="border-l-4 border-green-400 pl-6">
                     <h2 className="text-3xl font-bold text-white mb-2">2. Cinco Variables bajo el Microscopio</h2>
-                    <p className="text-slate-300">
+                    <p className="text-neutral-300">
                       Examinamos a fondo los indicadores clave que definen la desigualdad global.
                     </p>
                   </div>
 
                   <div className="space-y-6">
                     {quantitativeVariables.map((variable, idx) => (
-                      <div key={idx} className="bg-slate-800 rounded-lg p-6 border border-slate-700 hover:border-slate-600 transition-colors">
+                      <div key={idx} className="bg-neutral-800 rounded-lg p-6 border border-neutral-700 hover:border-neutral-600 transition-colors">
                         <h3 className="text-xl font-bold text-white mb-4">{variable.label}</h3>
                         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
                           <div>
-                            <div className="text-sm text-slate-400">Media</div>
+                            <div className="text-sm text-neutral-400">Media</div>
                             <div className="text-2xl font-bold text-white">
                               {variable.mean?.toFixed(1) ?? 'N/A'}
                             </div>
                           </div>
                           <div>
-                            <div className="text-sm text-slate-400">Mediana</div>
+                            <div className="text-sm text-neutral-400">Mediana</div>
                             <div className="text-2xl font-bold text-white">
                               {variable.median?.toFixed(1) ?? 'N/A'}
                             </div>
                           </div>
                           <div>
-                            <div className="text-sm text-slate-400">Desv. Std</div>
+                            <div className="text-sm text-neutral-400">Desv. Std</div>
                             <div className="text-2xl font-bold text-white">
                               {variable.std?.toFixed(1) ?? 'N/A'}
                             </div>
                           </div>
                           <div>
-                            <div className="text-sm text-slate-400">Rango</div>
+                            <div className="text-sm text-neutral-400">Rango</div>
                             <div className="text-2xl font-bold text-white">
                               {variable.range?.toFixed(0) ?? 'N/A'}
                             </div>
                           </div>
                         </div>
-                        <p className="text-sm text-slate-400 mb-3">
+                        <p className="text-sm text-neutral-400 mb-3">
                           Mín: {variable.min?.toFixed(1)} | Máx: {variable.max?.toFixed(1)}
                         </p>
                         <div className="bg-red-900/20 border border-red-700/50 rounded p-3">
-                          <p className="text-sm text-slate-200">
+                          <p className="text-sm text-neutral-200">
                             <strong>⚠️ No es normal:</strong> Shapiro-Wilk p={variable.shapiroWilk?.pValue.toFixed(4)}
                           </p>
-                          <p className="text-xs text-slate-400 mt-1">
+                          <p className="text-xs text-neutral-400 mt-1">
                             Implicación: Usar métodos robustos o transformaciones logarítmicas en futuros modelos.
                           </p>
                         </div>
@@ -217,24 +217,24 @@ export default function CountriesAnalysis() {
                 <div className="space-y-6">
                   <div className="border-l-4 border-orange-400 pl-6">
                     <h2 className="text-3xl font-bold text-white mb-2">3. Patrones Ocultos: Las Correlaciones Revelan la Verdad</h2>
-                    <p className="text-slate-300">
+                    <p className="text-neutral-300">
                       Cuando relacionamos variables económicas, emergen patrones sorprendentes sobre cómo funciona el mundo.
                     </p>
                   </div>
 
                   <div className="grid grid-cols-1 gap-6">
                     {correlations.map((corr, idx) => (
-                      <div key={idx} className="bg-slate-800 rounded-lg p-6 border border-slate-700">
+                      <div key={idx} className="bg-neutral-800 rounded-lg p-6 border border-neutral-700">
                         <div className="flex items-start justify-between mb-4">
                           <div>
                             <h3 className="text-xl font-bold text-white mb-1">
                               {corr.label1} ↔ {corr.label2}
                             </h3>
-                            <p className="text-slate-300">{corr.description}</p>
+                            <p className="text-neutral-300">{corr.description}</p>
                           </div>
                           <div className="text-right">
                             <div className="text-3xl font-bold text-green-400">r = {corr.pearson.r.toFixed(3)}</div>
-                            <div className="text-xs text-slate-400">p &lt; 0.001</div>
+                            <div className="text-xs text-neutral-400">p &lt; 0.001</div>
                           </div>
                         </div>
 
@@ -253,38 +253,38 @@ print(f'r = {r:.3f}, p-valor = {p_value:.6f}')`}
                 <div className="space-y-6">
                   <div className="border-l-4 border-purple-400 pl-6">
                     <h2 className="text-3xl font-bold text-white mb-2">4. Asociaciones Categóricas: Región vs Desarrollo</h2>
-                    <p className="text-slate-300">
+                    <p className="text-neutral-300">
                       La geografía y el desarrollo no son independientes. Pruebas chi-cuadrado revelan asociaciones fuertes.
                     </p>
                   </div>
 
                   <div className="space-y-6">
                     {contingencyTests.map((test, idx) => (
-                      <div key={idx} className="bg-slate-800 rounded-lg p-6 border border-slate-700">
+                      <div key={idx} className="bg-neutral-800 rounded-lg p-6 border border-neutral-700">
                         <h3 className="text-lg font-bold text-white mb-4">
                           {test.var1} × {test.var2}
                         </h3>
                         <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
-                          <div className="bg-slate-700/50 rounded p-3">
-                            <div className="text-sm text-slate-400">Chi-cuadrado</div>
+                          <div className="bg-neutral-700/50 rounded p-3">
+                            <div className="text-sm text-neutral-400">Chi-cuadrado</div>
                             <div className="text-2xl font-bold text-white">{test.chi2.toFixed(2)}</div>
                           </div>
-                          <div className="bg-slate-700/50 rounded p-3">
-                            <div className="text-sm text-slate-400">p-valor</div>
+                          <div className="bg-neutral-700/50 rounded p-3">
+                            <div className="text-sm text-neutral-400">p-valor</div>
                             <div className="text-2xl font-bold text-green-400">&lt;0.001</div>
                           </div>
-                          <div className="bg-slate-700/50 rounded p-3">
-                            <div className="text-sm text-slate-400">Coef. Contingencia</div>
+                          <div className="bg-neutral-700/50 rounded p-3">
+                            <div className="text-sm text-neutral-400">Coef. Contingencia</div>
                             <div className="text-2xl font-bold text-white">{test.contingency.toFixed(3)}</div>
                           </div>
-                          <div className="bg-slate-700/50 rounded p-3">
-                            <div className="text-sm text-slate-400">Cramér's V</div>
+                          <div className="bg-neutral-700/50 rounded p-3">
+                            <div className="text-sm text-neutral-400">Cramér's V</div>
                             <div className="text-2xl font-bold text-blue-400">{test.cramersV.toFixed(3)}</div>
                           </div>
                         </div>
                         {test.significant && (
                           <div className="bg-green-900/20 border border-green-700/50 rounded p-3">
-                            <p className="text-sm text-slate-200">
+                            <p className="text-sm text-neutral-200">
                               ✓ <strong>Asociación significativa:</strong> Las variables están relacionadas.
                             </p>
                           </div>
@@ -298,7 +298,7 @@ print(f'r = {r:.3f}, p-valor = {p_value:.6f}')`}
                 <div className="space-y-6">
                   <div className="border-l-4 border-red-400 pl-6">
                     <h2 className="text-3xl font-bold text-white mb-2">5. Los 5 Hallazgos Más Importantes</h2>
-                    <p className="text-slate-300">
+                    <p className="text-neutral-300">
                       Síntesis de descubrimientos con evidencia numérica sólida.
                     </p>
                   </div>
@@ -320,7 +320,7 @@ print(f'r = {r:.3f}, p-valor = {p_value:.6f}')`}
                 <div className="space-y-6">
                   <div className="border-l-4 border-yellow-400 pl-6">
                     <h2 className="text-3xl font-bold text-white mb-2">6. El Mundo por Regiones</h2>
-                    <p className="text-slate-300">
+                    <p className="text-neutral-300">
                       Visión agregada del desarrollo económico por región geográfica.
                     </p>
                   </div>
@@ -335,7 +335,7 @@ print(f'r = {r:.3f}, p-valor = {p_value:.6f}')`}
                 {/* Conclusiones */}
                 <div className="bg-gradient-to-r from-blue-900/30 to-purple-900/30 rounded-lg p-8 border border-blue-700/50">
                   <h2 className="text-2xl font-bold text-white mb-4">Conclusiones</h2>
-                  <ul className="space-y-3 text-slate-300">
+                  <ul className="space-y-3 text-neutral-300">
                     <li className="flex gap-3">
                       <span className="text-blue-400 font-bold">✓</span>
                       <span>La tecnología sigue siendo un indicador de riqueza. GDP y acceso a teléfonos correlacionan fuertemente (r=0.83).</span>
@@ -366,7 +366,7 @@ print(f'r = {r:.3f}, p-valor = {p_value:.6f}')`}
                 <div className="space-y-6">
                   <div className="border-l-4 border-blue-400 pl-6">
                     <h2 className="text-4xl font-bold text-white mb-3">Gráficas Interactivas</h2>
-                    <p className="text-lg text-slate-300 max-w-3xl">
+                    <p className="text-lg text-neutral-300 max-w-3xl">
                       Visualizaciones modernas que revelan los patrones ocultos en los datos. 
                       Explora correlaciones, distribuciones y tendencias globales de manera interactiva.
                     </p>
@@ -410,7 +410,7 @@ print(f'r = {r:.3f}, p-valor = {p_value:.6f}')`}
                 <div className="space-y-8">
                   <div className="border-l-4 border-green-400 pl-6">
                     <h3 className="text-3xl font-bold text-white mb-2">Correlaciones Clave</h3>
-                    <p className="text-slate-300">Descubre cómo varían juntas las variables económicas mundiales</p>
+                    <p className="text-neutral-300">Descubre cómo varían juntas las variables económicas mundiales</p>
                   </div>
 
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
@@ -448,7 +448,7 @@ print(f'r = {r:.3f}, p-valor = {p_value:.6f}')`}
                 <div className="space-y-8">
                   <div className="border-l-4 border-purple-400 pl-6">
                     <h3 className="text-3xl font-bold text-white mb-2">Matriz de Correlaciones</h3>
-                    <p className="text-slate-300">Visualización completa de todas las relaciones entre variables</p>
+                    <p className="text-neutral-300">Visualización completa de todas las relaciones entre variables</p>
                   </div>
 
                   <ChartContainer
@@ -468,7 +468,7 @@ print(f'r = {r:.3f}, p-valor = {p_value:.6f}')`}
                 <div className="space-y-8">
                   <div className="border-l-4 border-orange-400 pl-6">
                     <h3 className="text-3xl font-bold text-white mb-2">Desarrollo por Región</h3>
-                    <p className="text-slate-300">GDP promedio comparativo entre regiones geográficas</p>
+                    <p className="text-neutral-300">GDP promedio comparativo entre regiones geográficas</p>
                   </div>
 
                   <ChartContainer
@@ -488,7 +488,7 @@ print(f'r = {r:.3f}, p-valor = {p_value:.6f}')`}
                 <div className="space-y-8">
                   <div className="border-l-4 border-cyan-400 pl-6">
                     <h3 className="text-3xl font-bold text-white mb-2">Mapa Global de Desarrollo</h3>
-                    <p className="text-slate-300">Visualización geográfica del GDP per cápita por país</p>
+                    <p className="text-neutral-300">Visualización geográfica del GDP per cápita por país</p>
                   </div>
 
                   <ChartContainer
@@ -547,7 +547,7 @@ print(f'r = {r:.3f}, p-valor = {p_value:.6f}')`}
                 {/* Conclusión visual */}
                 <div className="rounded-2xl overflow-hidden backdrop-blur-xl bg-gradient-to-br from-blue-900/30 via-purple-900/20 to-pink-900/30 border border-white/10 p-8">
                   <h3 className="text-2xl font-bold text-white mb-4">📊 Conclusión Visual</h3>
-                  <div className="space-y-3 text-slate-300">
+                  <div className="space-y-3 text-neutral-300">
                     <p>
                       Las gráficas revelan una verdad incómoda: <strong className="text-white">la desigualdad global es estructural</strong>. 
                       No es casualidad que los países ricos tengan más tecnología, mejor educación y menor mortalidad. 
@@ -570,12 +570,12 @@ print(f'r = {r:.3f}, p-valor = {p_value:.6f}')`}
                   kaggleDatasetLink={notebookResources.links.kaggleDataset}
                 />
 
-                <div className="bg-slate-800 rounded-lg p-8 border border-slate-700">
+                <div className="bg-neutral-800 rounded-lg p-8 border border-neutral-700">
                   <h3 className="text-xl font-bold text-white mb-4">¿Qué obtendré en el notebook?</h3>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div>
                       <h4 className="font-semibold text-white mb-3">📚 Contenido Completo</h4>
-                      <ul className="space-y-2 text-slate-300 text-sm">
+                      <ul className="space-y-2 text-neutral-300 text-sm">
                         <li>✓ Carga y limpieza del dataset</li>
                         <li>✓ Análisis descriptivo detallado</li>
                         <li>✓ Pruebas de normalidad (Shapiro-Wilk, K-S)</li>
@@ -585,7 +585,7 @@ print(f'r = {r:.3f}, p-valor = {p_value:.6f}')`}
                     </div>
                     <div>
                       <h4 className="font-semibold text-white mb-3">💻 Código Reutilizable</h4>
-                      <ul className="space-y-2 text-slate-300 text-sm">
+                      <ul className="space-y-2 text-neutral-300 text-sm">
                         <li>✓ Funciones de visualización (Seaborn)</li>
                         <li>✓ Tests estadísticos (SciPy)</li>
                         <li>✓ Manipulación de datos (Pandas)</li>
@@ -601,12 +601,12 @@ print(f'r = {r:.3f}, p-valor = {p_value:.6f}')`}
         </section>
 
         {/* Footer CTA */}
-        <section className="border-t border-slate-800 py-12 md:py-16">
+        <section className="border-t border-neutral-800 py-12 md:py-16">
           <div className="max-w-6xl mx-auto px-4 md:px-6 text-center">
             <h2 className="text-2xl font-bold text-white mb-4">
               ¿Quieres aprender más sobre Data Science?
             </h2>
-            <p className="text-slate-300 mb-6 max-w-2xl mx-auto">
+            <p className="text-neutral-300 mb-6 max-w-2xl mx-auto">
               Explora más proyectos, artículos y análisis en mi portafolio de Data Science.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-3">
@@ -618,7 +618,7 @@ print(f'r = {r:.3f}, p-valor = {p_value:.6f}')`}
               </a>
               <a
                 href="/data-stories/computational-statistics"
-                className="inline-block px-8 py-3 border border-slate-600 hover:border-slate-400 text-slate-200 font-semibold rounded-lg transition-colors"
+                className="inline-block px-8 py-3 border border-neutral-600 hover:border-neutral-400 text-neutral-200 font-semibold rounded-lg transition-colors"
               >
                 Clases de estadística computacional
               </a>

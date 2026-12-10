@@ -16,10 +16,10 @@ function DemoCard({
   children: React.ReactNode;
 }) {
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+    <div className="rounded-2xl border border-neutral-200 bg-white p-5 dark:border-neutral-800 dark:bg-neutral-900">
       <div className="mb-4">
-        <h4 className="font-display text-base font-bold text-slate-900 dark:text-white">{title}</h4>
-        {subtitle && <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{subtitle}</p>}
+        <h4 className="font-display text-base font-bold text-neutral-900 dark:text-white">{title}</h4>
+        {subtitle && <p className="mt-1 text-xs text-neutral-500 dark:text-neutral-400">{subtitle}</p>}
       </div>
       {children}
     </div>
@@ -56,7 +56,7 @@ export function RegressionDemo({ lang }: DemoProps) {
       subtitle={isEs ? 'Mueve pendiente e intercepto para minimizar el MSE' : 'Adjust slope and intercept to minimise MSE'}
     >
       <div className="grid gap-4 sm:grid-cols-2">
-        <label className="block text-xs font-medium text-slate-600 dark:text-slate-300">
+        <label className="block text-xs font-medium text-neutral-600 dark:text-neutral-300">
           {isEs ? 'Pendiente' : 'Slope'}: <span className="font-mono text-teal-700 dark:text-teal-400">{slope.toFixed(1)}</span>
           <input
             type="range"
@@ -68,7 +68,7 @@ export function RegressionDemo({ lang }: DemoProps) {
             className="mt-1 w-full accent-teal-600"
           />
         </label>
-        <label className="block text-xs font-medium text-slate-600 dark:text-slate-300">
+        <label className="block text-xs font-medium text-neutral-600 dark:text-neutral-300">
           {isEs ? 'Intercepto' : 'Intercept'}: <span className="font-mono text-teal-700 dark:text-teal-400">{intercept}</span>
           <input
             type="range"
@@ -81,8 +81,8 @@ export function RegressionDemo({ lang }: DemoProps) {
           />
         </label>
       </div>
-      <div className="mt-4 rounded-xl bg-slate-50 p-3 text-sm dark:bg-slate-950/60">
-        <span className="text-slate-600 dark:text-slate-400">MSE: </span>
+      <div className="mt-4 rounded-xl bg-neutral-50 p-3 text-sm dark:bg-neutral-950/60">
+        <span className="text-neutral-600 dark:text-neutral-400">MSE: </span>
         <span className="font-mono font-bold text-teal-700 dark:text-teal-400">{mse.toFixed(2)}</span>
       </div>
     </DemoCard>
@@ -107,7 +107,7 @@ export function BayesDemo({ lang }: DemoProps) {
       subtitle={isEs ? 'Probabilidad posterior tras un test positivo' : 'Posterior probability after a positive test'}
     >
       <div className="grid gap-4 sm:grid-cols-3">
-        <label className="block text-xs font-medium text-slate-600 dark:text-slate-300">
+        <label className="block text-xs font-medium text-neutral-600 dark:text-neutral-300">
           Prior: <span className="font-mono text-teal-700 dark:text-teal-400">{(prior * 100).toFixed(1)}%</span>
           <input
             type="range"
@@ -119,7 +119,7 @@ export function BayesDemo({ lang }: DemoProps) {
             className="mt-1 w-full accent-teal-600"
           />
         </label>
-        <label className="block text-xs font-medium text-slate-600 dark:text-slate-300">
+        <label className="block text-xs font-medium text-neutral-600 dark:text-neutral-300">
           {isEs ? 'Sensibilidad' : 'Sensitivity'}: <span className="font-mono text-teal-700 dark:text-teal-400">{(sensitivity * 100).toFixed(0)}%</span>
           <input
             type="range"
@@ -131,7 +131,7 @@ export function BayesDemo({ lang }: DemoProps) {
             className="mt-1 w-full accent-teal-600"
           />
         </label>
-        <label className="block text-xs font-medium text-slate-600 dark:text-slate-300">
+        <label className="block text-xs font-medium text-neutral-600 dark:text-neutral-300">
           {isEs ? 'Falso positivo' : 'False positive'}: <span className="font-mono text-teal-700 dark:text-teal-400">{(falsePositive * 100).toFixed(1)}%</span>
           <input
             type="range"
@@ -144,8 +144,8 @@ export function BayesDemo({ lang }: DemoProps) {
           />
         </label>
       </div>
-      <div className="mt-4 rounded-xl bg-slate-50 p-3 text-sm dark:bg-slate-950/60">
-        <span className="text-slate-600 dark:text-slate-400">{isEs ? 'Posterior P(H|+) = ' : 'Posterior P(H|+) = '}</span>
+      <div className="mt-4 rounded-xl bg-neutral-50 p-3 text-sm dark:bg-neutral-950/60">
+        <span className="text-neutral-600 dark:text-neutral-400">{isEs ? 'Posterior P(H|+) = ' : 'Posterior P(H|+) = '}</span>
         <span className="font-mono font-bold text-teal-700 dark:text-teal-400">{(posterior * 100).toFixed(1)}%</span>
       </div>
     </DemoCard>
@@ -171,7 +171,7 @@ export function MonteCarloDemo({ lang }: DemoProps) {
       title={isEs ? 'Estimación Monte Carlo de π' : 'Monte Carlo π estimation'}
       subtitle={isEs ? 'Aumenta N para observar la convergencia' : 'Increase N to observe convergence'}
     >
-      <label className="block text-xs font-medium text-slate-600 dark:text-slate-300">
+      <label className="block text-xs font-medium text-neutral-600 dark:text-neutral-300">
         {isEs ? 'Muestras (N)' : 'Samples (N)'}: <span className="font-mono text-teal-700 dark:text-teal-400">{samples}</span>
         <input
           type="range"
@@ -183,8 +183,8 @@ export function MonteCarloDemo({ lang }: DemoProps) {
           className="mt-1 w-full accent-teal-600"
         />
       </label>
-      <div className="mt-4 rounded-xl bg-slate-50 p-3 text-sm dark:bg-slate-950/60">
-        <span className="text-slate-600 dark:text-slate-400">π ≈ </span>
+      <div className="mt-4 rounded-xl bg-neutral-50 p-3 text-sm dark:bg-neutral-950/60">
+        <span className="text-neutral-600 dark:text-neutral-400">π ≈ </span>
         <span className="font-mono font-bold text-teal-700 dark:text-teal-400">{estimatePi.toFixed(4)}</span>
       </div>
     </DemoCard>
@@ -201,7 +201,7 @@ export function MarkovDemo({ lang }: DemoProps) {
       title={isEs ? 'Cadena de Markov (2 estados)' : '2-State Markov Chain'}
       subtitle={isEs ? 'Distribución estacionaria según probabilidad de permanencia' : 'Stationary distribution by retention probability'}
     >
-      <label className="block text-xs font-medium text-slate-600 dark:text-slate-300">
+      <label className="block text-xs font-medium text-neutral-600 dark:text-neutral-300">
         P(A → A): <span className="font-mono text-teal-700 dark:text-teal-400">{stayProb.toFixed(2)}</span>
         <input
           type="range"
@@ -213,8 +213,8 @@ export function MarkovDemo({ lang }: DemoProps) {
           className="mt-1 w-full accent-teal-600"
         />
       </label>
-      <div className="mt-4 rounded-xl bg-slate-50 p-3 text-sm dark:bg-slate-950/60">
-        <span className="text-slate-600 dark:text-slate-400">{isEs ? 'Estado estacionario A: ' : 'Steady state A: '}</span>
+      <div className="mt-4 rounded-xl bg-neutral-50 p-3 text-sm dark:bg-neutral-950/60">
+        <span className="text-neutral-600 dark:text-neutral-400">{isEs ? 'Estado estacionario A: ' : 'Steady state A: '}</span>
         <span className="font-mono font-bold text-teal-700 dark:text-teal-400">{(steadyA * 100).toFixed(1)}%</span>
       </div>
     </DemoCard>
@@ -230,7 +230,7 @@ export function GibbsDemo({ lang }: DemoProps) {
       title={isEs ? 'Muestreo de Gibbs bivariado' : 'Bivariate Gibbs Sampling'}
       subtitle={isEs ? 'Correlación entre X e Y en cada paso condicional' : 'Correlation between X and Y per conditional step'}
     >
-      <label className="block text-xs font-medium text-slate-600 dark:text-slate-300">
+      <label className="block text-xs font-medium text-neutral-600 dark:text-neutral-300">
         ρ: <span className="font-mono text-teal-700 dark:text-teal-400">{rho.toFixed(2)}</span>
         <input
           type="range"
@@ -242,8 +242,8 @@ export function GibbsDemo({ lang }: DemoProps) {
           className="mt-1 w-full accent-teal-600"
         />
       </label>
-      <div className="mt-4 rounded-xl bg-slate-50 p-3 text-sm dark:bg-slate-950/60">
-        <span className="text-slate-600 dark:text-slate-400">{isEs ? 'Varianza condicional (1 − ρ²): ' : 'Conditional variance (1 − ρ²): '}</span>
+      <div className="mt-4 rounded-xl bg-neutral-50 p-3 text-sm dark:bg-neutral-950/60">
+        <span className="text-neutral-600 dark:text-neutral-400">{isEs ? 'Varianza condicional (1 − ρ²): ' : 'Conditional variance (1 − ρ²): '}</span>
         <span className="font-mono font-bold text-teal-700 dark:text-teal-400">{(1 - rho * rho).toFixed(2)}</span>
       </div>
     </DemoCard>
@@ -260,7 +260,7 @@ export function MaintenanceMonteCarloDemo({ lang }: DemoProps) {
       title={isEs ? 'Mantenimiento predictivo' : 'Predictive maintenance'}
       subtitle={isEs ? 'Umbral de desgaste para intervenir antes de fallo' : 'Wear threshold to intervene before failure'}
     >
-      <label className="block text-xs font-medium text-slate-600 dark:text-slate-300">
+      <label className="block text-xs font-medium text-neutral-600 dark:text-neutral-300">
         {isEs ? 'Umbral (%)' : 'Threshold (%)'}: <span className="font-mono text-teal-700 dark:text-teal-400">{threshold}%</span>
         <input
           type="range"
@@ -272,8 +272,8 @@ export function MaintenanceMonteCarloDemo({ lang }: DemoProps) {
           className="mt-1 w-full accent-teal-600"
         />
       </label>
-      <div className="mt-4 rounded-xl bg-slate-50 p-3 text-sm dark:bg-slate-950/60">
-        <span className="text-slate-600 dark:text-slate-400">{isEs ? 'Coste esperado / ciclo: ' : 'Expected cost / cycle: '}</span>
+      <div className="mt-4 rounded-xl bg-neutral-50 p-3 text-sm dark:bg-neutral-950/60">
+        <span className="text-neutral-600 dark:text-neutral-400">{isEs ? 'Coste esperado / ciclo: ' : 'Expected cost / cycle: '}</span>
         <span className="font-mono font-bold text-teal-700 dark:text-teal-400">{expectedCost} €</span>
       </div>
     </DemoCard>
@@ -292,7 +292,7 @@ export function BreakEvenCaseDemo({ lang }: DemoProps) {
       title={isEs ? 'Punto de equilibrio (Break-even)' : 'Break-even analysis'}
       subtitle={isEs ? 'Unidades necesarias según precio de venta' : 'Units required by selling price'}
     >
-      <label className="block text-xs font-medium text-slate-600 dark:text-slate-300">
+      <label className="block text-xs font-medium text-neutral-600 dark:text-neutral-300">
         {isEs ? 'Precio (€)' : 'Price (€)'}: <span className="font-mono text-teal-700 dark:text-teal-400">{price} €</span>
         <input
           type="range"
@@ -304,8 +304,8 @@ export function BreakEvenCaseDemo({ lang }: DemoProps) {
           className="mt-1 w-full accent-teal-600"
         />
       </label>
-      <div className="mt-4 rounded-xl bg-slate-50 p-3 text-sm dark:bg-slate-950/60">
-        <span className="text-slate-600 dark:text-slate-400">{isEs ? 'Unidades de equilibrio: ' : 'Break-even units: '}</span>
+      <div className="mt-4 rounded-xl bg-neutral-50 p-3 text-sm dark:bg-neutral-950/60">
+        <span className="text-neutral-600 dark:text-neutral-400">{isEs ? 'Unidades de equilibrio: ' : 'Break-even units: '}</span>
         <span className="font-mono font-bold text-teal-700 dark:text-teal-400">{breakEvenUnits}</span>
       </div>
     </DemoCard>

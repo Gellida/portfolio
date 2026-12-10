@@ -38,36 +38,18 @@ export default function Home() {
       />
 
       {/* Hero */}
-      <section className="relative overflow-hidden bg-slate-50 dark:bg-slate-950">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-70"
-          style={{
-            backgroundImage:
-              'linear-gradient(rgba(15, 23, 42, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(15, 23, 42, 0.04) 1px, transparent 1px)',
-            backgroundSize: '36px 36px',
-            backgroundPosition: 'center',
-          }}
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-white/70 via-white/30 to-transparent dark:from-slate-950/80 dark:via-slate-950/40"
-        />
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-20 md:pt-32 md:pb-28 flex flex-col md:flex-row items-center justify-between gap-12">
-          <div className="md:w-3/5 space-y-6 z-10">
-            <div className="inline-flex items-center px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20 text-sm font-medium">
-              <span className="flex w-2 h-2 rounded-full bg-emerald-500 mr-2 animate-pulse"></span>
-              {t('home.hero.available')}
-            </div>
+      <section className="relative bg-neutral-50 dark:bg-neutral-950">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-20 md:pt-28 md:pb-24 flex flex-col md:flex-row items-center justify-between gap-12">
+          <div className="md:w-3/5 space-y-6">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-neutral-500 dark:text-neutral-400">
+              Madrid, España · {t('home.hero.available')}
+            </p>
 
-            <h1 className="text-[clamp(1.85rem,3.9vw,3.6rem)] font-display font-extrabold leading-[1.06] tracking-tight text-slate-900 dark:text-white animate-fade-in-up fade-delay-100">
-              {t('home.hero.title.start')}{' '}
-              <span className="text-teal-700 dark:text-teal-400">{t('home.hero.title.data')}</span>{' '}
-              {t('home.hero.title.middle')}{' '}
-              <span className="text-sky-700 dark:text-sky-400">{t('home.hero.title.solutions')}</span>.
+            <h1 className="text-[clamp(2rem,4vw,3.6rem)] font-display font-bold leading-[1.08] tracking-tight text-neutral-900 dark:text-neutral-50">
+              {t('home.hero.title.start')} {t('home.hero.title.data')} {t('home.hero.title.middle')} {t('home.hero.title.solutions')}.
             </h1>
 
-            <p className="text-lg md:text-xl text-slate-600 dark:text-slate-400 max-w-2xl animate-fade-in-up fade-delay-220">
+            <p className="text-lg md:text-xl text-neutral-600 dark:text-neutral-400 max-w-2xl leading-relaxed">
               {t('home.hero.description')}
             </p>
 
@@ -80,7 +62,7 @@ export default function Home() {
               </Link>
               <Link
                 to="/contact"
-                className="px-8 py-3 rounded-lg bg-white hover:bg-slate-100 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-700 font-medium transition-colors flex items-center justify-center"
+                className="px-8 py-3 rounded-lg bg-white hover:bg-neutral-100 dark:bg-neutral-900 dark:hover:bg-neutral-800 text-neutral-900 dark:text-white border border-neutral-200 dark:border-neutral-700 font-medium transition-colors flex items-center justify-center"
               >
                 {t('home.hero.contact')}
               </Link>
@@ -91,7 +73,7 @@ export default function Home() {
                 href="https://github.com/gellida"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white transition-colors"
+                className="text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white transition-colors"
                 aria-label="GitHub"
               >
                 <GitFork size={24} />
@@ -100,14 +82,14 @@ export default function Home() {
                 href="https://linkedin.com/in/jose-gellida"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-slate-500 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400 transition-colors"
+                className="text-neutral-500 hover:text-blue-600 dark:text-neutral-400 dark:hover:text-blue-400 transition-colors"
                 aria-label="LinkedIn"
               >
                 <Link2 size={24} />
               </a>
               <a
                 href="mailto:gellida.dev@gmail.com"
-                className="text-slate-500 hover:text-emerald-600 dark:text-slate-400 dark:hover:text-emerald-400 transition-colors"
+                className="text-neutral-500 hover:text-emerald-600 dark:text-neutral-400 dark:hover:text-emerald-400 transition-colors"
                 aria-label="Email"
               >
                 <Mail size={24} />
@@ -116,9 +98,9 @@ export default function Home() {
           </div>
 
           <div className="hidden md:flex md:w-2/5 justify-end relative animate-fade-in-up fade-delay-180">
-            <div className="w-full max-w-sm rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm p-6 shadow-lg space-y-4">
-              <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
-                <span className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400">
+            <div className="w-full max-w-sm rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white/90 dark:bg-neutral-900/90 backdrop-blur-sm p-6 shadow-lg space-y-4">
+              <div className="flex items-center justify-between border-b border-neutral-200 dark:border-neutral-800 pb-3">
+                <span className="text-xs font-semibold uppercase tracking-[0.16em] text-neutral-500 dark:text-neutral-400">
                   {language === 'es' ? 'Sistemas en producción' : 'Systems in production'}
                 </span>
                 <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700 dark:text-emerald-400">
@@ -129,13 +111,13 @@ export default function Home() {
 
               <Link
                 to="/projects/ocularia"
-                className="block rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 p-4 transition-colors hover:border-teal-600/50"
+                className="block rounded-xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-950/60 p-4 transition-colors hover:border-teal-600/50"
               >
                 <div className="flex items-center justify-between">
-                  <span className="font-display font-bold text-slate-900 dark:text-white">OcularIA / VIGIA</span>
+                  <span className="font-display font-bold text-neutral-900 dark:text-white">OcularIA / VIGIA</span>
                   <span className="text-xs font-medium text-teal-700 dark:text-teal-400">FastAPI · Next.js</span>
                 </div>
-                <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
+                <p className="mt-1 text-xs text-neutral-600 dark:text-neutral-400">
                   {language === 'es'
                     ? 'Plataforma clínica multi-tenant con scoring OSDI, triaje y fallback determinista.'
                     : 'Multi-tenant clinical platform with OSDI scoring, triage and deterministic fallback.'}
@@ -144,13 +126,13 @@ export default function Home() {
 
               <Link
                 to="/projects/via3d"
-                className="block rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 p-4 transition-colors hover:border-teal-600/50"
+                className="block rounded-xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-950/60 p-4 transition-colors hover:border-teal-600/50"
               >
                 <div className="flex items-center justify-between">
-                  <span className="font-display font-bold text-slate-900 dark:text-white">Via3D Madrid</span>
+                  <span className="font-display font-bold text-neutral-900 dark:text-white">Via3D Madrid</span>
                   <span className="text-xs font-medium text-sky-700 dark:text-sky-400">Three.js · GTFS-RT</span>
                 </div>
-                <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
+                <p className="mt-1 text-xs text-neutral-600 dark:text-neutral-400">
                   {language === 'es'
                     ? 'Mapa 3D en tiempo real de ~100 trenes de Cercanías sobre 12 líneas y 95 estaciones.'
                     : 'Real-time 3D map of ~100 Cercanías Madrid trains across 12 lines and 95 stations.'}
@@ -162,13 +144,13 @@ export default function Home() {
       </section>
 
       {/* Sobre mí preview */}
-      <section className="py-20 bg-white dark:bg-slate-800/30 border-y border-slate-200 dark:border-slate-800">
+      <section className="py-20 bg-white dark:bg-neutral-900/50 border-y border-neutral-200 dark:border-neutral-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row gap-12 items-center">
             <div className="md:w-1/2">
-              <div className="relative w-full max-w-md mx-auto aspect-square rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700">
-                <div className="w-full h-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
-                  <span className="text-slate-500 dark:text-slate-500 flex flex-col items-center"> 
+              <div className="relative w-full max-w-md mx-auto aspect-square rounded-2xl overflow-hidden border border-neutral-200 dark:border-neutral-700">
+                <div className="w-full h-full bg-neutral-100 dark:bg-neutral-800 flex items-center justify-center">
+                  <span className="text-neutral-500 dark:text-neutral-500 flex flex-col items-center"> 
                     <img
                         src={import.meta.env.BASE_URL + 'yo.JPEG'}
                         alt={t('home.about.photoAlt')}
@@ -188,34 +170,28 @@ export default function Home() {
                 <span className="inline-block w-1.5 h-8 rounded-full bg-teal-600 dark:bg-teal-400" aria-hidden="true" />
                 {t('home.about.title')}
               </h2>
-              <p className="text-slate-600 dark:text-slate-400 text-lg leading-relaxed">
+              <p className="text-neutral-600 dark:text-neutral-400 text-lg leading-relaxed">
                 {t('home.about.description')}
               </p>
-              <div
-                className="relative grid grid-cols-1 sm:grid-cols-2 gap-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70 p-4 sm:p-5 overflow-hidden animate-fade-in-up fade-delay-100"
-              >
-                <article
-                  className="relative rounded-xl border border-slate-200/70 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 animate-fade-in-up fade-delay-220 transition-transform duration-300 hover:-translate-y-0.5"
-                >
-                  <p className="text-xs uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400 mb-2">
+              <div className="grid grid-cols-2 gap-6 border-t border-neutral-200 dark:border-neutral-800 pt-6">
+                <div>
+                  <p className="text-xs uppercase tracking-[0.16em] text-neutral-500 dark:text-neutral-400">
                     {t('home.about.metric1Label')}
                   </p>
-                  <p className="text-5xl leading-none font-black text-slate-900 dark:text-white">
-                    {experienceYears}<span className="text-teal-600 dark:text-teal-400">+</span>
+                  <p className="mt-1 text-3xl font-display font-bold text-neutral-900 dark:text-neutral-50">
+                    {experienceYears}+
                   </p>
-                  <p className="mt-3 text-sm text-slate-600 dark:text-slate-300">{t('home.about.experience')}</p>
-                </article>
-                <article
-                  className="relative rounded-xl border border-slate-200/70 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 animate-fade-in-up fade-delay-320 transition-transform duration-300 hover:-translate-y-0.5"
-                >
-                  <p className="text-xs uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400 mb-2">
+                  <p className="mt-1 text-sm text-neutral-600 dark:text-neutral-400">{t('home.about.experience')}</p>
+                </div>
+                <div>
+                  <p className="text-xs uppercase tracking-[0.16em] text-neutral-500 dark:text-neutral-400">
                     {t('home.about.metric2Label')}
                   </p>
-                  <p className="text-5xl leading-none font-black text-slate-900 dark:text-white">
+                  <p className="mt-1 text-3xl font-display font-bold text-neutral-900 dark:text-neutral-50">
                     {experience.length}
                   </p>
-                  <p className="mt-3 text-sm text-slate-600 dark:text-slate-300">{t('home.about.roles')}</p>
-                </article>
+                  <p className="mt-1 text-sm text-neutral-600 dark:text-neutral-400">{t('home.about.roles')}</p>
+                </div>
               </div>
               <Link
                 to="/about"
@@ -230,7 +206,7 @@ export default function Home() {
 
       {/* Tecnologías */}
       <Section title={t('home.tech.title')} subtitle={t('home.tech.subtitle')}>
-        <p className="text-lg mb-8 text-slate-600 dark:text-slate-400">
+        <p className="text-lg mb-8 text-neutral-600 dark:text-neutral-400">
           {t('home.tech.description.start')}
           <span className="text-teal-700 dark:text-teal-400 font-semibold">{t('home.tech.description.highlight1')}</span>
           {t('home.tech.description.middle')}
@@ -248,7 +224,7 @@ export default function Home() {
       {/* Previsualización: Proyectos */}
       <Section title={t('home.projects.title')} subtitle={t('home.projects.subtitle')}>
         <div className="flex items-center justify-between mb-6">
-          <p className="text-slate-600 dark:text-slate-400">{t('home.projects.description')}</p>
+          <p className="text-neutral-600 dark:text-neutral-400">{t('home.projects.description')}</p>
           <Link
             to="/projects"
             className="hidden sm:inline-flex items-center text-teal-700 hover:text-teal-800 dark:text-teal-400 dark:hover:text-teal-300 font-medium"
@@ -273,16 +249,13 @@ export default function Home() {
 
       {/* CTA */}
       <section className="py-20 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-teal-500/15 text-teal-700 dark:text-teal-400 mb-6">
-          <Mail size={32} />
-        </div>
         <h2 className="text-3xl md:text-5xl font-bold mb-6">{t('home.cta.title')}</h2>
-        <p className="text-slate-600 dark:text-slate-400 text-lg mb-10">
+        <p className="text-neutral-600 dark:text-neutral-400 text-lg mb-10">
           {t('home.cta.description')}
         </p>
         <Link
           to="/contact"
-          className="inline-flex items-center px-8 py-4 rounded-lg bg-teal-600 hover:bg-teal-700 text-white font-medium text-lg transition-transform hover:-translate-y-1 shadow-lg shadow-teal-500/20"
+          className="inline-flex items-center px-8 py-4 rounded-lg bg-teal-600 hover:bg-teal-700 text-white font-medium text-lg transition-transform hover:-tranneutral-y-1 shadow-lg shadow-teal-500/20"
         >
           {t('home.cta.button')}
         </Link>

@@ -60,7 +60,7 @@ export default function Via3D() {
         type="article"
       />
 
-      <header className="border-b border-slate-200 bg-slate-50 py-16 dark:border-slate-800 dark:bg-slate-950">
+      <header className="border-b border-neutral-200 bg-neutral-50 py-16 dark:border-neutral-800 dark:bg-neutral-950">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-sky-700 dark:text-sky-400">
             {isEs ? 'En producción · Tiempo real & 3D' : 'In production · Real-time & 3D'}
@@ -68,7 +68,7 @@ export default function Via3D() {
           <h1 className="mt-3 text-4xl font-bold md:text-5xl">
             {isEs ? 'Via3D: Cercanías Madrid en 3D' : 'Via3D: Madrid Commuter Rail in 3D'}
           </h1>
-          <p className="mt-4 max-w-3xl text-lg text-slate-600 dark:text-slate-400">
+          <p className="mt-4 max-w-3xl text-lg text-neutral-600 dark:text-neutral-400">
             {seo.description}
           </p>
 
@@ -86,7 +86,7 @@ export default function Via3D() {
               href="https://github.com/Gellida/vias"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-5 py-2.5 text-sm font-medium text-slate-900 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:hover:bg-slate-800"
+              className="inline-flex items-center gap-2 rounded-lg border border-neutral-200 bg-white px-5 py-2.5 text-sm font-medium text-neutral-900 transition-colors hover:bg-neutral-100 dark:border-neutral-700 dark:bg-neutral-900 dark:text-white dark:hover:bg-neutral-800"
             >
               <GitFork size={16} />
               {isEs ? 'Código en GitHub' : 'Source on GitHub'}
@@ -100,7 +100,7 @@ export default function Via3D() {
         subtitle={isEs ? 'Capturas reales de la aplicación desplegada' : 'Real screenshots from the deployed application'}
       >
         <div className="grid gap-6 md:grid-cols-2">
-          <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+          <div className="overflow-hidden rounded-2xl border border-neutral-200 bg-white dark:border-neutral-800 dark:bg-neutral-900">
             <img
               src={import.meta.env.BASE_URL + 'via3d-preview.png'}
               alt={isEs ? 'Vista general 3D de Via3D Madrid' : 'Via3D Madrid 3D overview'}
@@ -108,7 +108,7 @@ export default function Via3D() {
               loading="lazy"
             />
           </div>
-          <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+          <div className="overflow-hidden rounded-2xl border border-neutral-200 bg-white dark:border-neutral-800 dark:bg-neutral-900">
             <img
               src={import.meta.env.BASE_URL + 'via3d-station.png'}
               alt={isEs ? 'Panel de estación y salidas en Via3D' : 'Via3D station and departures panel'}
@@ -121,16 +121,16 @@ export default function Via3D() {
 
       <Section
         title={isEs ? 'Arquitectura por capas' : 'Layered architecture'}
-        className="border-y border-slate-200/60 bg-white/50 dark:border-slate-800/60 dark:bg-slate-900/40"
+        className="border-y border-neutral-200/60 bg-white/50 dark:border-neutral-800/60 dark:bg-neutral-900/40"
       >
         <div className="grid gap-4 md:grid-cols-2">
           {stack.map((item) => (
             <div
               key={item.layer}
-              className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900"
+              className="rounded-2xl border border-neutral-200 bg-white p-6 dark:border-neutral-800 dark:bg-neutral-900"
             >
               <h3 className="text-base font-bold text-teal-700 dark:text-teal-400">{item.layer}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">{item.tech}</p>
+              <p className="mt-2 text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">{item.tech}</p>
             </div>
           ))}
         </div>
@@ -141,7 +141,7 @@ export default function Via3D() {
           {features.map((feat) => (
             <li
               key={feat}
-              className="rounded-xl border border-slate-200 bg-white p-4 text-slate-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300"
+              className="rounded-xl border border-neutral-200 bg-white p-4 text-neutral-700 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300"
             >
               {feat}
             </li>

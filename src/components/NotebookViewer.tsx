@@ -73,14 +73,14 @@ export const NotebookViewer: React.FC<NotebookViewerProps> = ({
   };
 
   return (
-    <div className="w-full bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 rounded-xl p-8 border border-slate-700 shadow-2xl">
+    <div className="w-full bg-gradient-to-br from-neutral-900 via-neutral-800 to-neutral-900 rounded-xl p-8 border border-neutral-700 shadow-2xl">
       {/* Header */}
       <div className="mb-8">
         <div className="flex items-center gap-3 mb-2">
           <BookOpen className="w-6 h-6 text-blue-400" />
           <h2 className="text-2xl font-bold text-white">{notebookTitle}</h2>
         </div>
-        <p className="text-slate-300">{description}</p>
+        <p className="text-neutral-300">{description}</p>
       </div>
 
       {/* Acciones principales */}
@@ -90,14 +90,14 @@ export const NotebookViewer: React.FC<NotebookViewerProps> = ({
           href={googleColabLink}
           target="_blank"
           rel="noopener noreferrer"
-          className="group flex items-center gap-3 p-4 bg-slate-700 hover:bg-yellow-600 rounded-lg transition-all duration-300 border border-slate-600 hover:border-yellow-400"
+          className="group flex items-center gap-3 p-4 bg-neutral-700 hover:bg-yellow-600 rounded-lg transition-all duration-300 border border-neutral-600 hover:border-yellow-400"
         >
-          <div className="w-10 h-10 rounded bg-yellow-400 flex items-center justify-center text-slate-900 font-bold group-hover:scale-110 transition-transform">
+          <div className="w-10 h-10 rounded bg-yellow-400 flex items-center justify-center text-neutral-900 font-bold group-hover:scale-110 transition-transform">
             ▶
           </div>
           <div>
             <div className="font-semibold text-white">Ejecutar en Google Colab</div>
-            <div className="text-sm text-slate-300">Código interactivo y en vivo</div>
+            <div className="text-sm text-neutral-300">Código interactivo y en vivo</div>
           </div>
         </a>
  
@@ -108,7 +108,7 @@ export const NotebookViewer: React.FC<NotebookViewerProps> = ({
         {/* Descargar */}
         <button
           onClick={downloadNotebook}
-          className="flex items-center justify-center gap-2 p-3 bg-slate-700 hover:bg-emerald-600 rounded-lg transition-colors border border-slate-600 hover:border-emerald-400 text-white font-medium"
+          className="flex items-center justify-center gap-2 p-3 bg-neutral-700 hover:bg-emerald-600 rounded-lg transition-colors border border-neutral-600 hover:border-emerald-400 text-white font-medium"
         >
           <Download className="w-4 h-4" />
           Descargar .ipynb
@@ -117,7 +117,7 @@ export const NotebookViewer: React.FC<NotebookViewerProps> = ({
         {/* Copiar Colab */}
         <button
           onClick={() => copyToClipboard(googleColabLink, 'colab')}
-          className="flex items-center justify-center gap-2 p-3 bg-slate-700 hover:bg-orange-600 rounded-lg transition-colors border border-slate-600 hover:border-orange-400 text-white font-medium"
+          className="flex items-center justify-center gap-2 p-3 bg-neutral-700 hover:bg-orange-600 rounded-lg transition-colors border border-neutral-600 hover:border-orange-400 text-white font-medium"
         >
           <Share2 className="w-4 h-4" />
           {copied === 'colab' ? 'Copiado!' : 'Copiar enlace'}
@@ -128,7 +128,7 @@ export const NotebookViewer: React.FC<NotebookViewerProps> = ({
           href={kaggleDatasetLink}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center justify-center gap-2 p-3 bg-slate-700 hover:bg-purple-600 rounded-lg transition-colors border border-slate-600 hover:border-purple-400 text-white font-medium"
+          className="flex items-center justify-center gap-2 p-3 bg-neutral-700 hover:bg-purple-600 rounded-lg transition-colors border border-neutral-600 hover:border-purple-400 text-white font-medium"
         >
             <BookOpen className="w-4 h-4" />
             Ver dataset en Kaggle
@@ -136,8 +136,8 @@ export const NotebookViewer: React.FC<NotebookViewerProps> = ({
       </div>
 
       {/* Info */}
-      <div className="bg-slate-700/50 rounded-lg p-4 border border-slate-600">
-        <p className="text-sm text-slate-300">
+      <div className="bg-neutral-700/50 rounded-lg p-4 border border-neutral-600">
+        <p className="text-sm text-neutral-300">
           <span className="font-semibold text-white">Nota:</span> Este análisis combina una visualización interactiva con acceso al notebook completo. 
           Puedes explorar los gráficos aquí o ir al notebook para ver todo el código Python paso a paso.
         </p>

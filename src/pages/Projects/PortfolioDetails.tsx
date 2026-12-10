@@ -97,12 +97,12 @@ export default function PortfolioDetails() {
         type="article"
       />
 
-      <div className="relative overflow-hidden bg-slate-50 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 py-16">
+      <div className="relative overflow-hidden bg-neutral-50 dark:bg-neutral-900 border-b border-neutral-200 dark:border-neutral-800 py-16">
         <div className="pointer-events-none absolute -top-24 -right-20 h-64 w-64 rounded-full bg-cyan-400/20 blur-3xl"></div>
         <div className="pointer-events-none absolute -bottom-24 -left-20 h-72 w-72 rounded-full bg-emerald-500/20 blur-3xl"></div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h1 className="text-4xl md:text-5xl font-bold mb-4">{language === 'es' ? 'Portafolio Web Personal' : 'Personal Web Portfolio'}</h1>
-          <p className="text-xl text-slate-600 dark:text-slate-400 max-w-4xl">
+          <p className="text-xl text-neutral-600 dark:text-neutral-400 max-w-4xl">
             {language === 'es'
               ? 'Proyecto enfocado en presentar experiencia, stack tecnológico y trabajos destacados con una experiencia moderna, rápida y adaptable a diferentes dispositivos.'
               : 'Project focused on showcasing experience, technology stack, and featured work with a modern, fast, and device-adaptive experience.'}
@@ -119,7 +119,7 @@ export default function PortfolioDetails() {
           {tools.map((tool) => (
             <li
               key={tool}
-              className="rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-4 text-slate-700 dark:text-slate-300"
+              className="rounded-xl bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 p-4 text-neutral-700 dark:text-neutral-300"
             >
               {tool}
             </li>
@@ -135,10 +135,10 @@ export default function PortfolioDetails() {
           {imageSlots.map((slot) => (
             <div
               key={slot.title}
-              className="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 min-h-52"
+              className="rounded-2xl overflow-hidden border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 min-h-52"
             >
               {slot.src ? (
-                <div className="aspect-[16/9] bg-slate-100 dark:bg-slate-900">
+                <div className="aspect-[16/9] bg-neutral-100 dark:bg-neutral-900">
                     <img
                         src={slot.src}
                         alt={slot.title}
@@ -151,11 +151,11 @@ export default function PortfolioDetails() {
                     />
                     </div>
               ) : (
-                <div className="h-full min-h-52 border-2 border-dashed border-slate-300 dark:border-slate-600 bg-gradient-to-br from-slate-100 to-slate-50 dark:from-slate-800 dark:to-slate-900 p-6 flex items-center justify-center text-center">
+                <div className="h-full min-h-52 border-2 border-dashed border-neutral-300 dark:border-neutral-600 bg-gradient-to-br from-neutral-100 to-neutral-50 dark:from-neutral-800 dark:to-neutral-900 p-6 flex items-center justify-center text-center">
                   <div>
-                    <p className="text-sm uppercase tracking-wide text-slate-500 dark:text-slate-400">{slot.title}</p>
-                    <p className="text-lg font-semibold text-slate-700 dark:text-slate-200 mt-2">{language === 'es' ? 'Placeholder de imagen' : 'Image placeholder'}</p>
-                    <p className="text-sm text-slate-500 dark:text-slate-400 mt-2">{slot.hint}</p>
+                    <p className="text-sm uppercase tracking-wide text-neutral-500 dark:text-neutral-400">{slot.title}</p>
+                    <p className="text-lg font-semibold text-neutral-700 dark:text-neutral-200 mt-2">{language === 'es' ? 'Placeholder de imagen' : 'Image placeholder'}</p>
+                    <p className="text-sm text-neutral-500 dark:text-neutral-400 mt-2">{slot.hint}</p>
                   </div>
                 </div>
               )}
@@ -174,7 +174,7 @@ export default function PortfolioDetails() {
           {highlights.map((item) => (
             <p
               key={item}
-              className="rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-4 text-slate-700 dark:text-slate-300"
+              className="rounded-xl bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 p-4 text-neutral-700 dark:text-neutral-300"
             >
               {item}
             </p>

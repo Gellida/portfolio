@@ -8,7 +8,7 @@ export default function NotFound() {
   const isEs = language === 'es';
 
   return (
-    <div className="relative overflow-hidden bg-slate-50 dark:bg-slate-900">
+    <div className="relative overflow-hidden bg-neutral-50 dark:bg-neutral-950">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-60"
@@ -41,7 +41,7 @@ export default function NotFound() {
             {isEs ? 'Esta página no existe' : 'This page does not exist'}
           </h1>
 
-          <p className="mx-auto mt-4 max-w-xl text-lg text-slate-600 dark:text-slate-400">
+          <p className="mx-auto mt-4 max-w-xl text-lg text-neutral-600 dark:text-neutral-400">
             {isEs
               ? 'Puede que el enlace esté mal escrito o que la página se haya movido. Te dejo algunos atajos para seguir navegando.'
               : 'The link may be misspelled or the page may have moved. Here are some shortcuts to keep browsing.'}
@@ -57,14 +57,14 @@ export default function NotFound() {
             </Link>
             <Link
               to="/projects"
-              className="inline-flex items-center justify-center rounded-lg border border-slate-200 bg-white px-6 py-3 font-medium text-slate-900 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:hover:bg-slate-700"
+              className="inline-flex items-center justify-center rounded-lg border border-neutral-200 bg-white px-6 py-3 font-medium text-neutral-900 transition-colors hover:bg-neutral-100 dark:border-neutral-700 dark:bg-neutral-800 dark:text-white dark:hover:bg-neutral-700"
             >
               <Compass size={18} className="mr-2" />
               {isEs ? 'Ver proyectos' : 'View projects'}
             </Link>
             <Link
               to="/contact"
-              className="inline-flex items-center justify-center rounded-lg border border-slate-200 bg-white px-6 py-3 font-medium text-slate-900 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:hover:bg-slate-700"
+              className="inline-flex items-center justify-center rounded-lg border border-neutral-200 bg-white px-6 py-3 font-medium text-neutral-900 transition-colors hover:bg-neutral-100 dark:border-neutral-700 dark:bg-neutral-800 dark:text-white dark:hover:bg-neutral-700"
             >
               <Mail size={18} className="mr-2" />
               {isEs ? 'Contacto' : 'Contact'}

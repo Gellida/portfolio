@@ -126,7 +126,7 @@ export default function ComputationalStats() {
         type="article"
       />
 
-      <header className="relative overflow-hidden border-b border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-900">
+      <header className="relative overflow-hidden border-b border-neutral-200 bg-neutral-50 dark:border-neutral-800 dark:bg-neutral-900">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 opacity-80"
@@ -137,7 +137,7 @@ export default function ComputationalStats() {
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-6 top-8 hidden select-none font-display text-[12rem] font-black leading-none text-indigo-500/10 md:block"
+          className="pointer-events-none absolute -right-6 top-8 hidden select-none font-display text-[12rem] font-black leading-none text-teal-500/10 md:block"
         >
           π
         </div>
@@ -149,12 +149,12 @@ export default function ComputationalStats() {
           <h1 className="mt-4 max-w-3xl font-display text-4xl font-bold leading-tight tracking-tight md:text-5xl">
             {text.title}
           </h1>
-          <p className="mt-4 max-w-2xl text-lg text-slate-600 dark:text-slate-400">{text.intro}</p>
+          <p className="mt-4 max-w-2xl text-lg text-neutral-600 dark:text-neutral-400">{text.intro}</p>
           <ul className="mt-6 flex flex-wrap gap-2">
             {text.meta.map((item) => (
               <li
                 key={item}
-                className="rounded-full border border-slate-200 bg-white px-3 py-1 text-sm text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
+                className="rounded-full border border-neutral-200 bg-white px-3 py-1 text-sm text-neutral-600 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-300"
               >
                 {item}
               </li>
@@ -168,7 +168,7 @@ export default function ComputationalStats() {
           aria-label={text.contents}
           className="mb-10 lg:sticky lg:top-24 lg:mb-0 lg:self-start"
         >
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-neutral-500 dark:text-neutral-400">
             {text.contents}
           </p>
           <ol className="flex gap-2 overflow-x-auto pb-2 lg:block lg:space-y-1 lg:overflow-visible lg:pb-0">
@@ -176,9 +176,9 @@ export default function ComputationalStats() {
               <li key={lesson.id} className="flex-shrink-0">
                 <a
                   href={`#${lesson.id}`}
-                  className="flex items-center gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-sm text-slate-600 transition-colors hover:bg-white hover:text-indigo-600 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-indigo-400"
+                  className="flex items-center gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-sm text-neutral-600 transition-colors hover:bg-white hover:text-teal-600 dark:text-neutral-300 dark:hover:bg-neutral-800 dark:hover:text-teal-400"
                 >
-                  <span className="font-mono text-xs text-slate-400 dark:text-slate-500">
+                  <span className="font-mono text-xs text-neutral-400 dark:text-neutral-500">
                     {lesson.order}
                   </span>
                   {lesson.title[language]}
@@ -189,7 +189,7 @@ export default function ComputationalStats() {
               <li key={caseItem.id} className="flex-shrink-0">
                 <a
                   href={`#${caseItem.id}`}
-                  className="flex items-center gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-sm text-teal-700 transition-colors hover:bg-white hover:text-teal-700 dark:text-teal-400 dark:hover:bg-slate-800"
+                  className="flex items-center gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-sm text-teal-700 transition-colors hover:bg-white hover:text-teal-700 dark:text-teal-400 dark:hover:bg-neutral-800"
                 >
                   <span className="font-mono text-xs text-teal-500">{caseItem.order}</span>
                   {caseItem.title[language]}
@@ -203,27 +203,27 @@ export default function ComputationalStats() {
           {statsLessons.map((lesson) => (
             <section key={lesson.id} id={lesson.id} className="scroll-mt-24">
               <div className="mb-6 flex items-start gap-4">
-                <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full border border-indigo-500/30 bg-indigo-500/10 font-mono text-sm font-bold text-indigo-600 dark:text-indigo-400">
+                <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full border border-teal-500/30 bg-teal-500/10 font-mono text-sm font-bold text-teal-600 dark:text-teal-400">
                   {lesson.order}
                 </span>
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400">
+                    <p className="text-xs font-semibold uppercase tracking-[0.18em] text-neutral-500 dark:text-neutral-400">
                       {text.classLabel} {lesson.order}
                     </p>
-                    <span className="rounded-full bg-slate-200/70 px-2 py-0.5 text-[11px] font-medium text-slate-600 dark:bg-slate-700 dark:text-slate-300">
+                    <span className="rounded-full bg-neutral-200/70 px-2 py-0.5 text-[11px] font-medium text-neutral-600 dark:bg-neutral-700 dark:text-neutral-300">
                       {text.level}: {lesson.level[language]}
                     </span>
                   </div>
                   <h2 className="mt-1 text-2xl font-bold md:text-3xl">{lesson.title[language]}</h2>
-                  <p className="mt-1 text-slate-600 dark:text-slate-400">{lesson.tagline[language]}</p>
+                  <p className="mt-1 text-neutral-600 dark:text-neutral-400">{lesson.tagline[language]}</p>
                 </div>
               </div>
 
               <div className="grid gap-6 lg:grid-cols-[1.05fr_1fr] lg:items-start">
                 <div className="space-y-4">
-                  <p className="text-slate-700 dark:text-slate-200">{lesson.idea[language]}</p>
-                  <ul className="list-disc space-y-2 pl-5 text-slate-700 dark:text-slate-200">
+                  <p className="text-neutral-700 dark:text-neutral-200">{lesson.idea[language]}</p>
+                  <ul className="list-disc space-y-2 pl-5 text-neutral-700 dark:text-neutral-200">
                     {lesson.points[language].map((point) => (
                       <li key={point.slice(0, 28)}>{point}</li>
                     ))}
@@ -232,13 +232,13 @@ export default function ComputationalStats() {
                     {lesson.formulas.map((formula) => (
                       <span
                         key={formula}
-                        className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 font-mono text-sm text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                        className="rounded-lg border border-neutral-200 bg-white px-3 py-1.5 font-mono text-sm text-neutral-700 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-200"
                       >
                         {formula}
                       </span>
                     ))}
                   </div>
-                  <p className="rounded-r-lg border-l-4 border-emerald-500 bg-emerald-500/5 px-4 py-3 text-sm text-slate-700 dark:text-slate-200">
+                  <p className="rounded-r-lg border-l-4 border-emerald-500 bg-emerald-500/5 px-4 py-3 text-sm text-neutral-700 dark:text-neutral-200">
                     <strong className="font-semibold text-emerald-700 dark:text-emerald-400">
                       {text.takeaway}:
                     </strong>{' '}
@@ -246,23 +246,23 @@ export default function ComputationalStats() {
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-800/60">
-                  <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-indigo-600 dark:text-indigo-400">
+                <div className="rounded-2xl border border-neutral-200 bg-white p-5 shadow-sm dark:border-neutral-700 dark:bg-neutral-800/60">
+                  <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-teal-600 dark:text-teal-400">
                     {text.demo}
                   </p>
                   <LessonDemo id={lesson.id} lang={language} />
-                  <p className="mt-4 text-xs text-slate-500 dark:text-slate-400">
+                  <p className="mt-4 text-xs text-neutral-500 dark:text-neutral-400">
                     {statsDemoNotes[language][lesson.id]}
                   </p>
                 </div>
               </div>
 
-              <details className="group mt-6 overflow-hidden rounded-xl border border-slate-200 dark:border-slate-700">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-3 bg-white px-4 py-3 text-sm font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-200">
+              <details className="group mt-6 overflow-hidden rounded-xl border border-neutral-200 dark:border-neutral-700">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-3 bg-white px-4 py-3 text-sm font-medium text-neutral-700 dark:bg-neutral-800 dark:text-neutral-200">
                   {lesson.codeTitle}
-                  <span className="font-mono text-xs text-slate-400">.py</span>
+                  <span className="font-mono text-xs text-neutral-400">.py</span>
                 </summary>
-                <pre className="overflow-x-auto bg-slate-900 p-4 text-sm leading-relaxed text-slate-100">
+                <pre className="overflow-x-auto bg-neutral-900 p-4 text-sm leading-relaxed text-neutral-100">
                   <code>{lesson.code}</code>
                 </pre>
               </details>
@@ -282,7 +282,7 @@ export default function ComputationalStats() {
                   <h2 className="mt-1 text-2xl font-bold md:text-3xl">
                     {caseItem.title[language]}
                   </h2>
-                  <p className="mt-1 text-slate-600 dark:text-slate-400">
+                  <p className="mt-1 text-neutral-600 dark:text-neutral-400">
                     {caseItem.tagline[language]}
                   </p>
                 </div>
@@ -290,8 +290,8 @@ export default function ComputationalStats() {
 
               <div className="grid gap-6 lg:grid-cols-[1.05fr_1fr] lg:items-start">
                 <div className="space-y-4">
-                  <p className="text-slate-700 dark:text-slate-200">{caseItem.idea[language]}</p>
-                  <ul className="list-disc space-y-2 pl-5 text-slate-700 dark:text-slate-200">
+                  <p className="text-neutral-700 dark:text-neutral-200">{caseItem.idea[language]}</p>
+                  <ul className="list-disc space-y-2 pl-5 text-neutral-700 dark:text-neutral-200">
                     {caseItem.points[language].map((point) => (
                       <li key={point.slice(0, 28)}>{point}</li>
                     ))}
@@ -302,7 +302,7 @@ export default function ComputationalStats() {
                       {caseItem.formulas.map((formula) => (
                         <span
                           key={formula}
-                          className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 font-mono text-sm text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                          className="rounded-lg border border-neutral-200 bg-white px-3 py-1.5 font-mono text-sm text-neutral-700 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-200"
                         >
                           {formula}
                         </span>
@@ -311,25 +311,25 @@ export default function ComputationalStats() {
                   )}
 
                   {caseItem.assumptions && (
-                    <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+                    <div className="overflow-x-auto rounded-xl border border-neutral-200 dark:border-neutral-700">
                       <table className="w-full border-collapse text-sm">
-                        <thead className="bg-slate-100 dark:bg-slate-800">
+                        <thead className="bg-neutral-100 dark:bg-neutral-800">
                           <tr>
                             <th
                               scope="col"
-                              className="px-3 py-2 text-left text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400"
+                              className="px-3 py-2 text-left text-xs font-semibold uppercase tracking-wide text-neutral-500 dark:text-neutral-400"
                             >
                               {text.variable}
                             </th>
                             <th
                               scope="col"
-                              className="px-3 py-2 text-right text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400"
+                              className="px-3 py-2 text-right text-xs font-semibold uppercase tracking-wide text-neutral-500 dark:text-neutral-400"
                             >
                               {text.current}
                             </th>
                             <th
                               scope="col"
-                              className="px-3 py-2 text-right text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400"
+                              className="px-3 py-2 text-right text-xs font-semibold uppercase tracking-wide text-neutral-500 dark:text-neutral-400"
                             >
                               {text.predictive}
                             </th>
@@ -339,18 +339,18 @@ export default function ComputationalStats() {
                           {caseItem.assumptions.map((row) => (
                             <tr
                               key={row.label.es}
-                              className="border-t border-slate-200 dark:border-slate-700"
+                              className="border-t border-neutral-200 dark:border-neutral-700"
                             >
                               <th
                                 scope="row"
-                                className="px-3 py-1.5 text-left text-sm font-normal text-slate-600 dark:text-slate-300"
+                                className="px-3 py-1.5 text-left text-sm font-normal text-neutral-600 dark:text-neutral-300"
                               >
                                 {row.label[language]}
                               </th>
-                              <td className="px-3 py-1.5 text-right font-mono text-xs text-slate-500 dark:text-slate-400">
+                              <td className="px-3 py-1.5 text-right font-mono text-xs text-neutral-500 dark:text-neutral-400">
                                 {row.current}
                               </td>
-                              <td className="px-3 py-1.5 text-right font-mono text-xs font-semibold text-indigo-600 dark:text-indigo-400">
+                              <td className="px-3 py-1.5 text-right font-mono text-xs font-semibold text-teal-600 dark:text-teal-400">
                                 {row.predictive}
                               </td>
                             </tr>
@@ -360,7 +360,7 @@ export default function ComputationalStats() {
                     </div>
                   )}
 
-                  <p className="rounded-r-lg border-l-4 border-emerald-500 bg-emerald-500/5 px-4 py-3 text-sm text-slate-700 dark:text-slate-200">
+                  <p className="rounded-r-lg border-l-4 border-emerald-500 bg-emerald-500/5 px-4 py-3 text-sm text-neutral-700 dark:text-neutral-200">
                     <strong className="font-semibold text-emerald-700 dark:text-emerald-400">
                       {text.takeaway}:
                     </strong>{' '}
@@ -368,42 +368,42 @@ export default function ComputationalStats() {
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-800/60">
+                <div className="rounded-2xl border border-neutral-200 bg-white p-5 shadow-sm dark:border-neutral-700 dark:bg-neutral-800/60">
                   <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-teal-600 dark:text-teal-400">
                     {text.caseLabel} {caseItem.order} · {text.demo}
                   </p>
                   <CaseDemo demo={caseItem.demo} lang={language} />
-                  <p className="mt-4 text-xs text-slate-500 dark:text-slate-400">
+                  <p className="mt-4 text-xs text-neutral-500 dark:text-neutral-400">
                     {caseItem.demoNote[language]}
                   </p>
                 </div>
               </div>
 
-              <details className="group mt-6 overflow-hidden rounded-xl border border-slate-200 dark:border-slate-700">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-3 bg-white px-4 py-3 text-sm font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-200">
+              <details className="group mt-6 overflow-hidden rounded-xl border border-neutral-200 dark:border-neutral-700">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-3 bg-white px-4 py-3 text-sm font-medium text-neutral-700 dark:bg-neutral-800 dark:text-neutral-200">
                   {caseItem.codeTitle}
-                  <span className="font-mono text-xs text-slate-400">.py</span>
+                  <span className="font-mono text-xs text-neutral-400">.py</span>
                 </summary>
-                <pre className="overflow-x-auto bg-slate-900 p-4 text-sm leading-relaxed text-slate-100">
+                <pre className="overflow-x-auto bg-neutral-900 p-4 text-sm leading-relaxed text-neutral-100">
                   <code>{caseItem.code}</code>
                 </pre>
               </details>
             </section>
           ))}
 
-          <section className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-700 dark:bg-slate-800/60 md:p-8">
+          <section className="rounded-2xl border border-neutral-200 bg-white p-6 dark:border-neutral-700 dark:bg-neutral-800/60 md:p-8">
             <h2 className="text-2xl font-bold">{text.next}</h2>
-            <p className="mt-2 max-w-xl text-slate-600 dark:text-slate-400">{text.nextText}</p>
+            <p className="mt-2 max-w-xl text-neutral-600 dark:text-neutral-400">{text.nextText}</p>
             <div className="mt-5 flex flex-wrap gap-3">
               <Link
                 to="/data-stories/countries-analysis"
-                className="inline-flex items-center rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-indigo-700"
+                className="inline-flex items-center rounded-lg bg-teal-600 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-teal-700"
               >
                 {text.eda}
               </Link>
               <Link
                 to="/projects"
-                className="inline-flex items-center rounded-lg border border-slate-200 bg-white px-5 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+                className="inline-flex items-center rounded-lg border border-neutral-200 bg-white px-5 py-2.5 text-sm font-medium text-neutral-700 transition-colors hover:bg-neutral-100 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-200 dark:hover:bg-neutral-700"
               >
                 {text.projects}
               </Link>
