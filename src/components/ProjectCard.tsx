@@ -19,8 +19,8 @@ function ProjectCard({ project }: ProjectCardProps) {
   const imageSrc = project.image ? import.meta.env.BASE_URL + project.image : null;
 
   return (
-    <div className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-indigo-500/40 hover:shadow-md dark:border-slate-700 dark:bg-slate-800">
-      <div className="relative h-48 overflow-hidden border-b border-slate-200 dark:border-slate-700">
+    <div className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-teal-600/40 hover:shadow-md dark:border-slate-800 dark:bg-slate-900">
+      <div className="relative h-48 overflow-hidden border-b border-slate-200 dark:border-slate-800">
         {imageSrc ? (
           <img
             src={imageSrc}
@@ -33,7 +33,7 @@ function ProjectCard({ project }: ProjectCardProps) {
           />
         ) : (
           <div
-            className="flex h-full w-full items-center justify-center bg-gradient-to-br from-indigo-600 via-indigo-500 to-emerald-500"
+            className="flex h-full w-full items-center justify-center bg-gradient-to-br from-teal-700 via-teal-600 to-sky-600"
             aria-hidden="true"
           >
             <span className="font-display text-6xl font-black text-white/90">
@@ -50,11 +50,11 @@ function ProjectCard({ project }: ProjectCardProps) {
 
       <div className="flex flex-1 flex-col p-6">
         {role && (
-          <p className="mb-1 text-xs font-semibold uppercase tracking-[0.15em] text-indigo-600 dark:text-indigo-400">
+          <p className="mb-1 text-xs font-semibold uppercase tracking-[0.15em] text-teal-700 dark:text-teal-400">
             {role}
           </p>
         )}
-        <h3 className="mb-2 text-xl font-bold text-slate-900 transition-colors group-hover:text-indigo-600 dark:text-slate-50 dark:group-hover:text-indigo-400">
+        <h3 className="mb-2 text-xl font-bold text-slate-900 transition-colors group-hover:text-teal-700 dark:text-slate-50 dark:group-hover:text-teal-400">
           {title}
         </h3>
         <p className="mb-4 text-slate-500 dark:text-slate-400">{description}</p>
@@ -80,7 +80,7 @@ function ProjectCard({ project }: ProjectCardProps) {
           {project.detailsPath && (
             <Link
               to={project.detailsPath}
-              className="font-medium text-indigo-600 hover:text-indigo-700 hover:underline dark:text-indigo-400 dark:hover:text-indigo-300"
+              className="font-medium text-teal-700 hover:text-teal-800 hover:underline dark:text-teal-400 dark:hover:text-teal-300"
               onClick={() => trackEvent('select_project', { project_name: title, link_type: 'details' })}
             >
               {isEs ? 'Ver detalles' : 'View details'} {'->'}
@@ -91,7 +91,7 @@ function ProjectCard({ project }: ProjectCardProps) {
               href={project.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-medium text-indigo-600 hover:text-indigo-700 hover:underline dark:text-indigo-400 dark:hover:text-indigo-300"
+              className="font-medium text-teal-700 hover:text-teal-800 hover:underline dark:text-teal-400 dark:hover:text-teal-300"
               onClick={() => trackEvent('select_project', { project_name: title, link_type: 'github' })}
             >
               {isEs ? 'Ver en GitHub' : 'View on GitHub'} {'->'}
@@ -102,7 +102,7 @@ function ProjectCard({ project }: ProjectCardProps) {
               href={project.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-medium text-indigo-600 hover:text-indigo-700 hover:underline dark:text-indigo-400 dark:hover:text-indigo-300"
+              className="font-medium text-teal-700 hover:text-teal-800 hover:underline dark:text-teal-400 dark:hover:text-teal-300"
               onClick={() => trackEvent('select_project', { project_name: title, link_type: 'demo' })}
             >
               {isEs ? 'Ver demo' : 'View demo'} {'->'}

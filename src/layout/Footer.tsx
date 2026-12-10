@@ -10,7 +10,7 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center">
         <div className="mb-4 md:mb-0">
           <span className="font-display font-bold text-xl tracking-tight">
-            Jose<span className="text-indigo-500 dark:text-indigo-400">Gellida</span>
+            Jose<span className="text-teal-600 dark:text-teal-400">Gellida</span>
           </span>
           <p className="text-slate-500 dark:text-slate-400 text-sm">{t('footer.role')}</p>
         </div>

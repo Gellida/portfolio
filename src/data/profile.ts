@@ -6,8 +6,8 @@ export interface Localized {
 export const profile = {
   name: 'José Gellida',
   role: {
-    es: 'Desarrollador Full-Stack · IA aplicada',
-    en: 'Full-Stack Developer · Applied AI',
+    es: 'Ingeniero de Software Full-Stack · Datos e IA Aplicada',
+    en: 'Full-Stack Software Engineer · Data & Applied AI',
   } as Localized,
   location: {
     es: 'Madrid, España',
@@ -28,7 +28,7 @@ export const profile = {
   site: 'https://www.josegellida.com',
 };
 
-export const projectsCount = 3;
+export const projectsCount = 4;
 
 export interface EducationEntry {
   id: string;
@@ -54,7 +54,7 @@ export const education: EducationEntry[] = [
       es: 'Madrid, España',
       en: 'Madrid, Spain',
     },
-    start: '2026-02',
+    start: '2025-02',
     end: null,
     courses: {
       es: [
@@ -74,8 +74,8 @@ export const education: EducationEntry[] = [
   {
     id: 'universidad-politecnica-chiapas',
     degree: {
-      es: 'Grado en Ingeniería de Software',
-      en: 'BSc in Software Engineering',
+      es: 'Ingeniería en Desarrollo de Software (Formación universitaria previa)',
+      en: 'Software Engineering (Prior University Studies)',
     },
     institution: 'Universidad Politécnica de Chiapas',
     location: {

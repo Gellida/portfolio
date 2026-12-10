@@ -9,7 +9,7 @@ export default function PortfolioDetails() {
   const seo =
     language === 'es'
       ? {
-          title: 'Portafolio  personal',
+          title: 'Portafolio personal',
           description:
             'Caso de estudio del portafolio web personal de José Gellida: arquitectura, tecnología, evidencias visuales y decisiones de diseño y despliegue.',
         }
@@ -184,7 +184,7 @@ export default function PortfolioDetails() {
         <div className="mt-10">
           <Link
             to="/projects"
-            className="inline-flex items-center px-6 py-3 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-medium transition-colors"
+            className="inline-flex items-center px-6 py-3 rounded-lg bg-teal-600 hover:bg-teal-700 text-white font-medium transition-colors"
           >
             {language === 'es' ? 'Volver a proyectos' : 'Back to projects'}
           </Link>

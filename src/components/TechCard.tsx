@@ -2,6 +2,7 @@ import { memo } from 'react';
 import type { Technology } from '../data/technologies';
 import type { IconType } from 'react-icons';
 import { FaAws } from 'react-icons/fa6';
+import { Boxes, Database, Globe2, Network } from 'lucide-react';
 import {
   SiCaddy,
   SiCloudflare,
@@ -13,6 +14,7 @@ import {
   SiGithubactions,
   SiHtml5,
   SiKotlin,
+  SiMaplibre,
   SiNextdotjs,
   SiNodedotjs,
   SiOpenai,
@@ -22,7 +24,9 @@ import {
   SiPython,
   SiReact,
   SiSpring,
+  SiSqlite,
   SiTailwindcss,
+  SiThreedotjs,
   SiTypescript,
   SiVite
 } from 'react-icons/si';
@@ -42,16 +46,23 @@ const logos: Record<string, LogoItem> = {
   react: { icon: SiReact, className: 'text-sky-500' },
   nextjs: { icon: SiNextdotjs, className: 'text-slate-900 dark:text-slate-100' },
   typescript: { icon: SiTypescript, className: 'text-blue-600' },
-  vite: { icon: SiVite, className: 'text-violet-500' },
-  dotnet: { icon: SiDotnet, className: 'text-purple-600' },
+  vite: { icon: SiVite, className: 'text-amber-500' },
+  dotnet: { icon: SiDotnet, className: 'text-sky-600' },
   tailwind: { icon: SiTailwindcss, className: 'text-cyan-500' },
   htmlcss: { icon: SiHtml5, className: 'text-orange-500' },
   python: { icon: SiPython, className: 'text-blue-500' },
   spring: { icon: SiSpring, className: 'text-emerald-600' },
-  kotlin: { icon: SiKotlin, className: 'text-violet-500' },
+  kotlin: { icon: SiKotlin, className: 'text-sky-500' },
   node: { icon: SiNodedotjs, className: 'text-green-600' },
   fastapi: { icon: SiFastapi, className: 'text-emerald-500' },
-  postgresql: { icon: SiPostgresql, className: 'text-blue-700' },
+  postgresql: { icon: SiPostgresql, className: 'text-blue-700 dark:text-blue-400' },
+  sqlite: { icon: SiSqlite, className: 'text-sky-600 dark:text-sky-400' },
+  threejs: { icon: SiThreedotjs, className: 'text-slate-900 dark:text-slate-100' },
+  maplibre: { icon: SiMaplibre, className: 'text-teal-600 dark:text-teal-400' },
+  rest: { icon: Network as IconType, className: 'text-teal-600 dark:text-teal-400' },
+  microservices: { icon: Boxes as IconType, className: 'text-sky-600 dark:text-sky-400' },
+  openData: { icon: Globe2 as IconType, className: 'text-emerald-600 dark:text-emerald-400' },
+  sql: { icon: Database as IconType, className: 'text-slate-700 dark:text-slate-200' },
   aws: { icon: FaAws, className: 'text-orange-500' },
   docker: { icon: SiDocker, className: 'text-sky-500' },
   caddy: { icon: SiCaddy, className: 'text-blue-500' },
@@ -61,7 +72,7 @@ const logos: Record<string, LogoItem> = {
   openai: { icon: SiOpenai, className: 'text-emerald-700 dark:text-emerald-400' },
   github: { icon: SiGithub, className: 'text-slate-900 dark:text-slate-100' },
   actions: { icon: SiGithubactions, className: 'text-blue-500' },
-  pandas: { icon: SiPandas, className: 'text-indigo-500' }
+  pandas: { icon: SiPandas, className: 'text-teal-600 dark:text-teal-400' }
 };
 
 function TechCard({ category, technologies, color }: TechCardProps) {
@@ -73,7 +84,7 @@ function TechCard({ category, technologies, color }: TechCardProps) {
   };
 
   return (
-    <div className="bg-white dark:bg-slate-800/40 rounded-2xl p-6 border border-slate-200 dark:border-slate-700/50 hover:border-indigo-500/40 transition-colors">
+    <div className="bg-white dark:bg-slate-900/60 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 hover:border-teal-600/40 transition-colors">
       <h3 className={`text-2xl font-bold mb-6 capitalize ${colorClasses[color]}`}>
         {category}
       </h3>

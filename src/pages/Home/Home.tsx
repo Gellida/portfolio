@@ -38,33 +38,33 @@ export default function Home() {
       />
 
       {/* Hero */}
-      <section className="relative overflow-hidden bg-slate-50 dark:bg-slate-900">
+      <section className="relative overflow-hidden bg-slate-50 dark:bg-slate-950">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-80"
+          className="pointer-events-none absolute inset-0 opacity-70"
           style={{
             backgroundImage:
-              'radial-gradient(circle at 18% 18%, rgba(20, 184, 166, 0.16) 0, rgba(20, 184, 166, 0.16) 12%, transparent 34%), radial-gradient(circle at 82% 20%, rgba(99, 102, 241, 0.16) 0, rgba(99, 102, 241, 0.16) 10%, transparent 32%), linear-gradient(rgba(15, 23, 42, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(15, 23, 42, 0.04) 1px, transparent 1px)',
-            backgroundSize: 'auto, auto, 32px 32px, 32px 32px',
-            backgroundPosition: 'center, center, center, center',
+              'linear-gradient(rgba(15, 23, 42, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(15, 23, 42, 0.04) 1px, transparent 1px)',
+            backgroundSize: '36px 36px',
+            backgroundPosition: 'center',
           }}
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-white/70 via-white/30 to-transparent dark:from-slate-900/80 dark:via-slate-900/40"
+          className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-white/70 via-white/30 to-transparent dark:from-slate-950/80 dark:via-slate-950/40"
         />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-20 md:pt-32 md:pb-28 flex flex-col md:flex-row items-center justify-between gap-12">
           <div className="md:w-3/5 space-y-6 z-10">
-            <div className="inline-flex items-center px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20 text-sm font-medium">
-              <span className="flex w-2 h-2 rounded-full bg-indigo-500 mr-2 animate-pulse"></span>
+            <div className="inline-flex items-center px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20 text-sm font-medium">
+              <span className="flex w-2 h-2 rounded-full bg-emerald-500 mr-2 animate-pulse"></span>
               {t('home.hero.available')}
             </div>
 
-            <h1 className="text-[clamp(1.85rem,3.9vw,3.6rem)] font-display font-extrabold leading-[1.06] tracking-tight animate-fade-in-up fade-delay-100">
+            <h1 className="text-[clamp(1.85rem,3.9vw,3.6rem)] font-display font-extrabold leading-[1.06] tracking-tight text-slate-900 dark:text-white animate-fade-in-up fade-delay-100">
               {t('home.hero.title.start')}{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-500 to-cyan-500">{t('home.hero.title.data')}</span>{' '}
+              <span className="text-teal-700 dark:text-teal-400">{t('home.hero.title.data')}</span>{' '}
               {t('home.hero.title.middle')}{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 to-purple-500">{t('home.hero.title.solutions')}</span>.
+              <span className="text-sky-700 dark:text-sky-400">{t('home.hero.title.solutions')}</span>.
             </h1>
 
             <p className="text-lg md:text-xl text-slate-600 dark:text-slate-400 max-w-2xl animate-fade-in-up fade-delay-220">
@@ -74,13 +74,13 @@ export default function Home() {
             <div className="flex flex-col sm:flex-row gap-4 pt-2 animate-fade-in-up fade-delay-340">
               <Link
                 to="/projects"
-                className="px-8 py-3 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-medium transition-colors flex items-center justify-center"
+                className="px-8 py-3 rounded-lg bg-teal-600 hover:bg-teal-700 text-white font-medium transition-colors flex items-center justify-center"
               >
                 {t('home.hero.viewProjects')} <ChevronRight size={18} className="ml-2" />
               </Link>
               <Link
                 to="/contact"
-                className="px-8 py-3 rounded-lg bg-white hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-700 font-medium transition-colors flex items-center justify-center"
+                className="px-8 py-3 rounded-lg bg-white hover:bg-slate-100 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-700 font-medium transition-colors flex items-center justify-center"
               >
                 {t('home.hero.contact')}
               </Link>
@@ -116,37 +116,46 @@ export default function Home() {
           </div>
 
           <div className="hidden md:flex md:w-2/5 justify-end relative animate-fade-in-up fade-delay-180">
-            <div className="relative border border-slate-200 dark:border-slate-700 bg-white/60 dark:bg-slate-800/40 backdrop-blur-sm p-6 rounded-2xl w-full max-w-sm transform rotate-3 hover:rotate-0 transition-transform duration-500 shadow-xl">
-              <div className="flex items-center space-x-2 mb-4">
-                <div className="w-3 h-3 rounded-full bg-red-500"></div>
-                <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
-                <div className="w-3 h-3 rounded-full bg-green-500"></div>
+            <div className="w-full max-w-sm rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm p-6 shadow-lg space-y-4">
+              <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
+                <span className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400">
+                  {language === 'es' ? 'Sistemas en producción' : 'Systems in production'}
+                </span>
+                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700 dark:text-emerald-400">
+                  <span className="h-2 w-2 rounded-full bg-emerald-500" />
+                  Live
+                </span>
               </div>
-              <div className="space-y-3 font-mono text-sm text-slate-700 dark:text-slate-300">
-                <p>
-                  <span className="text-indigo-500 dark:text-indigo-400">import</span> pandas{' '}
-                  <span className="text-indigo-500 dark:text-indigo-400">as</span> pd
+
+              <Link
+                to="/projects/ocularia"
+                className="block rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 p-4 transition-colors hover:border-teal-600/50"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="font-display font-bold text-slate-900 dark:text-white">OcularIA / VIGIA</span>
+                  <span className="text-xs font-medium text-teal-700 dark:text-teal-400">FastAPI · Next.js</span>
+                </div>
+                <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
+                  {language === 'es'
+                    ? 'Plataforma clínica multi-tenant con scoring OSDI, triaje y fallback determinista.'
+                    : 'Multi-tenant clinical platform with OSDI scoring, triage and deterministic fallback.'}
                 </p>
-                <p>
-                  <span className="text-indigo-500 dark:text-indigo-400">from</span> fastapi{' '}
-                  <span className="text-indigo-500 dark:text-indigo-400">import</span> FastAPI
+              </Link>
+
+              <Link
+                to="/projects/via3d"
+                className="block rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 p-4 transition-colors hover:border-teal-600/50"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="font-display font-bold text-slate-900 dark:text-white">Via3D Madrid</span>
+                  <span className="text-xs font-medium text-sky-700 dark:text-sky-400">Three.js · GTFS-RT</span>
+                </div>
+                <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
+                  {language === 'es'
+                    ? 'Mapa 3D en tiempo real de ~100 trenes de Cercanías sobre 12 líneas y 95 estaciones.'
+                    : 'Real-time 3D map of ~100 Cercanías Madrid trains across 12 lines and 95 stations.'}
                 </p>
-                <p className="text-slate-500 dark:text-slate-500">// Full-Stack & Applied AI profile</p>
-                <p>
-                  <span className="text-emerald-600 dark:text-emerald-400">const</span> profile ={' '}{`{`}
-                </p>
-                <p className="pl-4">
-                  stack: <span className="text-amber-600 dark:text-amber-300">'Python · Java · TS'</span>,
-                </p>
-                <p className="pl-4">
-                  ai: <span className="text-amber-600 dark:text-amber-300">'FastAPI · LLM + fallback'</span>,
-                </p>
-                <p className="pl-4">
-                  cloud: <span className="text-amber-600 dark:text-amber-300">'Docker · Cloudflare · AWS'</span>
-                </p>
-                <p>{`};`}</p>
-                <p className="pt-2 text-emerald-600 dark:text-emerald-400">{`> Automating at scale...`}</p>
-              </div>
+              </Link>
             </div>
           </div>
         </div>
@@ -175,35 +184,32 @@ export default function Home() {
             </div>
 
             <div className="md:w-1/2 space-y-6">
-              <h2 className="text-3xl md:text-4xl font-bold flex items-center">
-                <span className="text-indigo-500 dark:text-indigo-400 mr-3">_</span> {t('home.about.title')}
+              <h2 className="text-3xl md:text-4xl font-bold flex items-center gap-3">
+                <span className="inline-block w-1.5 h-8 rounded-full bg-teal-600 dark:bg-teal-400" aria-hidden="true" />
+                {t('home.about.title')}
               </h2>
               <p className="text-slate-600 dark:text-slate-400 text-lg leading-relaxed">
                 {t('home.about.description')}
               </p>
               <div
-                className="relative grid grid-cols-1 sm:grid-cols-2 gap-4 rounded-2xl border border-slate-200/80 dark:border-slate-700/70 bg-gradient-to-br from-white via-slate-50 to-indigo-50/70 dark:from-slate-900/70 dark:via-slate-900/50 dark:to-indigo-900/20 p-4 sm:p-5 overflow-hidden animate-fade-in-up fade-delay-100"
+                className="relative grid grid-cols-1 sm:grid-cols-2 gap-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70 p-4 sm:p-5 overflow-hidden animate-fade-in-up fade-delay-100"
               >
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -top-12 right-0 w-40 h-40 rounded-full bg-indigo-400/20 blur-2xl"
-                />
                 <article
-                  className="relative rounded-xl border border-slate-200/70 dark:border-slate-700/60 bg-white/70 dark:bg-slate-800/40 p-4 animate-fade-in-up fade-delay-220 transition-transform duration-300 hover:-translate-y-0.5"
+                  className="relative rounded-xl border border-slate-200/70 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 animate-fade-in-up fade-delay-220 transition-transform duration-300 hover:-translate-y-0.5"
                 >
                   <p className="text-xs uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400 mb-2">
-                    Impact
+                    {t('home.about.metric1Label')}
                   </p>
                   <p className="text-5xl leading-none font-black text-slate-900 dark:text-white">
-                    {experienceYears}<span className="text-indigo-500">+</span>
+                    {experienceYears}<span className="text-teal-600 dark:text-teal-400">+</span>
                   </p>
                   <p className="mt-3 text-sm text-slate-600 dark:text-slate-300">{t('home.about.experience')}</p>
                 </article>
                 <article
-                  className="relative rounded-xl border border-slate-200/70 dark:border-slate-700/60 bg-white/70 dark:bg-slate-800/40 p-4 animate-fade-in-up fade-delay-320 transition-transform duration-300 hover:-translate-y-0.5"
+                  className="relative rounded-xl border border-slate-200/70 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 animate-fade-in-up fade-delay-320 transition-transform duration-300 hover:-translate-y-0.5"
                 >
                   <p className="text-xs uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400 mb-2">
-                    Build
+                    {t('home.about.metric2Label')}
                   </p>
                   <p className="text-5xl leading-none font-black text-slate-900 dark:text-white">
                     {experience.length}
@@ -213,7 +219,7 @@ export default function Home() {
               </div>
               <Link
                 to="/about"
-                className="inline-flex items-center text-indigo-600 hover:text-indigo-700 dark:text-indigo-400 dark:hover:text-indigo-300 font-medium"
+                className="inline-flex items-center text-teal-700 hover:text-teal-800 dark:text-teal-400 dark:hover:text-teal-300 font-medium"
               >
                 {t('home.about.more')} <ChevronRight size={18} className="ml-1" />
               </Link>
@@ -226,9 +232,9 @@ export default function Home() {
       <Section title={t('home.tech.title')} subtitle={t('home.tech.subtitle')}>
         <p className="text-lg mb-8 text-slate-600 dark:text-slate-400">
           {t('home.tech.description.start')}
-          <span className="text-indigo-600 dark:text-indigo-400 font-semibold">{t('home.tech.description.highlight1')}</span>
+          <span className="text-teal-700 dark:text-teal-400 font-semibold">{t('home.tech.description.highlight1')}</span>
           {t('home.tech.description.middle')}
-          <span className="text-emerald-600 dark:text-emerald-400 font-semibold">{t('home.tech.description.highlight2')}</span>
+          <span className="text-sky-700 dark:text-sky-400 font-semibold">{t('home.tech.description.highlight2')}</span>
           {t('home.tech.description.end')}
         </p>
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -245,7 +251,7 @@ export default function Home() {
           <p className="text-slate-600 dark:text-slate-400">{t('home.projects.description')}</p>
           <Link
             to="/projects"
-            className="hidden sm:inline-flex items-center text-indigo-600 hover:text-indigo-700 dark:text-indigo-400 dark:hover:text-indigo-300 font-medium"
+            className="hidden sm:inline-flex items-center text-teal-700 hover:text-teal-800 dark:text-teal-400 dark:hover:text-teal-300 font-medium"
           >
             {t('home.projects.viewAll')} <ChevronRight size={18} className="ml-1" />
           </Link>
@@ -258,7 +264,7 @@ export default function Home() {
         <div className="sm:hidden mt-6">
           <Link
             to="/projects"
-            className="inline-flex items-center text-indigo-600 hover:text-indigo-700 dark:text-indigo-400 dark:hover:text-indigo-300 font-medium"
+            className="inline-flex items-center text-teal-700 hover:text-teal-800 dark:text-teal-400 dark:hover:text-teal-300 font-medium"
           >
             {t('home.projects.viewAll')} <ChevronRight size={18} className="ml-1" />
           </Link>
@@ -267,7 +273,7 @@ export default function Home() {
 
       {/* CTA */}
       <section className="py-20 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 mb-6">
+        <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-teal-500/15 text-teal-700 dark:text-teal-400 mb-6">
           <Mail size={32} />
         </div>
         <h2 className="text-3xl md:text-5xl font-bold mb-6">{t('home.cta.title')}</h2>
@@ -276,7 +282,7 @@ export default function Home() {
         </p>
         <Link
           to="/contact"
-          className="inline-flex items-center px-8 py-4 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-medium text-lg transition-transform hover:-translate-y-1 shadow-lg shadow-indigo-500/20"
+          className="inline-flex items-center px-8 py-4 rounded-lg bg-teal-600 hover:bg-teal-700 text-white font-medium text-lg transition-transform hover:-translate-y-1 shadow-lg shadow-teal-500/20"
         >
           {t('home.cta.button')}
         </Link>

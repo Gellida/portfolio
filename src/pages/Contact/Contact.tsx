@@ -50,7 +50,7 @@ function FloatingInput({
           peer w-full px-4 pt-6 pb-2 rounded-xl border text-slate-900 dark:text-white bg-white dark:bg-slate-800/70
           transition-all duration-200 outline-none
           ${active
-            ? 'border-indigo-500 dark:border-indigo-400 shadow-[0_0_0_3px_rgba(99,102,241,0.12)]'
+            ? 'border-teal-600 dark:border-teal-400 shadow-[0_0_0_3px_rgba(13,148,136,0.12)]'
             : 'border-slate-200 dark:border-slate-700'}
           disabled:opacity-50 disabled:cursor-not-allowed
         `}
@@ -60,7 +60,7 @@ function FloatingInput({
         className={`
           absolute left-4 font-medium pointer-events-none transition-all duration-200 select-none
           ${active
-            ? 'top-2 text-xs text-indigo-500 dark:text-indigo-400'
+            ? 'top-2 text-xs text-teal-600 dark:text-teal-400'
             : 'top-4 text-sm text-slate-400 dark:text-slate-500'}
         `}
       >
@@ -111,7 +111,7 @@ function FloatingTextarea({
           w-full px-4 pt-6 pb-2 rounded-xl border text-slate-900 dark:text-white bg-white dark:bg-slate-800/70
           resize-none transition-all duration-200 outline-none
           ${active
-            ? 'border-indigo-500 dark:border-indigo-400 shadow-[0_0_0_3px_rgba(99,102,241,0.12)]'
+            ? 'border-teal-600 dark:border-teal-400 shadow-[0_0_0_3px_rgba(13,148,136,0.12)]'
             : 'border-slate-200 dark:border-slate-700'}
           disabled:opacity-50 disabled:cursor-not-allowed
         `}
@@ -121,7 +121,7 @@ function FloatingTextarea({
         className={`
           absolute left-4 font-medium pointer-events-none transition-all duration-200 select-none
           ${active
-            ? 'top-2 text-xs text-indigo-500 dark:text-indigo-400'
+            ? 'top-2 text-xs text-teal-600 dark:text-teal-400'
             : 'top-4 text-sm text-slate-400 dark:text-slate-500'}
         `}
       >
@@ -298,21 +298,16 @@ export default function Contact() {
 
       {/* Hero header */}
       <div className="relative overflow-hidden border-b border-slate-200/80 dark:border-slate-800">
-        {/* Mesh gradient background */}
-        <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
-          <div className="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-indigo-400/10 dark:bg-indigo-600/10 blur-3xl" />
-          <div className="absolute top-0 right-0 w-80 h-80 rounded-full bg-violet-400/10 dark:bg-violet-600/8 blur-3xl" />
-        </div>
         <div className="relative max-w-6xl mx-auto px-6 py-20 lg:py-28">
-          <span className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.18em] uppercase text-indigo-600 dark:text-indigo-400 mb-5">
-            <span className="w-6 h-px bg-indigo-500 dark:bg-indigo-400" />
+          <span className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.18em] uppercase text-teal-700 dark:text-teal-400 mb-5">
+            <span className="w-6 h-px bg-teal-600 dark:bg-teal-400" />
             {t('contact.header.title')}
           </span>
           <h1 className="font-display text-5xl md:text-6xl lg:text-7xl font-bold text-slate-900 dark:text-white leading-[1.05] mb-5">
             {language === 'es' ? (
-              <>Hablemos de<br /><span className="text-indigo-600 dark:text-indigo-400">tu proyecto</span></>
+              <>Hablemos de<br /><span className="text-teal-700 dark:text-teal-400">tu proyecto</span></>
             ) : (
-              <>Let's talk about<br /><span className="text-indigo-600 dark:text-indigo-400">your project</span></>
+              <>Let's talk about<br /><span className="text-teal-700 dark:text-teal-400">your project</span></>
             )}
           </h1>
           <p className="text-lg text-slate-500 dark:text-slate-400 max-w-xl leading-relaxed">

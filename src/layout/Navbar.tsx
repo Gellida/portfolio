@@ -23,21 +23,21 @@ export default function Navbar() {
   const isActive = (to: string) => location.pathname === to;
 
   const linkClassName = (to: string) =>
-    `relative pb-1 text-sm font-medium transition-colors hover:text-indigo-500 dark:hover:text-indigo-400 after:absolute after:left-0 after:bottom-0 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:bg-indigo-500 after:transition-transform after:duration-200 ` +
+    `relative pb-1 text-sm font-medium transition-colors hover:text-teal-600 dark:hover:text-teal-400 after:absolute after:left-0 after:bottom-0 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:bg-teal-600 dark:after:bg-teal-400 after:transition-transform after:duration-200 ` +
     (isActive(to)
-      ? 'text-indigo-500 dark:text-indigo-400 after:scale-x-100'
+      ? 'text-teal-600 dark:text-teal-400 after:scale-x-100'
       : 'text-slate-600 dark:text-slate-300');
 
   return (
-    <nav className="fixed w-full z-50 top-0 bg-slate-50/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-all">
+    <nav className="fixed w-full z-50 top-0 bg-slate-50/85 dark:bg-slate-950/85 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-all">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           <Link to="/" className="flex items-center space-x-2">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-emerald-400 flex items-center justify-center font-bold text-lg text-white">
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-teal-600 to-sky-600 flex items-center justify-center font-bold text-lg text-white">
               J
             </div>
             <span className="font-display font-bold text-xl tracking-tight">
-              Jose<span className="text-indigo-500 dark:text-indigo-400">Gellida</span>
+              Jose<span className="text-teal-600 dark:text-teal-400">Gellida</span>
             </span>
           </Link>
 
@@ -54,33 +54,36 @@ export default function Navbar() {
               ))}
             </div>
 
-            <button
-              type="button"
-              onClick={() => setLanguage('es')}
-              aria-label={t('lang.spanish')}
-              className={
-                `inline-flex items-center rounded-lg border px-2 py-1 text-lg leading-none transition ` +
-                (language === 'es'
-                  ? 'border-indigo-500 bg-indigo-500/10'
-                  : 'border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800')
-              }
-            >
-              <span aria-hidden="true">🇪🇸</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setLanguage('en')}
-              aria-label={t('lang.english')}
-              className={
-                `inline-flex items-center rounded-lg border px-2 py-1 text-lg leading-none transition ` +
-                (language === 'en'
-                  ? 'border-indigo-500 bg-indigo-500/10'
-                  : 'border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800')
-              }
-            >
-              <span aria-hidden="true">🇺🇸</span>
-            </button>
+            <div className="inline-flex items-center rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-0.5">
+              <button
+                type="button"
+                onClick={() => setLanguage('es')}
+                aria-label={t('lang.spanish')}
+                aria-pressed={language === 'es'}
+                className={
+                  `rounded-md px-2 py-1 text-xs font-semibold tracking-wide transition-colors ` +
+                  (language === 'es'
+                    ? 'bg-teal-600 text-white'
+                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white')
+                }
+              >
+                ES
+              </button>
+              <button
+                type="button"
+                onClick={() => setLanguage('en')}
+                aria-label={t('lang.english')}
+                aria-pressed={language === 'en'}
+                className={
+                  `rounded-md px-2 py-1 text-xs font-semibold tracking-wide transition-colors ` +
+                  (language === 'en'
+                    ? 'bg-teal-600 text-white'
+                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white')
+                }
+              >
+                EN
+              </button>
+            </div>
 
             <button
               type="button"
@@ -100,33 +103,36 @@ export default function Navbar() {
           </div>
 
           <div className="md:hidden flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() => setLanguage('es')}
-              aria-label={t('lang.spanish')}
-              className={
-                `inline-flex items-center rounded-lg border px-2 py-1 text-lg leading-none transition ` +
-                (language === 'es'
-                  ? 'border-indigo-500 bg-indigo-500/10'
-                  : 'border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800')
-              }
-            >
-              <span aria-hidden="true">🇪🇸</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setLanguage('en')}
-              aria-label={t('lang.english')}
-              className={
-                `inline-flex items-center rounded-lg border px-2 py-1 text-lg leading-none transition ` +
-                (language === 'en'
-                  ? 'border-indigo-500 bg-indigo-500/10'
-                  : 'border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800')
-              }
-            >
-              <span aria-hidden="true">🇺🇸</span>
-            </button>
+            <div className="inline-flex items-center rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-0.5">
+              <button
+                type="button"
+                onClick={() => setLanguage('es')}
+                aria-label={t('lang.spanish')}
+                aria-pressed={language === 'es'}
+                className={
+                  `rounded-md px-2 py-1 text-xs font-semibold tracking-wide transition-colors ` +
+                  (language === 'es'
+                    ? 'bg-teal-600 text-white'
+                    : 'text-slate-600 dark:text-slate-300')
+                }
+              >
+                ES
+              </button>
+              <button
+                type="button"
+                onClick={() => setLanguage('en')}
+                aria-label={t('lang.english')}
+                aria-pressed={language === 'en'}
+                className={
+                  `rounded-md px-2 py-1 text-xs font-semibold tracking-wide transition-colors ` +
+                  (language === 'en'
+                    ? 'bg-teal-600 text-white'
+                    : 'text-slate-600 dark:text-slate-300')
+                }
+              >
+                EN
+              </button>
+            </div>
 
             <button
               type="button"
@@ -167,7 +173,7 @@ export default function Navbar() {
                 className={
                   `block w-full px-3 py-2 rounded-md text-base font-medium transition-colors ` +
                   (isActive(link.to)
-                    ? 'text-indigo-500 dark:text-indigo-400 bg-indigo-500/10'
+                    ? 'text-teal-600 dark:text-teal-400 bg-teal-500/10'
                     : 'text-slate-700 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-200 dark:hover:text-white dark:hover:bg-slate-800')
                 }
               >

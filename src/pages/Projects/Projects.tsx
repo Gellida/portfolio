@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import Section from '../../components/Section';
 import ProjectCard from '../../components/ProjectCard';
 import Seo from '../../components/Seo';
@@ -31,54 +32,88 @@ export default function Projects() {
         imageAlt={language === 'es' ? 'Colección de proyectos de José Gellida' : 'José Gellida projects collection'}
       />
 
-      <div className="relative overflow-hidden bg-slate-50 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 py-16">
-        <div className="pointer-events-none absolute -top-24 -left-20 h-64 w-64 rounded-full bg-cyan-400/20 blur-3xl"></div>
-        <div className="pointer-events-none absolute -bottom-24 -right-20 h-72 w-72 rounded-full bg-indigo-500/20 blur-3xl"></div>
+      <div className="relative overflow-hidden bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h1 className="text-4xl md:text-5xl font-bold mb-4">{language === 'es' ? 'Proyectos' : 'Projects'}</h1>
           <p className="text-xl text-slate-600 dark:text-slate-400">
             {language === 'es'
-              ? 'Explora los proyectos que he desarrollado utilizando diferentes tecnologías y frameworks'
-              : 'Explore the projects I have built using different technologies and frameworks'}
+              ? 'Sistemas en producción, ingeniería full-stack y análisis de datos.'
+              : 'Production systems, full-stack engineering and data analysis.'}
           </p>
 
           <div className="mt-10 grid lg:grid-cols-2 gap-6 items-stretch">
-            <div className="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white/90 dark:bg-slate-800/70 p-6 backdrop-blur-sm">
-              <p className="text-sm uppercase tracking-wide text-indigo-600 dark:text-indigo-400 font-semibold">{language === 'es' ? 'Proyecto destacado' : 'Featured project'}</p>
-              <h2 className="text-2xl md:text-3xl font-bold mt-2 mb-3">{language === 'es' ? 'OcularIA: plataforma clínica multi-tenant' : 'OcularIA: multi-tenant clinical platform'}</h2>
-              <p className="text-slate-600 dark:text-slate-300">
+            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 flex flex-col">
+              <p className="text-xs uppercase tracking-[0.16em] text-teal-700 dark:text-teal-400 font-semibold">
+                {language === 'es' ? 'En producción · Salud & IA' : 'In production · Healthcare & AI'}
+              </p>
+              <h2 className="text-2xl font-bold mt-2 mb-3">
+                {language === 'es' ? 'OcularIA / VIGIA: plataforma clínica multi-tenant' : 'OcularIA / VIGIA: multi-tenant clinical platform'}
+              </h2>
+              <p className="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
                 {language === 'es'
-                  ? 'Plataforma para clínicas oftalmológicas: scoring OSDI, triaje por reglas, extracción de informes PDF y topografías OCT, y un backend que sirve proyectos aislados por subdominio y schema.'
-                  : 'Platform for ophthalmology clinics: OSDI scoring, rule-based triage, extraction from PDF reports and OCT topographies, and one backend serving projects isolated by subdomain and schema.'}
+                  ? 'Scoring OSDI determinista, triaje por reglas, extracción de PDFs y topografías OCT, análisis con Claude (con fallback determinista) y aislamiento por subdominio + schema de PostgreSQL.'
+                  : 'Deterministic OSDI scoring, rule-based triage, PDF and OCT topography extraction, Claude analysis (with deterministic fallback) and subdomain + PostgreSQL schema isolation.'}
               </p>
               <div className="mt-4 flex flex-wrap gap-2">
-                {['FastAPI', 'Next.js', 'PostgreSQL', 'Docker Compose'].map((tech) => (
-                  <span key={tech} className="rounded-md bg-slate-100 px-2 py-1 text-xs text-slate-700 dark:bg-slate-700 dark:text-slate-200">
+                {['FastAPI', 'Next.js 14', 'PostgreSQL 16', 'Claude', 'Docker Compose'].map((tech) => (
+                  <span key={tech} className="rounded-md bg-slate-100 px-2 py-1 text-xs text-slate-700 dark:bg-slate-800 dark:text-slate-200">
                     {tech}
                   </span>
                 ))}
               </div>
-              <a
-                href="https://ocularia.puentedigital.space"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-5 inline-flex items-center font-medium text-indigo-600 hover:text-indigo-700 dark:text-indigo-400 dark:hover:text-indigo-300 hover:underline"
-              >
-                {language === 'es' ? 'Ver producto en vivo' : 'View live product'} {'->'}
-              </a>
+              <div className="mt-auto pt-5 flex flex-wrap gap-4 text-sm font-medium">
+                <Link
+                  to="/projects/ocularia"
+                  className="text-teal-700 hover:text-teal-800 dark:text-teal-400 dark:hover:text-teal-300 hover:underline"
+                >
+                  {language === 'es' ? 'Ver arquitectura' : 'View architecture'} {'->'}
+                </Link>
+                <a
+                  href="https://ocularia.puentedigital.space"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sky-700 hover:text-sky-800 dark:text-sky-400 dark:hover:text-sky-300 hover:underline"
+                >
+                  {language === 'es' ? 'Probar demo' : 'Live demo'} {'->'}
+                </a>
+              </div>
             </div>
 
-            <div className="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-gradient-to-br from-cyan-600 via-cyan-500 to-emerald-500 min-h-56 flex flex-col justify-center p-8 text-white shadow-sm">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/80">
-                {language === 'es' ? 'Lógica clínica' : 'Clinical logic'}
+            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 flex flex-col">
+              <p className="text-xs uppercase tracking-[0.16em] text-sky-700 dark:text-sky-400 font-semibold">
+                {language === 'es' ? 'En producción · Tiempo real & 3D' : 'In production · Real-time & 3D'}
               </p>
-              <p className="font-display text-5xl font-black leading-none">100%</p>
-              <p className="mt-2 text-sm text-white/90">
-                {language === 'es' ? 'cobertura con tests parametrizados' : 'coverage with parametrised tests'}
+              <h2 className="text-2xl font-bold mt-2 mb-3">
+                {language === 'es' ? 'Via3D: Cercanías Madrid en 3D' : 'Via3D: Madrid Commuter Rail in 3D'}
+              </h2>
+              <p className="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+                {language === 'es'
+                  ? 'Visualización 3D en vivo de ~100 trenes sobre 12 líneas y 95 estaciones con datos abiertos GTFS-Realtime de Renfe, reconciliación en Python/SQLite y ~155 tests automatizados.'
+                  : 'Live 3D visualisation of ~100 trains across 12 lines and 95 stations using Renfe GTFS-Realtime open data, Python/SQLite reconciliation and ~155 automated tests.'}
               </p>
-              <p className="mt-6 border-t border-white/25 pt-4 text-sm text-white/90">
-                {language === 'es' ? 'Multi-tenant por subdominio + schema de PostgreSQL' : 'Multi-tenant by subdomain + PostgreSQL schema'}
-              </p>
+              <div className="mt-4 flex flex-wrap gap-2">
+                {['Python', 'SQLite', 'TypeScript', 'Three.js', 'MapLibre GL'].map((tech) => (
+                  <span key={tech} className="rounded-md bg-slate-100 px-2 py-1 text-xs text-slate-700 dark:bg-slate-800 dark:text-slate-200">
+                    {tech}
+                  </span>
+                ))}
+              </div>
+              <div className="mt-auto pt-5 flex flex-wrap gap-4 text-sm font-medium">
+                <Link
+                  to="/projects/via3d"
+                  className="text-teal-700 hover:text-teal-800 dark:text-teal-400 dark:hover:text-teal-300 hover:underline"
+                >
+                  {language === 'es' ? 'Ver arquitectura' : 'View architecture'} {'->'}
+                </Link>
+                <a
+                  href="https://via3d.puentedigital.space"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sky-700 hover:text-sky-800 dark:text-sky-400 dark:hover:text-sky-300 hover:underline"
+                >
+                  {language === 'es' ? 'Abrir mapa 3D' : 'Open 3D map'} {'->'}
+                </a>
+              </div>
             </div>
           </div>
         </div>
@@ -89,6 +124,62 @@ export default function Projects() {
           {projects.map((project) => (
             <ProjectCard key={project.id} project={project} />
           ))}
+        </div>
+      </Section>
+
+      <Section
+        title={language === 'es' ? 'Ciencia de Datos & Divulgación' : 'Data Science & Teaching'}
+        subtitle={
+          language === 'es'
+            ? 'Mini-proyectos divididos en análisis aplicados y guías interactivas de docencia'
+            : 'Mini-projects split into applied analyses and interactive teaching guides'
+        }
+        className="border-t border-slate-200/60 dark:border-slate-800/60"
+      >
+        <div className="grid gap-6 md:grid-cols-2">
+          <Link
+            to="/data-stories/countries-analysis"
+            className="group rounded-2xl border border-slate-200 bg-white p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-teal-600/40 hover:shadow-md dark:border-slate-800 dark:bg-slate-900"
+          >
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-sky-700 dark:text-sky-400">
+              {language === 'es' ? 'Análisis Aplicado · EDA & Estadística' : 'Applied Analysis · EDA & Statistics'}
+            </p>
+            <h3 className="mt-2 text-xl font-bold transition-colors group-hover:text-teal-700 dark:group-hover:text-teal-400">
+              {language === 'es'
+                ? 'Desigualdad global: 227 países'
+                : 'Global inequality: 227 countries'}
+            </h3>
+            <p className="mt-2 text-slate-600 dark:text-slate-400">
+              {language === 'es'
+                ? 'Análisis exploratorio con contrastes estadísticos, mapa interactivo y notebook reproducible.'
+                : 'Exploratory analysis with statistical tests, an interactive map and a reproducible notebook.'}
+            </p>
+            <span className="mt-4 inline-flex font-medium text-teal-700 dark:text-teal-400">
+              {language === 'es' ? 'Ver análisis' : 'Open analysis'} {'->'}
+            </span>
+          </Link>
+
+          <Link
+            to="/data-stories/computational-statistics"
+            className="group rounded-2xl border border-slate-200 bg-white p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-teal-600/40 hover:shadow-md dark:border-slate-800 dark:bg-slate-900"
+          >
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-teal-700 dark:text-teal-400">
+              {language === 'es' ? 'Divulgación & Docencia · Simulación' : 'Teaching & Outreach · Simulation'}
+            </p>
+            <h3 className="mt-2 text-xl font-bold transition-colors group-hover:text-teal-700 dark:group-hover:text-teal-400">
+              {language === 'es'
+                ? 'Estadística computacional en 5 clases'
+                : 'Computational statistics in 5 lessons'}
+            </h3>
+            <p className="mt-2 text-slate-600 dark:text-slate-400">
+              {language === 'es'
+                ? 'Regresión, Bayes, Monte Carlo, cadenas de Markov y Gibbs con demos para tocar los parámetros, más un caso práctico de mantenimiento predictivo.'
+                : 'Regression, Bayes, Monte Carlo, Markov chains and Gibbs with demos you can play with, plus an applied predictive-maintenance case.'}
+            </p>
+            <span className="mt-4 inline-flex font-medium text-teal-700 dark:text-teal-400">
+              {language === 'es' ? 'Entrar a las clases' : 'Open the lessons'} {'->'}
+            </span>
+          </Link>
         </div>
       </Section>
     </div>

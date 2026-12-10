@@ -51,9 +51,9 @@ export default function CountriesAnalysis() {
         <section className="relative py-16 md:py-24 border-b border-slate-800">
           <div className="max-w-6xl mx-auto px-4 md:px-6">
             <div className="flex items-start gap-3 mb-6">
-              <Globe className="w-8 h-8 text-blue-400 flex-shrink-0 mt-1" />
+              <Globe className="w-8 h-8 text-teal-400 flex-shrink-0 mt-1" />
               <div>
-                <div className="text-sm uppercase tracking-widest text-blue-400 font-semibold">Análisis Exploratorio de Datos</div>
+                <div className="text-sm uppercase tracking-widest text-teal-400 font-semibold">Análisis Exploratorio de Datos · Ciencia de Datos Aplicada</div>
                 <h1 className="text-4xl md:text-5xl font-bold text-white mt-2 leading-tight">
                   Desigualdad Global: Lo que 227 países revelan sobre economía y desarrollo
                 </h1>
@@ -63,15 +63,15 @@ export default function CountriesAnalysis() {
               Un viaje de descubrimiento a través de datos económicos, demográficos y sociales que muestran 
               las verdades incómodas de nuestro mundo desigual.
             </p>
-            <div className="mt-8 flex flex-wrap gap-4 text-sm">
-              <span className="px-4 py-2 rounded-full bg-slate-800 border border-slate-700 text-slate-300">
-                📊 227 países
+            <div className="mt-8 flex flex-wrap gap-3 text-sm">
+              <span className="px-4 py-1.5 rounded-full bg-slate-800 border border-slate-700 text-slate-300">
+                227 países y territorios
               </span>
-              <span className="px-4 py-2 rounded-full bg-slate-800 border border-slate-700 text-slate-300">
-                🔬 19 variables
+              <span className="px-4 py-1.5 rounded-full bg-slate-800 border border-slate-700 text-slate-300">
+                19 variables
               </span>
-              <span className="px-4 py-2 rounded-full bg-slate-800 border border-slate-700 text-slate-300">
-                📅 Dataset 2008
+              <span className="px-4 py-1.5 rounded-full bg-slate-800 border border-slate-700 text-slate-300">
+                US Census Bureau / CIA World Factbook
               </span>
             </div>
           </div>
@@ -85,31 +85,31 @@ export default function CountriesAnalysis() {
                 onClick={() => setActiveTab('story')}
                 className={`px-6 py-4 font-semibold border-b-2 transition-colors whitespace-nowrap ${
                   activeTab === 'story'
-                    ? 'text-blue-400 border-blue-400'
+                    ? 'text-teal-400 border-teal-400'
                     : 'text-slate-400 border-transparent hover:text-slate-300'
                 }`}
               >
-                📖 Data Story
+                Data Story
               </button>
               <button
                 onClick={() => setActiveTab('graphics')}
                 className={`px-6 py-4 font-semibold border-b-2 transition-colors whitespace-nowrap ${
                   activeTab === 'graphics'
-                    ? 'text-blue-400 border-blue-400'
+                    ? 'text-teal-400 border-teal-400'
                     : 'text-slate-400 border-transparent hover:text-slate-300'
                 }`}
               >
-                ✨ Gráficas Interactivas
+                Gráficas Interactivas
               </button>
               <button
                 onClick={() => setActiveTab('notebook')}
                 className={`px-6 py-4 font-semibold border-b-2 transition-colors whitespace-nowrap ${
                   activeTab === 'notebook'
-                    ? 'text-blue-400 border-blue-400'
+                    ? 'text-teal-400 border-teal-400'
                     : 'text-slate-400 border-transparent hover:text-slate-300'
                 }`}
               >
-                <BookOpen className="w-5 h-5 inline-block mr-2" />
+                <BookOpen className="w-4 h-4 inline-block mr-2" />
                 Notebook Completo
               </button>
             </div>
@@ -310,7 +310,7 @@ print(f'r = {r:.3f}, p-valor = {p_value:.6f}')`}
                         title={finding.title}
                         metric={finding.metric}
                         description={finding.description}
-                        type={finding.type as any}
+                        type={finding.type as 'correlation' | 'association' | 'ttest' | 'chisquare' | 'distribution'}
                       />
                     ))}
                   </div>
@@ -609,12 +609,20 @@ print(f'r = {r:.3f}, p-valor = {p_value:.6f}')`}
             <p className="text-slate-300 mb-6 max-w-2xl mx-auto">
               Explora más proyectos, artículos y análisis en mi portafolio de Data Science.
             </p>
-            <a
-              href="/projects"
-              className="inline-block px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition-colors"
-            >
-              Ver más proyectos
-            </a>
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              <a
+                href="/projects"
+                className="inline-block px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition-colors"
+              >
+                Ver más proyectos
+              </a>
+              <a
+                href="/data-stories/computational-statistics"
+                className="inline-block px-8 py-3 border border-slate-600 hover:border-slate-400 text-slate-200 font-semibold rounded-lg transition-colors"
+              >
+                Clases de estadística computacional
+              </a>
+            </div>
           </div>
         </section>
       </div>

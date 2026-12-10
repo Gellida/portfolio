@@ -11,10 +11,11 @@ export default function NotFound() {
     <div className="relative overflow-hidden bg-slate-50 dark:bg-slate-900">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-80"
+        className="pointer-events-none absolute inset-0 opacity-60"
         style={{
           backgroundImage:
-            'radial-gradient(circle at 20% 30%, rgba(20, 184, 166, 0.18) 0, rgba(20, 184, 166, 0.18) 10%, transparent 32%), radial-gradient(circle at 80% 70%, rgba(99, 102, 241, 0.18) 0, rgba(99, 102, 241, 0.18) 10%, transparent 34%)',
+            'linear-gradient(rgba(15, 23, 42, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(15, 23, 42, 0.04) 1px, transparent 1px)',
+          backgroundSize: '36px 36px',
         }}
       />
 
@@ -32,7 +33,7 @@ export default function NotFound() {
 
       <section className="relative flex min-h-[70vh] items-center justify-center px-4 py-24 sm:px-6 lg:px-8">
         <div className="w-full max-w-2xl text-center">
-          <p className="font-display text-[clamp(5rem,18vw,10rem)] font-extrabold leading-none tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 to-emerald-500">
+          <p className="font-display text-[clamp(5rem,18vw,10rem)] font-extrabold leading-none tracking-tight text-teal-600 dark:text-teal-400">
             404
           </p>
 
@@ -49,7 +50,7 @@ export default function NotFound() {
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link
               to="/"
-              className="inline-flex items-center justify-center rounded-lg bg-indigo-600 px-6 py-3 font-medium text-white transition-colors hover:bg-indigo-700"
+              className="inline-flex items-center justify-center rounded-lg bg-teal-600 px-6 py-3 font-medium text-white transition-colors hover:bg-teal-700"
             >
               <ArrowLeft size={18} className="mr-2" />
               {isEs ? 'Volver al inicio' : 'Back to home'}

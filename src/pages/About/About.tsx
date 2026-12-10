@@ -7,12 +7,12 @@ import { skillGroups } from '../../data/skills';
 import { useLanguage } from '../../hooks/useLanguage';
 
 const groupColors = [
-  'text-cyan-600 dark:text-cyan-400',
-  'text-emerald-600 dark:text-emerald-400',
-  'text-indigo-600 dark:text-indigo-400',
-  'text-purple-600 dark:text-purple-400',
-  'text-blue-600 dark:text-blue-400',
-  'text-rose-600 dark:text-rose-400',
+  'text-teal-700 dark:text-teal-400',
+  'text-sky-700 dark:text-sky-400',
+  'text-emerald-700 dark:text-emerald-400',
+  'text-cyan-700 dark:text-cyan-400',
+  'text-blue-700 dark:text-blue-400',
+  'text-slate-700 dark:text-slate-300',
 ];
 
 export default function About() {
@@ -65,7 +65,7 @@ export default function About() {
           </p>
           <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-600 dark:text-slate-400">
             <li className="inline-flex items-center gap-1.5">
-              <MapPin size={16} className="text-indigo-500" aria-hidden="true" />
+              <MapPin size={16} className="text-teal-600 dark:text-teal-400" aria-hidden="true" />
               {l(profile.location)}
             </li>
             <li className="inline-flex items-center gap-1.5">
@@ -100,7 +100,7 @@ export default function About() {
                     className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-700 dark:bg-slate-800/40"
                   >
                     <div className="flex items-start gap-3">
-                      <span className="mt-0.5 flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-400">
+                      <span className="mt-0.5 flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-teal-500/10 text-teal-700 dark:text-teal-400">
                         <GraduationCap size={20} aria-hidden="true" />
                       </span>
                       <div>
@@ -108,7 +108,7 @@ export default function About() {
                         <p className="text-sm text-slate-600 dark:text-slate-400">
                           {entry.institution} · {l(entry.location)}
                         </p>
-                        <p className="mt-1 text-sm font-medium text-indigo-600 dark:text-indigo-400">
+                        <p className="mt-1 text-sm font-medium text-teal-700 dark:text-teal-400">
                           {formatEducationDate(entry.start)} –{' '}
                           {entry.end ? formatEducationDate(entry.end) : isEs ? 'Actual' : 'Present'}
                         </p>
@@ -153,7 +153,7 @@ export default function About() {
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="flex items-start gap-3">
-                    <span className="mt-2 h-2 w-2 flex-shrink-0 rounded-full bg-indigo-500" aria-hidden="true" />
+                    <span className="mt-2 h-2 w-2 flex-shrink-0 rounded-full bg-teal-600 dark:bg-teal-400" aria-hidden="true" />
                     <div>
                       <h3 className="text-lg font-bold">{l(entry.role)}</h3>
                       <p className="text-slate-600 dark:text-slate-400">
@@ -167,9 +167,7 @@ export default function About() {
                       {formatPeriod(entry, language)}
                     </span>
                     {isCurrent && (
-                      <span className="rounded-full bg-emerald-500/10 px-2 py-0.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
-                        {isEs ? 'Actual' : 'Present'}
-                      </span>
+                      <span className="inline-block h-2 w-2 rounded-full bg-emerald-500" title={isEs ? 'Puesto actual' : 'Current role'} aria-label={isEs ? 'Puesto actual' : 'Current role'} />
                     )}
                   </div>
                 </div>

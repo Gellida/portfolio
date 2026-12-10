@@ -2,7 +2,7 @@
 
 # 🚀 Portfolio Personal - José Gellida
 
-**Programador Multiplataforma | Full Stack Developer**
+**Ingeniero de Software Full-Stack · Datos e IA Aplicada**
 
 Portafolio profesional desarrollado con tecnologías modernas y best practices
 
@@ -12,7 +12,7 @@ Portafolio profesional desarrollado con tecnologías modernas y best practices
 [![Vite](https://img.shields.io/badge/Vite-7.2-646cff?style=flat-square&logo=vite&logoColor=white)](https://vitejs.dev/)
 [![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE)
 
-[🌐 Ver Demo](https://www.josegellida.com) · [📧 Contacto](mailto:jose@josegc.dev) · [🐙 GitHub](https://github.com/gellida)
+[🌐 Ver Demo](https://www.josegellida.com) · [📧 Contacto](mailto:gellida.dev@gmail.com) · [🐙 GitHub](https://github.com/gellida)
 
 </div>
 
@@ -80,7 +80,8 @@ src/
 │   ├── experience.ts   # Experiencia profesional y periodos
 │   ├── skills.ts       # Grupos de habilidades
 │   ├── technologies.ts 
-│   └── projects.ts     
+│   ├── projects.ts     
+│   └── computationalStats.ts # Contenido de las clases de estadística
 └── main.tsx             # Punto de entrada
 ```
 
@@ -95,6 +96,7 @@ src/
 | `src/data/skills.ts` | Grupos de habilidades alineados al CV |
 | `src/data/technologies.ts` | Stack mostrado en la home |
 | `src/data/projects.ts` | Proyectos destacados del portfolio |
+| `src/data/computationalStats.ts` | Clases de estadística computacional (ES/EN) |
 
 
 ### Información Personal
