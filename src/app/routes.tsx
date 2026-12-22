@@ -9,6 +9,8 @@ import Via3D from '../pages/Projects/Via3D';
 import About from '../pages/About/About';
 import Contact from '../pages/Contact/Contact';
 import CountriesAnalysis from '../pages/DataStories/CountriesAnalysis';
+import Articles from '../pages/Articles/Articles';
+import ArticleDetail from '../pages/Articles/ArticleDetail';
 import NotFound from '../pages/NotFound/NotFound';
 
 const ComputationalStats = lazy(() => import('../pages/DataStories/ComputationalStats'));
@@ -65,6 +67,14 @@ export const router = createBrowserRouter([
         </Suspense>
       </Layout>
     ),
+  },
+  {
+    path: '/articles',
+    element: <Layout><Articles /></Layout>,
+  },
+  {
+    path: '/articles/:slug',
+    element: <Layout><ArticleDetail /></Layout>,
   },
   {
     path: '*',

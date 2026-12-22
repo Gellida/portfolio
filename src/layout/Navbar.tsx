@@ -14,10 +14,11 @@ export default function Navbar() {
     () => [
       { to: '/', label: t('nav.home') },
       { to: '/projects', label: t('nav.projects') },
+      { to: '/articles', label: language === 'es' ? 'Artículos' : 'Articles' },
       { to: '/about', label: t('nav.about') },
       { to: '/contact', label: t('nav.contact') },
     ],
-    [t],
+    [t, language],
   );
 
   const isActive = (to: string) => location.pathname === to;

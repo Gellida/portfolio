@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>José Gellida — Artículos Técnicos y Divulgación</title>
+    <link>https://www.josegellida.com/articles</link>
+    <description>Artículos sobre arquitectura de software, ciencia de datos aplicada, visualización 3D y docencia técnica.</description>
+    <language>es</language>
+    <atom:link href="https://www.josegellida.com/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Cómo visualizar 100 trenes en 3D en tiempo real con GTFS-Realtime, Python y Three.js</title>
+      <link>https://www.josegellida.com/articles/via3d-gtfs-realtime-en-3d</link>
+      <guid isPermaLink="true">https://www.josegellida.com/articles/via3d-gtfs-realtime-en-3d</guid>
+      <pubDate>Tue, 22 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Lecciones de arquitectura al construir Via3D: cómo reconciliar posiciones ruidosas de Cercanías Madrid en Python/SQLite y renderizarlas a 60 FPS en el navegador.</description>
+    </item>
+  </channel>
+</rss>
