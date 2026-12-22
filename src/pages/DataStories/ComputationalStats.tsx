@@ -124,6 +124,16 @@ export default function ComputationalStats() {
             : 'Interactive computational statistics lessons'
         }
         type="article"
+        jsonLd={{
+          '@context': 'https://schema.org',
+          '@type': 'TechArticle',
+          headline: seo.title,
+          description: seo.description,
+          url: 'https://www.josegellida.com/data-stories/computational-statistics',
+          author: { '@type': 'Person', name: 'José Gellida', url: 'https://www.josegellida.com' },
+          inLanguage: language,
+          keywords: 'Computational Statistics, Bayesian Inference, Monte Carlo, Markov Chains, Gibbs Sampling',
+        }}
       />
 
       <header className="relative overflow-hidden border-b border-neutral-200 bg-neutral-50 dark:border-neutral-800 dark:bg-neutral-900">

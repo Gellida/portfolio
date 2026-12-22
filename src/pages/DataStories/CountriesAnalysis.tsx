@@ -43,7 +43,7 @@ export default function CountriesAnalysis() {
         title="Análisis de Datos - Countries of the World | José Gellida"
         description="Análisis exploratorio de datos de 227 países del mundo. Explora patrones de desarrollo económico, educación y tecnología con visualizaciones interactivas y código Python."
         keywords="Data Science, EDA, Python, Análisis de Datos, Economía Global, Visualización de Datos"
-        canonical="https://josegellida.com/data-stories/countries-analysis"
+        canonical="https://www.josegellida.com/data-stories/countries-analysis"
         jsonLd={{
           '@context': 'https://schema.org',
           '@type': 'TechArticle',

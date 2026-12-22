@@ -95,6 +95,16 @@ export default function PortfolioDetails() {
         image="/portadaweb.png"
         imageAlt={language === 'es' ? 'Portafolio web personal de José Gellida' : 'José Gellida personal web portfolio'}
         type="article"
+        jsonLd={{
+          '@context': 'https://schema.org',
+          '@type': 'SoftwareApplication',
+          name: language === 'es' ? 'Portafolio Web Personal' : 'Personal Web Portfolio',
+          applicationCategory: 'DeveloperApplication',
+          operatingSystem: 'Web',
+          url: 'https://www.josegellida.com',
+          author: { '@type': 'Person', name: 'José Gellida', url: 'https://www.josegellida.com' },
+          description: seo.description,
+        }}
       />
 
       <div className="relative overflow-hidden bg-neutral-50 dark:bg-neutral-900 border-b border-neutral-200 dark:border-neutral-800 py-16">
