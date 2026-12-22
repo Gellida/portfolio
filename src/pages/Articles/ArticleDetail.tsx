@@ -54,6 +54,22 @@ function MarkdownContent({ content }: { content: string }) {
         const trimmed = block.trim();
         if (!trimmed) return null;
 
+        if (trimmed.startsWith('![')) {
+          const imgMatch = trimmed.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
+          if (imgMatch) {
+            const [, alt, src] = imgMatch;
+            return (
+              <figure key={idx} className="my-6 overflow-hidden rounded-2xl border border-neutral-200 dark:border-neutral-800">
+                <img src={src} alt={alt} className="w-full h-auto object-cover" loading="lazy" />
+                {alt && (
+                  <figcaption className="bg-neutral-50 px-4 py-2 text-xs text-neutral-500 dark:bg-neutral-900 dark:text-neutral-400">
+                    {alt}
+                  </figcaption>
+                )}
+              </figure>
+            );
+          }
+        }
         if (trimmed.startsWith('## ')) {
           return (
             <h2 key={idx} className="pt-4 text-2xl font-bold text-neutral-900 dark:text-white">

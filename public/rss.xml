@@ -7,11 +7,11 @@
     <language>es</language>
     <atom:link href="https://www.josegellida.com/rss.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>Mapa de rezago social en México con Python, GeoPandas y datos de INEGI</title>
+      <title>Radiografía del rezago social en México: qué revelan las 32 entidades</title>
       <link>https://www.josegellida.com/articles/rezago-social-mexico-geopandas</link>
       <guid isPermaLink="true">https://www.josegellida.com/articles/rezago-social-mexico-geopandas</guid>
       <pubDate>Tue, 22 Dec 2026 08:00:00 GMT</pubDate>
-      <description>Cómo construir un mapa coroplético editorial de 1200x628 px sobre el grado de rezago social por entidad federativa en México listo para web y redes sociales.</description>
+      <description>Análisis visual del grado de rezago social por entidad federativa en México: la brecha norte-sur, los 4 estados en nivel muy alto y las diferencias regionales.</description>
       <enclosure url="https://www.josegellida.com/social/rezago-social-mexico.png" type="image/png" />
     </item>
     <item>
