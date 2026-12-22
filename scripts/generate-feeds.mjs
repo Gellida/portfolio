@@ -53,12 +53,17 @@ const articles = files
   .map((file) => {
     const raw = fs.readFileSync(path.join(ARTICLES_DIR, file), 'utf8');
     const data = parseFrontmatter(raw);
+    const image = data.image || '/portadaweb.png';
+    const imagePath = path.join(PUBLIC_DIR, image.replace(/^\/+/, ''));
+    if (!fs.existsSync(imagePath)) {
+      console.warn(`⚠️  Missing image for ${file}: ${imagePath}`);
+    }
     return {
       slug: data.slug || file.replace(/\.md$/, ''),
       title: data.title || file.replace(/\.md$/, ''),
       date: data.date || today,
       summary: data.summary || '',
-      image: data.image || '/portadaweb.png',
+      image,
     };
   })
   .filter((a) => a.date <= today)
