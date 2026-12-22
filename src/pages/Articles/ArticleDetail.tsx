@@ -136,7 +136,7 @@ export default function ArticleDetail() {
         description={article.summary}
         path={`/articles/${article.slug}`}
         language={language}
-        image="/portadaweb.png"
+        image={article.image || '/portadaweb.png'}
         imageAlt={article.title}
         type="article"
         keywords={article.tags.join(', ')}

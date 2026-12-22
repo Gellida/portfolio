@@ -7,11 +7,20 @@
     <language>es</language>
     <atom:link href="https://www.josegellida.com/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Mapa de rezago social en México con Python, GeoPandas y datos de INEGI</title>
+      <link>https://www.josegellida.com/articles/rezago-social-mexico-geopandas</link>
+      <guid isPermaLink="true">https://www.josegellida.com/articles/rezago-social-mexico-geopandas</guid>
+      <pubDate>Tue, 22 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Cómo construir un mapa coroplético editorial de 1200x628 px sobre el grado de rezago social por entidad federativa en México listo para web y redes sociales.</description>
+      <enclosure url="https://www.josegellida.com/social/rezago-social-mexico.png" type="image/png" />
+    </item>
+    <item>
       <title>Cómo visualizar 100 trenes en 3D en tiempo real con GTFS-Realtime, Python y Three.js</title>
       <link>https://www.josegellida.com/articles/via3d-gtfs-realtime-en-3d</link>
       <guid isPermaLink="true">https://www.josegellida.com/articles/via3d-gtfs-realtime-en-3d</guid>
       <pubDate>Tue, 22 Dec 2026 08:00:00 GMT</pubDate>
       <description>Lecciones de arquitectura al construir Via3D: cómo reconciliar posiciones ruidosas de Cercanías Madrid en Python/SQLite y renderizarlas a 60 FPS en el navegador.</description>
+      <enclosure url="https://www.josegellida.com/portadaweb.png" type="image/png" />
     </item>
   </channel>
 </rss>

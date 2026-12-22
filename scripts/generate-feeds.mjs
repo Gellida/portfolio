@@ -58,6 +58,7 @@ const articles = files
       title: data.title || file.replace(/\.md$/, ''),
       date: data.date || today,
       summary: data.summary || '',
+      image: data.image || '/portadaweb.png',
     };
   })
   .filter((a) => a.date <= today)
@@ -104,6 +105,7 @@ ${articles
       <guid isPermaLink="true">${SITE_URL}/articles/${a.slug}</guid>
       <pubDate>${new Date(`${a.date}T08:00:00Z`).toUTCString()}</pubDate>
       <description>${escapeXml(a.summary)}</description>
+      <enclosure url="${SITE_URL}${a.image}" type="image/png" />
     </item>`,
   )
   .join('\n')}

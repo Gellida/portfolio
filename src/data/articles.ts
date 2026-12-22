@@ -8,6 +8,7 @@ export interface Article {
   tags: string[];
   summary: string;
   readingTime: string;
+  image?: string;
   relatedProjectPath?: string;
   relatedProjectLabel?: string;
   content: string;
@@ -71,6 +72,7 @@ export function getAllArticles(includeFuture = false): Article[] {
         tags: parseTags(data.tags),
         summary: data.summary || '',
         readingTime: data.readingTime || '4 min',
+        image: data.image || undefined,
         relatedProjectPath: data.relatedProjectPath || undefined,
         relatedProjectLabel: data.relatedProjectLabel || undefined,
         content,
