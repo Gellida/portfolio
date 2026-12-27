@@ -7,6 +7,14 @@
     <language>es</language>
     <atom:link href="https://www.josegellida.com/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Felicidad y poder adquisitivo per cápita: qué dice la evidencia</title>
+      <link>https://www.josegellida.com/articles/felicidad-y-poder-adquisitivo</link>
+      <guid isPermaLink="true">https://www.josegellida.com/articles/felicidad-y-poder-adquisitivo</guid>
+      <pubDate>Sun, 27 Dec 2026 08:00:00 GMT</pubDate>
+      <description>143 países en un gráfico de dispersión que relaciona la felicidad del World Happiness Report 2025 con el PIB per cápita PPA del Banco Mundial (2024).</description>
+      <enclosure url="https://www.josegellida.com/social/felicidad-poder-adquisitivo.png" type="image/png" />
+    </item>
+    <item>
       <title>Radiografía del rezago social en México: qué revelan las 32 entidades</title>
       <link>https://www.josegellida.com/articles/rezago-social-mexico-geopandas</link>
       <guid isPermaLink="true">https://www.josegellida.com/articles/rezago-social-mexico-geopandas</guid>

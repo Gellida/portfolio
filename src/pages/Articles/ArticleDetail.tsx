@@ -2,14 +2,18 @@ import { Fragment } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Calendar, Clock } from 'lucide-react';
 import Seo from '../../components/Seo';
+import { HappinessScatter, HappinessStats } from '../../components/HappinessScatter';
 import { getArticleBySlug } from '../../data/articles';
 import { useLanguage } from '../../hooks/useLanguage';
 
 function renderInline(text: string) {
-  const tokens = text.split(/(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\([^)]+\))/g);
+  const tokens = text.split(/(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`|\[[^\]]+\]\([^)]+\))/g);
   return tokens.map((token, idx) => {
     if (token.startsWith('**') && token.endsWith('**')) {
       return <strong key={idx}>{token.slice(2, -2)}</strong>;
+    }
+    if (token.startsWith('*') && token.endsWith('*') && token.length > 2) {
+      return <em key={idx}>{token.slice(1, -1)}</em>;
     }
     if (token.startsWith('`') && token.endsWith('`')) {
       return (
@@ -25,6 +29,19 @@ function renderInline(text: string) {
     if (linkMatch) {
       const [, label, href] = linkMatch;
       const isExternal = href.startsWith('http');
+      const isFile = /\.(csv|pdf|xlsx?|png|jpe?g)$/i.test(href);
+      if (isFile) {
+        return (
+          <a
+            key={idx}
+            href={href}
+            download={/\.csv$/i.test(href)}
+            className="text-teal-700 underline hover:text-teal-800 dark:text-teal-400"
+          >
+            {label}
+          </a>
+        );
+      }
       return isExternal ? (
         <a
           key={idx}
@@ -53,6 +70,13 @@ function MarkdownContent({ content }: { content: string }) {
       {blocks.map((block, idx) => {
         const trimmed = block.trim();
         if (!trimmed) return null;
+
+        if (trimmed === '::happiness-scatter') {
+          return <HappinessScatter key={idx} />;
+        }
+        if (trimmed === '::happiness-stats') {
+          return <HappinessStats key={idx} />;
+        }
 
         if (trimmed.startsWith('![')) {
           const imgMatch = trimmed.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
