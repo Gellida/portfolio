@@ -10,38 +10,38 @@ export default function OcularIA() {
 
   const seo = isEs
     ? {
-        title: 'OcularIA / VIGIA: plataforma clínica multi-tenant',
+        title: 'OcularIA / VIGIA: plataforma clÃ­nica multi-tenant',
         description:
-          'Caso de estudio de OcularIA / VIGIA: arquitectura multi-tenant en FastAPI, Next.js 14 y PostgreSQL 16 con scoring OSDI determinista, triaje por reglas, extracción PDF/OCT y Claude con fallback.',
+          'Caso de estudio de OcularIA / VIGIA: arquitectura multi-tenant en FastAPI, Next.js 14 y PostgreSQL 16 con parser determinista de meibografÃ­a, insights clÃ­nicos en JSONB, Modo A/B y Claude como fallback.',
       }
     : {
         title: 'OcularIA / VIGIA: multi-tenant clinical platform',
         description:
-          'Case study of OcularIA / VIGIA: multi-tenant architecture in FastAPI, Next.js 14 and PostgreSQL 16 with deterministic OSDI scoring, rule-based triage, PDF/OCT extraction and Claude with fallback.',
+          'Case study of OcularIA / VIGIA: multi-tenant architecture in FastAPI, Next.js 14 and PostgreSQL 16 with deterministic meibography parser, JSONB clinical insights, Mode A/B and Claude fallback.',
       };
 
   const stack = [
     { layer: 'Backend', tech: 'Python 3.11, FastAPI, Uvicorn, SQLAlchemy 2 async, asyncpg, Alembic, Pydantic v2' },
-    { layer: isEs ? 'IA & Seguridad' : 'AI & Security', tech: 'Anthropic Claude (routing Haiku/Sonnet, JSON tool-use, fallback determinista), JWT HS256 (claim aud), bcrypt' },
-    { layer: isEs ? 'Datos & Documentos' : 'Data & Documents', tech: 'PostgreSQL 16 (schema por tenant, JSONB), pdfplumber (entrada PDF/OCT), WeasyPrint + Jinja2 (salida PDF)' },
-    { layer: 'Frontend', tech: 'Next.js 14 (App Router), React 18, TypeScript, TailwindCSS, next/font' },
+    { layer: isEs ? 'Motor ClÃ­nico & IA' : 'Clinical Engine & AI', tech: 'keratograph_parser.py (sin IA), meibography.py, insights.py (JSONB), Claude Haiku/Sonnet (solo fallback), JWT HS256 (aud)' },
+    { layer: isEs ? 'Datos & Documentos' : 'Data & Documents', tech: 'PostgreSQL 16 (schema por tenant, JSONB), pdfplumber (entrada PDF/OCT), WeasyPrint + Jinja2 (PDF integrado Modo B)' },
+    { layer: 'Frontend', tech: 'Next.js 14 (App Router), React 18, TypeScript, TailwindCSS, ClinicalSummary, DomainMatrix, PriorityPlan' },
     { layer: isEs ? 'Infra & Calidad' : 'Infra & Quality', tech: 'Docker Compose, Caddy, Cloudflare Tunnel, GitHub Actions, pytest, ruff, mypy/basedpyright, Playwright E2E, Umami' },
   ];
 
   const demoFlow = isEs
     ? [
-        'Inicio directo sin registro ni PII: la demo pública arranca en la pregunta 1 del cuestionario clínico OSDI (12 preguntas).',
-        'Factores de riesgo opcionales (medicación, antecedentes, ambiente) para contextualizar el triaje.',
-        'Cálculo determinista en backend: puntuación OSDI (0–100), banda (Normal/Leve/Moderado/Severo) y triaje por reglas que nunca rebaja la severidad.',
-        'Análisis asistido por Claude con fallback determinista si la API externa falla.',
-        'Panel médico de solo lectura con auto-login temporal (token role="demo" de 2 h, escrituras bloqueadas 403, rate limit por IP), documentos y PDF.',
+        'Inicio directo sin registro ni PII: la demo pÃºblica arranca en la pregunta 1 del cuestionario clÃ­nico OSDI (12 preguntas).',
+        'Modo A (solo encuesta) vs Modo B (con meibografÃ­a): en la demo puedes pulsar "Cargar meibografÃ­a de ejemplo" para activar la capa clÃ­nica completa.',
+        'Parser determinista (keratograph_parser.py + meibography.py): extrae NIBUT/FBUT, OPI, menisco, capa lipÃ­dica, glÃ¡ndulas de Meibomio, borde y enrojecimiento del PDF sin IA (Claude solo como fallback).',
+        'Insights clÃ­nicos deterministas (insights.py): fenotipo, severidad subjetiva/objetiva, concordancia, confianza, matriz OD/OS, banderas rojas y plan priorizado guardados en JSONB.',
+        'Portal mÃ©dico de solo lectura con 4 casos semilla curados (Severo â†’ Moderado â†’ Leve â†’ Normal), vista paciente (/ocularia/resultado/[id]) y PDF clÃ­nico.',
       ]
     : [
         'Direct start with no registration or PII: the public demo begins at question 1 of the 12-item OSDI clinical questionnaire.',
-        'Optional risk factors (medication, history, environment) to contextualise triage.',
-        'Deterministic backend calculation: OSDI score (0–100), severity band and rule-based triage that never downgrades severity.',
-        'Claude-assisted analysis with deterministic fallback if the external API fails.',
-        'Read-only clinical panel with ephemeral auto-login (2h role="demo" token, 403 write-block, IP rate limit), documents and PDF export.',
+        'Mode A (survey only) vs Mode B (with meibography): in the demo you can click "Load sample meibography" to enable the full clinical layer.',
+        'Deterministic parser (keratograph_parser.py + meibography.py): extracts NIBUT/FBUT, OPI, meniscus, lipid layer, Meibomian glands, lid margin and redness from PDF without AI (Claude as fallback only).',
+        'Deterministic clinical insights (insights.py): phenotype, subjective/objective severity, concordance, confidence, OD/OS matrix, red flags and priority plan stored in JSONB.',
+        'Read-only clinical portal with 4 curated seed cases (Severe â†’ Moderate â†’ Mild â†’ Normal), patient view (/ocularia/resultado/[id]) and clinical PDF.',
       ];
 
   return (
@@ -54,12 +54,22 @@ export default function OcularIA() {
         image="/ocularia-preview.png"
         imageAlt={seo.title}
         type="article"
+        jsonLd={{
+          '@context': 'https://schema.org',
+          '@type': 'SoftwareApplication',
+          name: 'OcularIA / VIGIA',
+          applicationCategory: 'MedicalApplication',
+          operatingSystem: 'Web',
+          url: 'https://ocularia.puentedigital.space',
+          author: { '@type': 'Person', name: 'JosÃ© Gellida', url: 'https://www.josegellida.com' },
+          description: seo.description,
+        }}
       />
 
       <header className="border-b border-neutral-200 bg-neutral-50 py-16 dark:border-neutral-800 dark:bg-neutral-950">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-teal-700 dark:text-teal-400">
-            {isEs ? 'En producción · Salud & IA Responsable' : 'In production · Healthcare & Responsible AI'}
+            {isEs ? 'En producciÃ³n Â· Salud & IA Responsable' : 'In production Â· Healthcare & Responsible AI'}
           </p>
           <h1 className="mt-3 text-4xl font-bold md:text-5xl">
             OcularIA / VIGIA
@@ -104,7 +114,7 @@ export default function OcularIA() {
         title={isEs ? 'VIGIA vs ocularIA (Multi-tenant real)' : 'VIGIA vs ocularIA (Real multi-tenancy)'}
         subtitle={
           isEs
-            ? 'Un único backend y frontend sirven producción clínica y demo pública aisladas por schema y JWT'
+            ? 'Un Ãºnico backend y frontend sirven producciÃ³n clÃ­nica y demo pÃºblica aisladas por schema y JWT'
             : 'A single backend and frontend serve clinical production and public demo isolated by schema and JWT'
         }
       >
@@ -112,7 +122,7 @@ export default function OcularIA() {
           <div className="overflow-hidden rounded-2xl border border-neutral-200 bg-white dark:border-neutral-800 dark:bg-neutral-900">
             <img
               src={import.meta.env.BASE_URL + 'ocularia-preview.png'}
-              alt={isEs ? 'Inicio de la demo pública ocularIA' : 'ocularIA public demo start'}
+              alt={isEs ? 'Inicio de la demo pÃºblica ocularIA' : 'ocularIA public demo start'}
               className="aspect-[16/10] w-full object-cover object-top"
               loading="lazy"
             />
@@ -120,7 +130,7 @@ export default function OcularIA() {
           <div className="overflow-hidden rounded-2xl border border-neutral-200 bg-white dark:border-neutral-800 dark:bg-neutral-900">
             <img
               src={import.meta.env.BASE_URL + 'ocularia-panel.png'}
-              alt={isEs ? 'Panel médico de solo lectura en ocularIA' : 'Read-only clinical panel in ocularIA'}
+              alt={isEs ? 'Panel mÃ©dico con capa clÃ­nica completa en ocularIA' : 'Clinical panel with full clinical layer in ocularIA'}
               className="aspect-[16/10] w-full object-cover object-top"
               loading="lazy"
             />
@@ -131,14 +141,14 @@ export default function OcularIA() {
           <ShieldCheck className="mt-0.5 flex-shrink-0" size={20} />
           <p>
             {isEs
-              ? 'VIGIA (producción clínica) mantiene autenticación real, datos de pacientes y flujo asistencial completo. ocularIA (demo pública) opera en su propio schema PostgreSQL con is_demo, PII eliminada en servidor y escrituras bloqueadas.'
+              ? 'VIGIA (producciÃ³n clÃ­nica) mantiene autenticaciÃ³n real, datos de pacientes y flujo asistencial completo. ocularIA (demo pÃºblica) opera en su propio schema PostgreSQL con is_demo, PII eliminada en servidor y escrituras bloqueadas.'
               : 'VIGIA (clinical production) keeps real authentication, patient records and the full clinical workflow. ocularIA (public demo) runs on its own PostgreSQL schema with is_demo, server-side PII stripping and blocked writes.'}
           </p>
         </div>
       </Section>
 
       <Section
-        title={isEs ? 'Cómo funciona la demo' : 'How the demo works'}
+        title={isEs ? 'CÃ³mo funciona la demo' : 'How the demo works'}
         className="border-y border-neutral-200/60 bg-white/50 dark:border-neutral-800/60 dark:bg-neutral-900/40"
       >
         <ol className="space-y-3">
