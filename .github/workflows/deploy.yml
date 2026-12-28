@@ -39,7 +39,23 @@ jobs:
 
       - name: Deploy to S3
         run: |
-          aws s3 sync dist/ s3://portoflio-demo --delete
+          # Hashed assets (JS/CSS): immutable 1-year cache
+          aws s3 sync dist/assets s3://portoflio-demo/assets \
+            --delete \
+            --cache-control "public, max-age=31536000, immutable"
+
+          # Static images: 30-day cache
+          aws s3 sync dist/ s3://portoflio-demo \
+            --exclude "*" \
+            --include "*.webp" --include "*.png" --include "*.jpg" --include "*.jpeg" --include "*.JPEG" --include "*.svg" --include "*.ico" \
+            --cache-control "public, max-age=2592000"
+
+          # HTML, feeds, llms.txt & remaining files: no-cache so updates propagate immediately
+          aws s3 sync dist/ s3://portoflio-demo \
+            --delete \
+            --exclude "assets/*" \
+            --exclude "*.webp" --exclude "*.png" --exclude "*.jpg" --exclude "*.jpeg" --exclude "*.JPEG" --exclude "*.svg" --exclude "*.ico" \
+            --cache-control "no-cache, no-store, must-revalidate"
 
       - name: Configure S3 website hosting (SPA routing)
         run: |

@@ -152,7 +152,7 @@ export default function Home() {
                 <div className="w-full h-full bg-neutral-100 dark:bg-neutral-800 flex items-center justify-center">
                   <span className="text-neutral-500 dark:text-neutral-500 flex flex-col items-center"> 
                     <img
-                        src={import.meta.env.BASE_URL + 'yo.JPEG'}
+                        src={import.meta.env.BASE_URL + 'yo.webp'}
                         alt={t('home.about.photoAlt')}
                         className="w-full h-full object-cover object-center"
                         width={640}

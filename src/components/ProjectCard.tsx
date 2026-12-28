@@ -57,7 +57,7 @@ function ProjectCard({ project }: ProjectCardProps) {
         <h3 className="mb-2 text-xl font-bold text-neutral-900 transition-colors group-hover:text-teal-700 dark:text-neutral-50 dark:group-hover:text-teal-400">
           {title}
         </h3>
-        <p className="mb-4 text-neutral-500 dark:text-neutral-400">{description}</p>
+        <p className="mb-4 text-neutral-600 dark:text-neutral-300">{description}</p>
 
         {highlight && (
           <p className="mb-4 rounded-lg border border-emerald-500/20 bg-emerald-500/10 px-3 py-2 text-sm font-medium text-emerald-700 dark:text-emerald-400">
@@ -80,6 +80,7 @@ function ProjectCard({ project }: ProjectCardProps) {
           {project.detailsPath && (
             <Link
               to={project.detailsPath}
+              aria-label={`${isEs ? 'Ver detalles de' : 'View details for'} ${title}`}
               className="font-medium text-teal-700 hover:text-teal-800 hover:underline dark:text-teal-400 dark:hover:text-teal-300"
               onClick={() => trackEvent('select_project', { project_name: title, link_type: 'details' })}
             >
@@ -91,6 +92,7 @@ function ProjectCard({ project }: ProjectCardProps) {
               href={project.github}
               target="_blank"
               rel="noopener noreferrer"
+              aria-label={`${isEs ? 'Ver en GitHub:' : 'View on GitHub:'} ${title}`}
               className="font-medium text-teal-700 hover:text-teal-800 hover:underline dark:text-teal-400 dark:hover:text-teal-300"
               onClick={() => trackEvent('select_project', { project_name: title, link_type: 'github' })}
             >
@@ -102,6 +104,7 @@ function ProjectCard({ project }: ProjectCardProps) {
               href={project.link}
               target="_blank"
               rel="noopener noreferrer"
+              aria-label={`${isEs ? 'Ver demo de' : 'View demo for'} ${title}`}
               className="font-medium text-teal-700 hover:text-teal-800 hover:underline dark:text-teal-400 dark:hover:text-teal-300"
               onClick={() => trackEvent('select_project', { project_name: title, link_type: 'demo' })}
             >

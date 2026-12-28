@@ -28,7 +28,7 @@ export const projects: Project[] = [
     descriptionEn:
       'Production platform for ophthalmology clinics (VIGIA) and an isolated PII-free public demo (ocularIA). One FastAPI backend serves projects isolated by subdomain, PostgreSQL schema and JWT aud claim, with deterministic OSDI scoring, rule-based triage, PDF/OCT extraction and Claude analysis.',
     technologies: ['FastAPI', 'Next.js 14', 'PostgreSQL 16', 'Claude', 'Docker Compose', 'Caddy'],
-    image: 'ocularia-preview.png',
+    image: 'ocularia-preview.webp',
     link: 'https://ocularia.puentedigital.space',
     github: 'https://github.com/Gellida/puentedigital',
     detailsPath: '/projects/ocularia',
@@ -48,7 +48,7 @@ export const projects: Project[] = [
     descriptionEn:
       'Production full-stack application visualising ~100 Cercanías Madrid trains in 3D across 12 lines and 95 stations using Renfe GTFS and GTFS-Realtime open data. Includes station panel, delays, incidents, schedule simulator and light/dark mode.',
     technologies: ['Python', 'SQLite', 'TypeScript', 'Three.js', 'MapLibre GL', 'Docker'],
-    image: 'via3d-preview.png',
+    image: 'via3d-preview.webp',
     link: 'https://via3d.puentedigital.space',
     github: 'https://github.com/Gellida/vias',
     detailsPath: '/projects/via3d',
@@ -68,7 +68,7 @@ export const projects: Project[] = [
     descriptionEn:
       'SPA with layered architecture, custom ES/EN i18n, flash-free light/dark theme, dynamic technical SEO, analytics and GitHub Actions CI/CD to AWS S3 + CloudFront with OAC.',
     technologies: ['React 19', 'TypeScript', 'Vite', 'TailwindCSS', 'AWS S3', 'CloudFront (OAC)'],
-    image: 'analytics.png',
+    image: 'analytics.webp',
     link: 'https://www.josegellida.com',
     detailsPath: '/projects/portafolio-web',
     highlight: '100 Lighthouse · 157 kB gzip',

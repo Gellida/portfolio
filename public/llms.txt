@@ -1,0 +1,22 @@
+# José Gellida — Ingeniero Full-Stack · Datos e IA Aplicada
+
+> Portafolio profesional de José Gellida, desarrollador Full-Stack y estudiante de Ciencia de Datos en Madrid, España. Especializado en React, TypeScript, Python, FastAPI, PostgreSQL, Docker y AWS.
+
+## Secciones principales
+
+- [Inicio](https://www.josegellida.com/): Resumen profesional, proyectos destacados, stack tecnológico y perfil.
+- [Proyectos](https://www.josegellida.com/projects): Catálogo completo de aplicaciones en producción y análisis de datos.
+- [Artículos](https://www.josegellida.com/articles): Divulgación técnica sobre análisis geoespacial, GTFS-Realtime y ciencia de datos.
+- [Sobre mí](https://www.josegellida.com/about): Experiencia profesional, formación y habilidades técnicas.
+- [Contacto](https://www.josegellida.com/contact): Formulario de contacto y enlaces profesionales.
+
+## Proyectos destacados
+
+- [OcularIA / VIGIA](https://www.josegellida.com/projects/ocularia): Plataforma clínica multi-tenant con FastAPI, Next.js 14, PostgreSQL 16 y análisis con Claude.
+- [Via3D](https://www.josegellida.com/projects/via3d): Visualización 3D en tiempo real de Cercanías Madrid con Three.js, MapLibre GL, Python y GTFS-Realtime.
+- [Portafolio Web](https://www.josegellida.com/projects/portafolio-web): SPA con React 19, Vite, TailwindCSS, i18n ES/EN y CI/CD en AWS S3 + CloudFront.
+
+## Recursos y Feeds
+
+- [Sitemap XML](https://www.josegellida.com/sitemap.xml)
+- [RSS Feed](https://www.josegellida.com/rss.xml)

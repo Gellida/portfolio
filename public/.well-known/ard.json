@@ -1,0 +1,23 @@
+{
+  "version": "1.0",
+  "name": "José Gellida Portfolio",
+  "description": "Personal portfolio and technical articles by José Gellida (Full-Stack Software Engineer & Data Science).",
+  "url": "https://www.josegellida.com",
+  "resources": [
+    {
+      "name": "llms.txt",
+      "url": "https://www.josegellida.com/llms.txt",
+      "type": "text/markdown"
+    },
+    {
+      "name": "sitemap",
+      "url": "https://www.josegellida.com/sitemap.xml",
+      "type": "application/xml"
+    },
+    {
+      "name": "rss",
+      "url": "https://www.josegellida.com/rss.xml",
+      "type": "application/rss+xml"
+    }
+  ]
+}
