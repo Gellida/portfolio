@@ -40,3 +40,13 @@ build/
 # Local Copilot/autoskills workspace files
 .agents/
 skills-lock.json
+
+# Python venv
+.venv/
+
+# Private editorial content (inspiration, visuals, drafts, backlog)
+/content/
+
+# Python
+__pycache__/
+*.pyc

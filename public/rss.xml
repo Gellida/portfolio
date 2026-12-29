@@ -7,12 +7,36 @@
     <language>es</language>
     <atom:link href="https://www.josegellida.com/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>El PIB compra años de vida, pero cada punto extra rinde menos: esperanza de vida y PIB per cápita PPA (2000–2024)</title>
+      <link>https://www.josegellida.com/articles/esperanza-vida-pib-ppa-2000-2024</link>
+      <guid isPermaLink="true">https://www.josegellida.com/articles/esperanza-vida-pib-ppa-2000-2024</guid>
+      <pubDate>Sun, 27 Dec 2026 08:00:00 GMT</pubDate>
+      <description>195 países en 2024 muestran una relación logarítmica entre renta y esperanza de vida: duplicar el PIB per cápita PPA se asocia con unos 3,6 años más de vida, frente a 4,4 años en 2000.</description>
+      <enclosure url="https://www.josegellida.com/social/esperanza-vida-pib-ppa-2000-2024.png" type="image/png" />
+    </item>
+    <item>
+      <title>Más de la mitad de los países ya no reemplaza a su población: la fecundidad cayó de 4,7 a 2,2 hijos por mujer desde 1960</title>
+      <link>https://www.josegellida.com/articles/fecundidad-mundial-reemplazo-2024</link>
+      <guid isPermaLink="true">https://www.josegellida.com/articles/fecundidad-mundial-reemplazo-2024</guid>
+      <pubDate>Sun, 27 Dec 2026 08:00:00 GMT</pubDate>
+      <description>En 2024, 119 de 217 países y territorios están por debajo del nivel de reemplazo (2,1 hijos por mujer) y concentran el 67,4% de la población mundial; la media mundial sigue en 2,19 por el peso de África.</description>
+      <enclosure url="https://www.josegellida.com/social/fecundidad-mundial-reemplazo-2024.png" type="image/png" />
+    </item>
+    <item>
       <title>Felicidad y poder adquisitivo per cápita: qué dice la evidencia</title>
       <link>https://www.josegellida.com/articles/felicidad-y-poder-adquisitivo</link>
       <guid isPermaLink="true">https://www.josegellida.com/articles/felicidad-y-poder-adquisitivo</guid>
       <pubDate>Sun, 27 Dec 2026 08:00:00 GMT</pubDate>
       <description>143 países en un gráfico de dispersión que relaciona la felicidad del World Happiness Report 2025 con el PIB per cápita PPA del Banco Mundial (2024).</description>
       <enclosure url="https://www.josegellida.com/social/felicidad-poder-adquisitivo.png" type="image/png" />
+    </item>
+    <item>
+      <title>Cercanías Madrid: la puntualidad cayó en 9 de las 10 líneas en 2025</title>
+      <link>https://www.josegellida.com/articles/retrasos-cercanias-madrid</link>
+      <guid isPermaLink="true">https://www.josegellida.com/articles/retrasos-cercanias-madrid</guid>
+      <pubDate>Sun, 27 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Datos oficiales de la Carta de Servicios de Renfe: solo C-1 mejoró en 2025; C-7 sigue última con 89,81 % y C-10 sufre la mayor caída (−5,39 pp).</description>
+      <enclosure url="https://www.josegellida.com/social/retrasos-cercanias-madrid.png" type="image/png" />
     </item>
     <item>
       <title>Radiografía del rezago social en México: qué revelan las 32 entidades</title>
