@@ -45,6 +45,8 @@ Lee `AGENTS.md` (mapa, whitelist, estilo y privacidad). Trabaja solo en `~/Docum
 Las piezas deben parecer infografías editoriales para redes, no capturas ni tarjetas de dashboard:
 
 - **Temas** (`theme`): `paper` (fondo claro cálido, escala divergente verde/rojo, ideal para mapas de opinión/porcentajes con leyenda y media) e `ink` (fondo casi negro, acento amarillo/violeta, gran contraste, ideal para una métrica única, rankings y datos geométricos). Elige uno según el dato, no por defecto.
+- **Plantillas**: `map_labels`, `ranking_grid`, `bar_chart`, `line_chart`, `scatter_plot`, `big_number`; todas renderizan HTML/CSS+SVG con Chromium headless a 4:5 1080×1350 (o 1:1/9:16 si `canvas`). Para series/ranking/artículos cortos usa `bar_chart`, `line_chart`, `scatter_plot` o `big_number`; **nunca matplotlib/Pillow** para el PNG final.
+- **Auto-actualización de datos**: en `spec.json` usa `"data_file": "data.csv"` (o JSON) y claves en `data` (`label_key`, `value_key`, `x_key`, `y_key`, `max_items`, `sort`...). El render carga el CSV/JSON en cada ejecución; si cambian los datos, `.venv/bin/python scripts/visuals/render.py <spec>` o `--all` actualiza la imagen sin tocar el diseño. Para imágenes de artículo usa `scripts/social/specs/<slug>.json` con `"output": "public/social/<slug>.png"`.
 - **Jerarquía**: titular enorme con tesis (máx. 2–3 líneas), subtítulo corto con unidad/contexto, un solo mensaje principal, mucho aire, sin bordes de tarjeta innecesarios.
 - **Mapas (`map_labels`)**:
   - `color_mode`: `diverging` con `center` para porcentajes/acuerdo (rojo↔verde, gris para sin dato) o `sequential` para magnitudes (violeta→amarillo en `ink`, verde en `paper`).

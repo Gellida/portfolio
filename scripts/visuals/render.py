@@ -724,9 +724,527 @@ def render_ranking_html(spec: dict) -> tuple[str, int, int]:
     )
 
 
+def _theme(spec: dict, default: str = "paper"):
+    name = str(spec.get("theme") or default)
+    if name not in THEMES:
+        name = default
+    return name, THEMES[name]
+
+
+def _rows(spec: dict) -> list[dict]:
+    data = spec.get("data") or {}
+    rows = data.get("rows")
+    return rows if isinstance(rows, list) else []
+
+
+def _field(row: dict, data: dict, names: tuple[str, ...], fallback: object = "") -> object:
+    for suffix in ("_key",):
+        for base in names:
+            key = data.get(base + suffix)
+            if key and row.get(str(key)) not in (None, ""):
+                return row.get(str(key))
+    for name in names:
+        if row.get(name) not in (None, ""):
+            return row.get(name)
+    return fallback
+
+
+def _to_float(value: object) -> float | None:
+    if isinstance(value, (int, float)):
+        return float(value)
+    if value is None:
+        return None
+    s = str(value).strip().replace(" ", "").replace("%", "").replace("$", "")
+    if not s:
+        return None
+    if "," in s and "." in s:
+        s = s.replace(".", "").replace(",", ".")
+    elif "," in s:
+        s = s.replace(",", ".")
+    try:
+        return float(s)
+    except ValueError:
+        return None
+
+
+def _truncate(text: str, max_chars: int) -> str:
+    text = str(text).strip()
+    return text if len(text) <= max_chars else text[: max_chars - 1].rstrip() + "…"
+
+
+def _chart_shell(
+    spec: dict, theme: dict, theme_name: str, width: int, height: int, svg: str, extra_css: str = ""
+):
+    dark = theme_name in ("ink", "night")
+    accent = theme["accent"] if dark else "#0f766e"
+    css = base_css(theme, width, height) + f"""
+    .frame {{ background: {'linear-gradient(180deg, #090b10 0%, #06070a 100%)' if dark else 'linear-gradient(180deg, #faf8f3 0%, #f2eee4 100%)'}; }}
+    .eyebrow {{ color: {accent}; }}
+    h1.title {{ font-size: {60 if len(str(spec.get('title') or '')) <= 52 else 50}px; }}
+    .chart-wrap {{ flex: 1; min-height: 0; margin-top: 14px; display: flex;
+      align-items: center; justify-content: center; overflow: hidden; }}
+    .chart-wrap svg {{ width: 100%; height: 100%; display: block; overflow: hidden; }}
+    {extra_css}
+    """
+    body = f"""
+    <div class="frame theme-{esc(theme_name)}">
+      {f'<div class="eyebrow">{esc(spec.get("eyebrow"))}</div>' if spec.get('eyebrow') else ''}
+      <h1 class="title">{esc(spec.get('title') or '')}</h1>
+      {f'<div class="subtitle">{esc(spec.get("subtitle"))}</div>' if spec.get('subtitle') else ''}
+      <div class="chart-wrap">{svg}</div>
+      <div class="footer">
+        <span>{esc(spec.get('source') or '')}</span>
+        <span class="brand">{esc(spec.get('brand') or 'josegellida.com')}</span>
+      </div>
+    </div>
+    """
+    return (
+        '<!doctype html><html lang="es"><head><meta charset="utf-8"><style>'
+        f"{css}</style></head><body>{body}</body></html>",
+        width,
+        height,
+    )
+
+
+def render_bar_html(spec: dict):
+    theme_name, theme = _theme(spec, "paper")
+    dark = theme_name in ("ink", "night")
+    width, height = CANVASES[str(spec.get("canvas") or "4:5")]
+    data = spec.get("data") or {}
+    rows = _rows(spec)
+    if data.get("sort") == "desc":
+        rows = sorted(rows, key=lambda r: _to_float(_field(r, data, ("value", "valor"))) or 0, reverse=True)
+    elif data.get("sort") == "asc":
+        rows = sorted(rows, key=lambda r: _to_float(_field(r, data, ("value", "valor"))) or 0)
+    limit = int(data.get("max_items") or 20)
+    rows = rows[:limit]
+    if not rows:
+        raise SystemExit("bar_chart necesita filas en data.rows o data_file")
+    values = [_to_float(_field(r, data, ("value", "valor"))) or 0 for r in rows]
+    vmin = min(values)
+    vmax = max(values)
+    span = (vmax - vmin) or 1.0
+    scale_mode = str(data.get("color_mode") or "sequential").lower()
+    base_color = theme["accent2"] if dark else "#0f766e"
+    hi_color = theme["accent"] if dark else "#d97706"
+    grid_color = theme["grid"]
+
+    svg_w = width - 104
+    head_h = 196 if not spec.get("subtitle") else 230
+    svg_h = height - 48 - 38 - head_h - 62 - 24
+    pad_top = 12
+    pad_bottom = 12
+    row_h = (svg_h - pad_top - pad_bottom) / len(rows)
+    label_w = min(300, max(150, svg_w * 0.33))
+    value_w = 128
+    bar_x = label_w + 14
+    bar_max = svg_w - bar_x - value_w - 14
+    max_abs = max(vmax, 0.1)
+    font_label = max(15, min(24, int(row_h * 0.36)))
+    font_value = max(16, min(28, int(row_h * 0.4)))
+
+    parts = []
+    for idx, row in enumerate(rows):
+        label = str(_field(row, data, ("label", "name", "country", "Entity", "entity", "date", "País")))
+        value = values[idx]
+        display = str(_field(row, data, ("display", "label_value"), fmt_value(value)))
+        highlight = bool(row.get("highlight"))
+        y = pad_top + idx * row_h
+        cy = y + row_h * 0.48
+        color = hi_color if highlight else (
+            color_scale(theme, (value - vmin) / span, scale_mode) if scale_mode == "sequential" else base_color
+        )
+        if not highlight and scale_mode == "sequential":
+            color = blend_hex(theme["card_border"], base_color, 0.35 + 0.65 * (value - vmin) / span)
+            if dark:
+                color = blend_hex("#252c3d", theme["accent2"], 0.25 + 0.75 * (value - vmin) / span)
+        bar_w = max(6.0, bar_max * (max(value, 0) / max_abs))
+        ty = cy + font_label * 0.34
+        parts.append(
+            f'<line x1="0" x2="{svg_w}" y1="{y:.1f}" y2="{y:.1f}" stroke="{grid_color}" stroke-width="1" opacity="0.5"/>'
+            f'<text x="0" y="{ty:.1f}" font-size="{font_label}" font-weight="{900 if highlight else 700}" '
+            f'fill="{theme["text"]}" style="font-family:\'Lato\',\'DejaVu Sans\',sans-serif">'
+            f'{esc(_truncate(label, 30))}</text>'
+            f'<rect x="{bar_x:.1f}" y="{cy - row_h * 0.22:.1f}" width="{bar_w:.1f}" '
+            f'height="{max(8, row_h * 0.44):.1f}" rx="{min(6, row_h * 0.12):.1f}" fill="{color}"/>'
+            f'<text x="{svg_w}" y="{ty:.1f}" text-anchor="end" font-size="{font_value}" '
+            f'font-weight="900" fill="{hi_color if highlight else theme["text"]}" '
+            f'style="font-family:\'Lato\',\'DejaVu Sans\',sans-serif;font-variant-numeric:tabular-nums">'
+            f'{esc(_truncate(display, 14))}</text>'
+        )
+    svg = (
+        f'<svg viewBox="0 0 {svg_w} {svg_h}" width="{svg_w}" height="{svg_h}" '
+        f'xmlns="http://www.w3.org/2000/svg" role="img">{"".join(parts)}</svg>'
+    )
+    return _chart_shell(spec, theme, theme_name, width, height, svg)
+
+
+def render_line_html(spec: dict):
+    theme_name, theme = _theme(spec, "ink")
+    dark = theme_name in ("ink", "night")
+    width, height = CANVASES[str(spec.get("canvas") or "4:5")]
+    data = spec.get("data") or {}
+    raw_rows = _rows(spec)
+    rows = []
+    for row in raw_rows:
+        x = str(_field(row, data, ("x", "date", "year", "Year", "fecha", "label")))
+        y = _to_float(_field(row, data, ("y", "value", "Value", "valor")))
+        if y is None:
+            continue
+        rows.append({"x": x, "y": y, "highlight": bool(row.get("highlight"))})
+    if len(rows) < 2:
+        raise SystemExit("line_chart necesita al menos 2 filas con x e y numéricos")
+    svg_w = width - 104
+    head_h = 196 if not spec.get("subtitle") else 230
+    svg_h = height - 48 - 38 - head_h - 62 - 24
+    pad_l, pad_r, pad_t, pad_b = 74, 24, 40, 60
+    plot_w = svg_w - pad_l - pad_r
+    plot_h = svg_h - pad_t - pad_b
+    ys = [r["y"] for r in rows]
+    ymin, ymax = min(ys), max(ys)
+    if ymin == ymax:
+        ymin -= 1
+        ymax += 1
+    pad = (ymax - ymin) * 0.08
+    ymin -= pad
+    ymax += pad
+    accent = theme["accent"] if dark else "#0f766e"
+    grid_color = theme["grid"]
+
+    def px(i: int) -> float:
+        return pad_l + (i / max(1, len(rows) - 1)) * plot_w
+
+    def py(v: float) -> float:
+        return pad_t + plot_h - ((v - ymin) / (ymax - ymin)) * plot_h
+
+    parts = []
+    for k in range(5):
+        val = ymin + (ymax - ymin) * k / 4
+        gy = py(val)
+        parts.append(
+            f'<line x1="{pad_l}" x2="{svg_w - pad_r}" y1="{gy:.1f}" y2="{gy:.1f}" '
+            f'stroke="{grid_color}" stroke-width="1" stroke-dasharray="3 6" opacity="0.7"/>'
+            f'<text x="{pad_l - 12}" y="{gy + 5:.1f}" text-anchor="end" font-size="15" '
+            f'fill="{theme["muted"]}" style="font-family:\'Lato\',sans-serif">{esc(fmt_value(round(val, 2)))}</text>'
+        )
+    pts = [(px(i), py(r["y"])) for i, r in enumerate(rows)]
+    path = "M" + " L".join(f"{x:.1f},{y:.1f}" for x, y in pts)
+    area = f"M{pts[0][0]:.1f},{pad_t + plot_h:.1f} L" + " L".join(
+        f"{x:.1f},{y:.1f}" for x, y in pts
+    ) + f" L{pts[-1][0]:.1f},{pad_t + plot_h:.1f} Z"
+    grad = (
+        f'<defs><linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">'
+        f'<stop offset="0%" stop-color="{accent}" stop-opacity="0.35"/>'
+        f'<stop offset="100%" stop-color="{accent}" stop-opacity="0.02"/></linearGradient></defs>'
+    )
+    parts.append(grad)
+    parts.append(f'<path d="{area}" fill="url(#areaGrad)"/>')
+    parts.append(
+        f'<path d="{path}" fill="none" stroke="{accent}" stroke-width="5" '
+        'stroke-linecap="round" stroke-linejoin="round"/>'
+    )
+    for i, (x, y) in enumerate(pts):
+        if i == len(pts) - 1 or rows[i].get("highlight"):
+            parts.append(
+                f'<circle cx="{x:.1f}" cy="{y:.1f}" r="8" fill="{theme["accent"]}" '
+                f'stroke="{theme["bg"]}" stroke-width="3"/>'
+            )
+    last = rows[-1]
+    lx, ly = pts[-1]
+    label_text = str(_field(raw_rows[-1], data, ("display",), fmt_value(last["y"])))
+    parts.append(
+        f'<text x="{min(lx + 12, svg_w - 10):.1f}" y="{max(ly - 16, 24):.1f}" '
+        f'text-anchor="{"end" if lx > svg_w - 120 else "start"}" font-size="28" font-weight="900" '
+        f'fill="{theme["accent"]}" stroke="{theme["bg"]}" stroke-width="5" paint-order="stroke" '
+        f'style="font-family:\'Lato\',sans-serif">{esc(label_text)}</text>'
+    )
+    step = max(1, len(rows) // 5)
+    for i in range(0, len(rows), step):
+        x = px(i)
+        parts.append(
+            f'<text x="{x:.1f}" y="{svg_h - 18}" text-anchor="middle" font-size="16" '
+            f'fill="{theme["muted"]}" style="font-family:\'Lato\',sans-serif">'
+            f'{esc(_truncate(rows[i]["x"], 10))}</text>'
+        )
+    if len(rows) - 1 not in range(0, len(rows), step):
+        x = px(len(rows) - 1)
+        parts.append(
+            f'<text x="{x:.1f}" y="{svg_h - 18}" text-anchor="end" font-size="16" '
+            f'fill="{theme["muted"]}" style="font-family:\'Lato\',sans-serif">'
+            f'{esc(_truncate(rows[-1]["x"], 10))}</text>'
+        )
+    if data.get("y_label"):
+        parts.append(
+            f'<text x="{pad_l}" y="22" font-size="15" font-weight="800" letter-spacing="0.08em" '
+            f'text-transform="uppercase" fill="{theme["muted"]}" '
+            f'style="font-family:\'Lato\',sans-serif">{esc(str(data["y_label"]).upper())}</text>'
+        )
+    svg = (
+        f'<svg viewBox="0 0 {svg_w} {svg_h}" width="{svg_w}" height="{svg_h}" '
+        f'xmlns="http://www.w3.org/2000/svg" role="img">{"".join(parts)}</svg>'
+    )
+    return _chart_shell(spec, theme, theme_name, width, height, svg)
+
+
+def render_scatter_html(spec: dict):
+    theme_name, theme = _theme(spec, "ink")
+    dark = theme_name in ("ink", "night")
+    width, height = CANVASES[str(spec.get("canvas") or "4:5")]
+    data = spec.get("data") or {}
+    raw_rows = _rows(spec)
+    series_key = str(data.get("series_key") or "")
+    primary_series = str(data.get("primary_series") or "")
+    reference_series = str(data.get("reference_series") or "")
+    x_scale = str(data.get("x_scale") or "linear").lower()
+    show_reference_points = bool(data.get("reference_points", False))
+
+    def transform_x(value: float) -> float:
+        return math.log10(value) if x_scale == "log" else value
+
+    rows = []
+    for row in raw_rows:
+        x_raw = _to_float(_field(row, data, ("x", "gdp", "value_x")))
+        y = _to_float(_field(row, data, ("y", "happiness", "value_y")))
+        if x_raw is None or y is None:
+            continue
+        if x_scale == "log" and x_raw <= 0:
+            continue
+        rows.append(
+            {
+                "x_raw": x_raw,
+                "x": transform_x(x_raw),
+                "y": y,
+                "series": str(row.get(series_key) or "") if series_key else "",
+                "label": str(_field(row, data, ("label", "country", "name", "Entity"))),
+                "highlight": row.get("highlight") in (True, "true", "True", 1, "1"),
+                "dx": float(row.get("dx") or 0),
+                "dy": float(row.get("dy") or 0),
+                "text": str(row.get("text") or ""),
+            }
+        )
+    if len(rows) < 2:
+        raise SystemExit("scatter_plot necesita al menos 2 filas con x e y numéricos")
+
+    primary_rows = rows
+    if series_key and primary_series:
+        filtered = [r for r in rows if r["series"] == primary_series]
+        if len(filtered) >= 2:
+            primary_rows = filtered
+    reference_rows = []
+    if series_key and reference_series:
+        reference_rows = [r for r in rows if r["series"] == reference_series]
+
+    svg_w = width - 104
+    head_h = 196 if not spec.get("subtitle") else 230
+    svg_h = height - 48 - 38 - head_h - 62 - 24
+    pad_l, pad_r, pad_t, pad_b = 74, 30, 36, 58
+    plot_w = svg_w - pad_l - pad_r
+    plot_h = svg_h - pad_t - pad_b
+    xs = [r["x"] for r in rows]
+    ys = [r["y"] for r in rows]
+    xmin, xmax = min(xs), max(xs)
+    ymin, ymax = min(ys), max(ys)
+    if xmin == xmax:
+        xmin -= 1
+        xmax += 1
+    if ymin == ymax:
+        ymin -= 1
+        ymax += 1
+    xp = (xmax - xmin) * 0.05
+    yp = (ymax - ymin) * 0.08
+    xmin -= xp
+    xmax += xp
+    ymin -= yp
+    ymax += yp
+    accent = theme["accent"] if dark else "#0f766e"
+    point_color = theme["accent2"] if dark else "#0f766e"
+    grid_color = theme["grid"]
+
+    def px(v: float) -> float:
+        return pad_l + (v - xmin) / (xmax - xmin) * plot_w
+
+    def py(v: float) -> float:
+        return pad_t + plot_h - (v - ymin) / (ymax - ymin) * plot_h
+
+    def ols(points: list[dict]) -> tuple[float, float]:
+        n = len(points)
+        mx = sum(p["x"] for p in points) / n
+        my = sum(p["y"] for p in points) / n
+        denom = sum((p["x"] - mx) ** 2 for p in points)
+        slope = sum((p["x"] - mx) * (p["y"] - my) for p in points) / denom if denom else 0
+        return slope, my - slope * mx
+
+    slope, intercept = ols(primary_rows)
+    ref_slope, ref_intercept = ols(reference_rows) if len(reference_rows) >= 2 else (None, None)
+
+    def fmt_axis_money(value: float) -> str:
+        if value >= 1000:
+            thousands = value / 1000
+            label = f"{thousands:.0f}" if thousands >= 10 or float(thousands).is_integer() else f"{thousands:.1f}".replace(".", ",")
+            return f"${label}k"
+        return f"${value:.0f}"
+
+    parts = []
+    # y grid + optional explicit ticks
+    y_ticks_spec = data.get("y_ticks")
+    if isinstance(y_ticks_spec, list) and y_ticks_spec:
+        y_ticks = [float(v) for v in y_ticks_spec if ymin <= float(v) <= ymax]
+    else:
+        y_ticks = [ymin + (ymax - ymin) * k / 4 for k in range(5)]
+    for val in y_ticks:
+        gy = py(val)
+        parts.append(
+            f'<line x1="{pad_l}" x2="{svg_w - pad_r}" y1="{gy:.1f}" y2="{gy:.1f}" '
+            f'stroke="{grid_color}" stroke-width="1" stroke-dasharray="3 6" opacity="0.7"/>'
+            f'<text x="{pad_l - 10}" y="{gy + 5:.1f}" text-anchor="end" font-size="14" '
+            f'fill="{theme["muted"]}" style="font-family:\'Lato\',sans-serif">{esc(fmt_value(round(val, 1)))}</text>'
+        )
+    # x grid + ticks
+    if x_scale == "log":
+        x_ticks_spec = data.get("x_ticks")
+        if isinstance(x_ticks_spec, list) and x_ticks_spec:
+            x_tick_values = [float(v) for v in x_ticks_spec]
+        else:
+            x_tick_values = []
+            for exp in range(0, 8):
+                for mult in (1, 2, 5):
+                    candidate = float(mult * (10 ** exp))
+                    pos = transform_x(candidate)
+                    if xmin <= pos <= xmax:
+                        x_tick_values.append(candidate)
+        for val in x_tick_values:
+            pos = transform_x(val)
+            if not (xmin <= pos <= xmax):
+                continue
+            gx = px(pos)
+            parts.append(
+                f'<line x1="{gx:.1f}" x2="{gx:.1f}" y1="{pad_t}" y2="{pad_t + plot_h}" '
+                f'stroke="{grid_color}" stroke-width="1" stroke-dasharray="3 6" opacity="0.5"/>'
+                f'<text x="{gx:.1f}" y="{svg_h - 24}" text-anchor="middle" font-size="14" '
+                f'fill="{theme["muted"]}" style="font-family:\'Lato\',sans-serif">{esc(fmt_axis_money(val))}</text>'
+            )
+    else:
+        for k in range(5):
+            val = xmin + (xmax - xmin) * k / 4
+            gx = px(val)
+            parts.append(
+                f'<line x1="{gx:.1f}" x2="{gx:.1f}" y1="{pad_t}" y2="{pad_t + plot_h}" '
+                f'stroke="{grid_color}" stroke-width="1" stroke-dasharray="3 6" opacity="0.5"/>'
+                f'<text x="{gx:.1f}" y="{svg_h - 24}" text-anchor="middle" font-size="14" '
+                f'fill="{theme["muted"]}" style="font-family:\'Lato\',sans-serif">{esc(fmt_value(round(val, 1)))}</text>'
+            )
+
+    parts.append(
+        f'<defs><clipPath id="plotclip"><rect x="{pad_l}" y="{pad_t}" '
+        f'width="{plot_w}" height="{plot_h}"/></clipPath></defs>'
+    )
+    lx1, lx2 = xmin, xmax
+    line_parts = []
+    if ref_slope is not None and ref_intercept is not None:
+        line_parts.append(
+            f'<line x1="{px(lx1):.1f}" y1="{py(ref_intercept + ref_slope * lx1):.1f}" '
+            f'x2="{px(lx2):.1f}" y2="{py(ref_intercept + ref_slope * lx2):.1f}" '
+            f'stroke="{theme["muted"]}" stroke-width="2.0" stroke-dasharray="3 7" opacity="0.55"/>'
+        )
+    line_parts.append(
+        f'<line x1="{px(lx1):.1f}" y1="{py(intercept + slope * lx1):.1f}" '
+        f'x2="{px(lx2):.1f}" y2="{py(intercept + slope * lx2):.1f}" '
+        f'stroke="{accent}" stroke-width="2.4" stroke-dasharray="8 6" opacity="0.75"/>'
+    )
+    if show_reference_points:
+        for row in reference_rows:
+            x, y = px(row["x"]), py(row["y"])
+            line_parts.append(
+                f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3.5" fill="{theme["muted"]}" '
+                f'fill-opacity="0.22" stroke="none"/>'
+            )
+    for row in primary_rows:
+        x, y = px(row["x"]), py(row["y"])
+        r = 8 if row["highlight"] else 5
+        fill = accent if row["highlight"] else point_color
+        line_parts.append(
+            f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="{fill}" '
+            f'fill-opacity="{0.95 if row["highlight"] else 0.5}" '
+            f'stroke="{theme["bg"]}" stroke-width="2"/>'
+        )
+    parts.append(f'<g clip-path="url(#plotclip)">{"".join(line_parts)}</g>')
+
+    for row in primary_rows:
+        if not (row["highlight"] or row.get("text")):
+            continue
+        x, y = px(row["x"]), py(row["y"])
+        tx = min(max(x + row["dx"] + 10, 12), svg_w - 120)
+        ty = min(max(y + row["dy"] - 8, 22), svg_h - 22)
+        text = row.get("text") or row["label"]
+        parts.append(
+            f'<text x="{tx:.1f}" y="{ty:.1f}" font-size="16" font-weight="900" '
+            f'fill="{theme["text"]}" stroke="{theme["bg"]}" stroke-width="4" paint-order="stroke" '
+            f'style="font-family:\'Lato\',sans-serif">{esc(_truncate(str(text), 18))}</text>'
+        )
+    if data.get("x_label"):
+        parts.append(
+            f'<text x="{svg_w - pad_r}" y="{svg_h - 4}" text-anchor="end" font-size="14" '
+            f'font-weight="800" fill="{theme["muted"]}" style="font-family:\'Lato\',sans-serif">'
+            f'{esc(str(data["x_label"]).upper())}</text>'
+        )
+    if data.get("y_label"):
+        parts.append(
+            f'<text x="8" y="{pad_t + 4}" font-size="14" font-weight="800" '
+            f'fill="{theme["muted"]}" style="font-family:\'Lato\',sans-serif">'
+            f'{esc(str(data["y_label"]).upper())}</text>'
+        )
+    svg = (
+        f'<svg viewBox="0 0 {svg_w} {svg_h}" width="{svg_w}" height="{svg_h}" '
+        f'xmlns="http://www.w3.org/2000/svg" role="img">{"".join(parts)}</svg>'
+    )
+    return _chart_shell(spec, theme, theme_name, width, height, svg)
+
+
+def render_big_number_html(spec: dict):
+    theme_name, theme = _theme(spec, "ink")
+    dark = theme_name in ("ink", "night")
+    width, height = CANVASES[str(spec.get("canvas") or "4:5")]
+    data = spec.get("data") or {}
+    value = str(data.get("value") or "")
+    label = str(data.get("label") or "")
+    sub = str(data.get("sub") or "")
+    metrics = data.get("metrics") if isinstance(data.get("metrics"), list) else []
+    accent = theme["accent"] if dark else "#0f766e"
+    cards = ""
+    if metrics:
+        items = "".join(
+            f'<div class="bn-metric"><div class="bn-mval">{esc(m.get("value") or "")}</div>'
+            f'<div class="bn-mlabel">{esc(m.get("label") or "")}</div></div>'
+            for m in metrics[:3]
+        )
+        cards = f'<div class="bn-metrics">{items}</div>'
+    extra = f"""
+    .bn-wrap {{ flex: 1; display: flex; flex-direction: column; justify-content: center;
+      gap: 18px; }}
+    .bn-value {{ font-size: 220px; line-height: .88; font-weight: 900; letter-spacing: -.055em;
+      color: {accent}; }}
+    .bn-label {{ font-size: 40px; line-height: 1.1; font-weight: 900; color: {theme['text']}; max-width: 92%; }}
+    .bn-sub {{ font-size: 22px; line-height: 1.35; color: {theme['muted']}; max-width: 86%; }}
+    .bn-metrics {{ display: flex; gap: 28px; border-top: 1px solid {theme['card_border']};
+      padding-top: 18px; margin-top: 10px; }}
+    .bn-metric {{ flex: 1; }}
+    .bn-mval {{ font-size: 42px; font-weight: 900; color: {theme['text']}; line-height: 1; }}
+    .bn-mlabel {{ font-size: 15px; font-weight: 800; letter-spacing: .06em;
+      color: {theme['muted']}; text-transform: uppercase; margin-top: 6px; }}
+    """
+    svg = f'<div style="width:100%;height:100%;display:flex;flex-direction:column;justify-content:center">' \
+          f'<div class="bn-value">{esc(value)}</div><div class="bn-label">{esc(label)}</div>' \
+          f'{f"<div class=bn-sub>{esc(sub)}</div>" if sub else ""}{cards}</div>'
+    return _chart_shell(spec, theme, theme_name, width, height, svg, extra)
+
+
 RENDERERS = {
     "map_labels": render_map_html,
     "ranking_grid": render_ranking_html,
+    "bar_chart": render_bar_html,
+    "line_chart": render_line_html,
+    "scatter_plot": render_scatter_html,
+    "big_number": render_big_number_html,
 }
 
 
@@ -738,14 +1256,47 @@ def chromium_bin() -> str:
     raise SystemExit("No encuentro Chromium/Chrome para renderizar")
 
 
-def render_spec(spec: dict, out_dir: Path, index: int | None = None) -> list[Path]:
+def hydrate_spec(spec: dict, source_dir: Path) -> dict:
+    spec = dict(spec)
+    data = dict(spec.get("data") or {})
+    data_file = spec.get("data_file")
+    if data_file:
+        candidates = [Path(str(data_file)), source_dir / str(data_file), ROOT / str(data_file)]
+        path = next((p for p in candidates if p.exists()), None)
+        if path is None:
+            raise SystemExit(f"No encuentro data_file: {data_file}")
+        if path.suffix.lower() == ".json":
+            payload = json.loads(path.read_text(encoding="utf-8"))
+            rows = payload if isinstance(payload, list) else payload.get("rows", [])
+        else:
+            import csv
+
+            with path.open("r", encoding="utf-8-sig", newline="") as fh:
+                rows = [dict(r) for r in csv.DictReader(fh)]
+        data["rows"] = rows
+    spec["data"] = data
+    return spec
+
+
+def render_spec(spec: dict, out_dir: Path, index: int | None = None, source_dir: Path | None = None) -> list[Path]:
+    spec = hydrate_spec(spec, source_dir or out_dir)
     template = str(spec.get("template") or "").strip()
     if template not in RENDERERS:
         raise SystemExit(f"Plantilla no soportada: {template!r}. Usa: {', '.join(RENDERERS)}")
     html_doc, width, height = RENDERERS[template](spec)
-    out_dir.mkdir(parents=True, exist_ok=True)
-    suffix = f"slide-{index}" if index is not None else "slide-1"
-    out_png = out_dir / f"{suffix}.png"
+    if spec.get("output"):
+        custom = Path(str(spec["output"]))
+        if not custom.is_absolute():
+            custom = ROOT / custom
+        if custom.suffix.lower() != ".png":
+            custom = custom / (f"slide-{index}" if index is not None else "slide-1")
+        elif index is not None:
+            custom = custom.with_name(f"{custom.stem}-{index}{custom.suffix}")
+        out_png = custom
+    else:
+        suffix = f"slide-{index}" if index is not None else "slide-1"
+        out_png = out_dir / f"{suffix}.png"
+    out_png.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(
         "w", suffix=".html", dir=str(out_dir), delete=False, encoding="utf-8"
     ) as fh:
@@ -772,10 +1323,7 @@ def render_spec(spec: dict, out_dir: Path, index: int | None = None) -> list[Pat
     return [out_png]
 
 
-def main() -> None:
-    if len(sys.argv) < 2:
-        raise SystemExit("Uso: render.py <ruta/spec.json>")
-    spec_path = Path(sys.argv[1]).resolve()
+def render_file(spec_path: Path) -> list[Path]:
     spec = json.loads(spec_path.read_text(encoding="utf-8"))
     out_dir = spec_path.parent
     outputs: list[Path] = []
@@ -784,9 +1332,29 @@ def main() -> None:
         common = {k: v for k, v in spec.items() if k != "slides"}
         for idx, slide in enumerate(slides, start=1):
             merged = {**common, **slide}
-            outputs.extend(render_spec(merged, out_dir, index=idx))
+            outputs.extend(render_spec(merged, out_dir, index=idx, source_dir=spec_path.parent))
     else:
-        outputs.extend(render_spec(spec, out_dir))
+        outputs.extend(render_spec(spec, out_dir, source_dir=spec_path.parent))
+    return outputs
+
+
+def main() -> None:
+    args = sys.argv[1:]
+    if not args:
+        raise SystemExit("Uso: render.py <ruta/spec.json> [--all]")
+    if args[0] in ("--all", "-a"):
+        specs = sorted(ROOT.glob("content/visuals/*/spec.json")) + sorted(
+            ROOT.glob("scripts/social/specs/*.json")
+        )
+        if not specs:
+            raise SystemExit("No hay specs en content/visuals/*/spec.json ni scripts/social/specs/*.json")
+        outputs: list[Path] = []
+        for spec_path in specs:
+            if spec_path.parent.name.startswith("_"):
+                continue
+            outputs.extend(render_file(spec_path))
+    else:
+        outputs = render_file(Path(args[0]).resolve())
     for path in outputs:
         try:
             from PIL import Image

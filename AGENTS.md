@@ -9,7 +9,7 @@ Contexto rápido para agentes de contenido y ciencia de datos. **No explores el 
 - `src/pages/Articles/ArticleDetail.tsx` — renderizador Markdown (párrafos, `##`, `###`, listas, código, imágenes, negritas, cursivas, enlaces y directivas `::happiness-stats`, `::happiness-scatter`).
 - `scripts/generate-feeds.mjs` — genera `public/sitemap.xml` y `public/rss.xml`; avisa si falta la imagen del frontmatter.
 - `scripts/social/` — scripts Python reproducibles de gráficas. Ejemplos: `mexico_rezago_social.py` y `retrasos-cercanias-madrid.py` (lee SQLite de Via3D).
-- `public/social/<slug>.png` — imagen 1200×628 para artículo, OG y redes (debe existir si se declara en el frontmatter).
+- `public/social/<slug>.png` — imagen 4:5 (1080×1350) para artículo, OG y redes (debe existir si se declara en el frontmatter). Se genera siempre con plantillas HTML/CSS+SVG y navegador headless (`scripts/visuals/render.py`), nunca con matplotlib/Pillow para el render final.
 - `public/data/` — CSV descargables (ej. `felicidad-pib-ppa-2024.csv`).
 - `content/social-drafts/<slug>.md` — borradores de redes (no se publican en `dist/`); los crea `social-repurposer` con LinkedIn, X/Threads, carrusel y copy corto.
 - `scripts/social/<slug>-social.py` — script opcional para generar/regenerar la imagen social de `/redes` con datos ya extraídos (salida `public/social/<slug>.png`).
@@ -44,11 +44,14 @@ relatedProjectLabel: "Texto del CTA"
 - Encabezados de artículo: `##` (sección) y `###` (subsección). Listas con `- ` o `1. `. Imágenes: `![alt](/ruta.png)`.
 - No usar tablas Markdown, citas `>` ni LaTeX (no soportados por el renderizador).
 - **Textos públicos (artículos, propuestas visibles y borradores de redes):** no menciones scripts internos (`.py`), rutas del repo, `.venv`, nombres de ficheros de trabajo ni "reproducible desde…"; cita solo fuentes públicas, enlaces canónicos y datos. Esa información técnica es privada.
-- Gráficas de datos: fondo claro `#f8fafc`, formato `1200x628` (`figsize=(12, 6.28), dpi=100`), título con conclusión, pie `Fuente: <organismo> · Visualización con Python · josegellida.com`.
+- Gráficas de datos: **todo render final** (artículos, redes, análisis, docencia y visuales) usa `scripts/visuals/render.py`: plantilla HTML/CSS+SVG renderizada con Chromium headless, formato 4:5 (1080×1350), temas `paper`/`ink`, sin textos solapados/cortados. Plantillas disponibles: `map_labels`, `ranking_grid`, `bar_chart`, `line_chart`, `scatter_plot`, `big_number`. Specs de artículos en `scripts/social/specs/<slug>.json` con `"output": "public/social/<slug>.png"`; specs visuales en `content/visuals/<slug>/spec.json`.
+- **Datos en el spec:** usar `data_file` (CSV/JSON relativo al spec o al repo) y claves (`label_key`, `value_key`, `x_key`, `y_key`, etc.) en vez de valores hardcodeados; así `render.py` actualiza la imagen al cambiar el dato. Regenerar todo: `.venv/bin/python scripts/visuals/render.py --all`.
+- Pie de fuente estándar: `Fuente: <organismo> · Visualización con Python · josegellida.com` (o la variante editorial sin `Python` si se prefiere en redes, siempre con fuente y año).
 
 ## Entorno y comandos
 
-- Python con dependencias de gráficas: **`.venv/bin/python`** del repo (`matplotlib`, `pandas`, `numpy`, `pillow` ya instalados). No instales paquetes en `/tmp` ni con `pip install` salvo necesidad justificada.
+- Python del repo: **`.venv/bin/python`** (`pandas`, `numpy`, `pillow`, `matplotlib` para análisis exploratorio; el render final de imágenes es HTML/CSS+SVG con Chromium). No instales paquetes en `/tmp` ni con `pip install` salvo necesidad justificada.
+- Render de imágenes: `.venv/bin/python scripts/visuals/render.py <spec.json>` o `--all`; salida validada con PIL (dimensiones). Nada de generar PNG finales con matplotlib/Pillow.
 - Node/npm: añade al PATH si hace falta `export PATH="$HOME/.nvm/versions/node/v24.15.0/bin:$PATH"`.
 - Generar feeds: `node scripts/generate-feeds.mjs`
 - Comprobar: `npm run build` (y `npm run lint` si tocas TS/React). `npm run lint` tiene un error previo conocido en `src/hooks/useLanguage.tsx`.

@@ -21,3 +21,5 @@ En la FASE DE PROPUESTA no uses ninguna herramienta (ni read, ni bash, ni grep, 
 No propongas ideas cuyo enlace exacto, año o columna no conste en `AGENTS.md`/`ROADMAP.md`; descártalas. Responde sin preámbulo. Termina con el bloque `::OPCIONES` de una línea por idea: `n|slug|score|titular|pregunta|fuente|grafica|puente|riesgo` (sin `|` dentro de los campos) y pide aprobación humana explícita.
 
 En el artículo publicado (texto público) no menciones scripts `.py`, rutas internas del repo, `.venv`, nombres de ficheros de trabajo ni "reproducible desde..."; cita solo fuentes públicas y enlaces.
+
+Todas las imágenes finales se generan con `scripts/visuals/render.py` (plantillas HTML/CSS+SVG: `map_labels`, `ranking_grid`, `bar_chart`, `line_chart`, `scatter_plot`, `big_number`; 4:5 1080×1350; temas `paper`/`ink`), nunca con matplotlib/Pillow. Para artículos: datos en CSV/JSON + spec en `scripts/social/specs/<slug>.json` con `data_file` y `output: public/social/<slug>.png`; así se actualiza al cambiar los datos (`render.py --all`).

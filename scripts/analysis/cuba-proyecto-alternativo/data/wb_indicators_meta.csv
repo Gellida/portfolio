@@ -1,0 +1,13 @@
+indicator,name
+NY.GDP.MKTP.KD.ZG,"GDP growth (annual %, constant 2015 US$)"
+NY.GDP.PCAP.CD,GDP per capita (current US$)
+SP.POP.TOTL,"Population, total"
+SP.DYN.LE00.IN,"Life expectancy at birth, total (years)"
+SP.DYN.TFRT.IN,"Fertility rate, total (births per woman)"
+NE.TRD.GNFS.ZS,Trade (% of GDP)
+NE.EXP.GNFS.ZS,Exports of goods and services (% of GDP)
+NE.IMP.GNFS.ZS,Imports of goods and services (% of GDP)
+NE.GDI.TOTL.ZS,Gross capital formation (% of GDP)
+NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)"
+BX.KLT.DINV.CD.WD,"Foreign direct investment, net inflows (BoP, current US$)"
+SE.SEC.ENRR,"School enrollment, secondary (% gross)"

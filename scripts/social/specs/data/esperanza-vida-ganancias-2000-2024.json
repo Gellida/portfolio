@@ -1,0 +1,104 @@
+{
+  "rows": [
+    {
+      "iso3": "MWI",
+      "label": "Malaui",
+      "country": "Malawi",
+      "life_2000": 46.17,
+      "life_2024": 67.56,
+      "gain": 21.39,
+      "display": "+21,4 años",
+      "highlight": true
+    },
+    {
+      "iso3": "RWA",
+      "label": "Ruanda",
+      "country": "Rwanda",
+      "life_2000": 47.8,
+      "life_2024": 68.02,
+      "gain": 20.22,
+      "display": "+20,2 años",
+      "highlight": false
+    },
+    {
+      "iso3": "ZMB",
+      "label": "Zambia",
+      "country": "Zambia",
+      "life_2000": 46.58,
+      "life_2024": 66.53,
+      "gain": 19.95,
+      "display": "+20,0 años",
+      "highlight": false
+    },
+    {
+      "iso3": "UGA",
+      "label": "Uganda",
+      "country": "Uganda",
+      "life_2000": 49.64,
+      "life_2024": 68.49,
+      "gain": 18.85,
+      "display": "+18,8 años",
+      "highlight": false
+    },
+    {
+      "iso3": "AGO",
+      "label": "Angola",
+      "country": "Angola",
+      "life_2000": 46.5,
+      "life_2024": 64.81,
+      "gain": 18.3,
+      "display": "+18,3 años",
+      "highlight": false
+    },
+    {
+      "iso3": "SLE",
+      "label": "Sierra Leona",
+      "country": "Sierra Leone",
+      "life_2000": 44.83,
+      "life_2024": 61.96,
+      "gain": 17.13,
+      "display": "+17,1 años",
+      "highlight": false
+    },
+    {
+      "iso3": "BWA",
+      "label": "Botsuana",
+      "country": "Botswana",
+      "life_2000": 52.26,
+      "life_2024": 69.29,
+      "gain": 17.03,
+      "display": "+17,0 años",
+      "highlight": false
+    },
+    {
+      "iso3": "ZWE",
+      "label": "Zimbabue",
+      "country": "Zimbabwe",
+      "life_2000": 46.03,
+      "life_2024": 63.06,
+      "gain": 17.03,
+      "display": "+17,0 años",
+      "highlight": false
+    },
+    {
+      "iso3": "ETH",
+      "label": "Etiopía",
+      "country": "Ethiopia",
+      "life_2000": 50.88,
+      "life_2024": 67.6,
+      "gain": 16.72,
+      "display": "+16,7 años",
+      "highlight": false
+    },
+    {
+      "iso3": "SWZ",
+      "label": "Esuatini",
+      "country": "Eswatini",
+      "life_2000": 47.63,
+      "life_2024": 64.26,
+      "gain": 16.64,
+      "display": "+16,6 años",
+      "highlight": false
+    }
+  ]
+}

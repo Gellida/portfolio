@@ -1,0 +1,24 @@
+{
+  "slug": "renta-y-esperanza-de-vida-2000-2024",
+  "template": "scatter_plot",
+  "canvas": "4:5",
+  "theme": "paper",
+  "eyebrow": "Esperanza de vida y renta · 2000–2024",
+  "title": "La renta compra vida, pero cada año extra cuesta más",
+  "subtitle": "Países en 2024 (color) y 2000 (gris). Duplicar la renta PPA se asocia con +3,6 años en 2024; en 2000 eran +4,4.",
+  "source": "Fuente: Banco Mundial · WDI (2000–2024) · Visualización con Python",
+  "brand": "josegellida.com",
+  "data_file": "data/renta-y-esperanza-de-vida-2000-2024.json",
+  "output": "public/social/renta-y-esperanza-de-vida-2000-2024.png",
+  "data": {
+    "x_scale": "log",
+    "series_key": "year",
+    "primary_series": "2024",
+    "reference_series": "2000",
+    "reference_points": true,
+    "x_ticks": [1000, 2000, 5000, 10000, 20000, 50000, 100000],
+    "y_ticks": [45, 55, 65, 75, 85],
+    "x_label": "PIB per cápita PPA (escala log, $ internacionales)",
+    "y_label": "Esperanza de vida al nacer (años)"
+  }
+}

@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Calendar, Clock } from 'lucide-react';
 import Seo from '../../components/Seo';
 import { HappinessScatter, HappinessStats } from '../../components/HappinessScatter';
+import { CubaLongRunChart } from '../../components/CubaLongRunChart';
 import { getArticleBySlug } from '../../data/articles';
 import { useLanguage } from '../../hooks/useLanguage';
 
@@ -76,6 +77,9 @@ function MarkdownContent({ content }: { content: string }) {
         }
         if (trimmed === '::happiness-stats') {
           return <HappinessStats key={idx} />;
+        }
+        if (trimmed === '::cuba-long-run') {
+          return <CubaLongRunChart key={idx} />;
         }
 
         if (trimmed.startsWith('![')) {

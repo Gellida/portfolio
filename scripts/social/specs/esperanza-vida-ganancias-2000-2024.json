@@ -1,0 +1,21 @@
+{
+  "slug": "esperanza-vida-ganancias-2000-2024",
+  "template": "bar_chart",
+  "canvas": "4:5",
+  "theme": "paper",
+  "eyebrow": "Esperanza de vida al nacer · 2000–2024",
+  "title": "Los mayores saltos de esperanza de vida son africanos",
+  "subtitle": "Ganancia en años entre 2000 y 2024. Los diez mayores incrementos son de países del África subsahariana.",
+  "source": "Fuente: Banco Mundial · WDI (2000–2024) · Visualización con Python",
+  "brand": "josegellida.com",
+  "data_file": "data/esperanza-vida-ganancias-2000-2024.json",
+  "output": "public/social/esperanza-vida-ganancias-2000-2024.png",
+  "data": {
+    "label_key": "label",
+    "value_key": "gain",
+    "display_key": "display",
+    "sort": "desc",
+    "max_items": 10,
+    "color_mode": "sequential"
+  }
+}
